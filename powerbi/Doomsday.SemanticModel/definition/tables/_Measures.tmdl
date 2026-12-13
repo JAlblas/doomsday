@@ -1,0 +1,135 @@
+table _Measures
+	lineageTag: 2d060806-3d71-4c5e-9702-d66a92f85380
+
+	measure 'Films Released' = CALCULATE(COUNTROWS(Films), Films[Status] = "released")
+		formatString: 0
+		lineageTag: a3995712-ba05-4118-9657-9e93f5069de7
+
+	measure 'Total Worldwide Gross ($M)' = SUM('Box Office'[Worldwide Gross ($M)])
+		formatString: #,0
+		lineageTag: 7f4bb6f4-de99-42de-a0fb-50539b6f0763
+
+	measure 'Total Opening ($M)' = SUM('Box Office'[Opening Weekend ($M)])
+		formatString: #,0.0
+		lineageTag: 78368b0e-d63a-4afc-9de5-288ce1c13238
+
+	measure 'Avg Opening ($M)' = AVERAGE('Box Office'[Opening Weekend ($M)])
+		formatString: #,0.0
+		lineageTag: b31ba295-8775-461d-9a16-28f8da8ad934
+
+	measure 'Total Budget ($M)' = SUM('Box Office'[Budget ($M)])
+		formatString: #,0
+		lineageTag: 59021fc4-914c-4ce3-a6af-ec908f250a3e
+
+	measure 'Return on Budget' = DIVIDE([Total Worldwide Gross ($M)], [Total Budget ($M)])
+		formatString: 0.00
+		lineageTag: 65315461-af97-47f7-a168-bda12cb26594
+
+	measure 'Avg RT Score' = AVERAGE('Box Office'[RT Score])
+		formatString: 0
+		lineageTag: e5628112-89a5-4478-8546-5cd06b0f389c
+
+	measure 'Forecast Opening ($M)' = MAX(Forecast[Forecast ($M)])
+		formatString: #,0
+		lineageTag: fae06d0d-e42c-4c75-8cb8-cb3bfcae55a1
+
+	measure 'Forecast Low ($M)' = MAX(Forecast[Low 80])
+		formatString: #,0
+		lineageTag: cde3aabc-6e6d-4346-b2f6-7392bee29d79
+
+	measure 'Forecast High ($M)' = MAX(Forecast[High 80])
+		formatString: #,0
+		lineageTag: ae216c87-a6de-4b4c-8583-c07366392c57
+
+	measure 'Doomsday Actual ($M)' = CALCULATE(SUM('Box Office'[Opening Weekend ($M)]), 'Box Office'[Film ID] = "doom")
+		formatString: #,0.0
+		lineageTag: 95fae8ff-5f13-4750-a441-52b4e6a27f7d
+
+	measure 'Forecast Error %' = IF(ISBLANK([Doomsday Actual ($M)]), BLANK(), DIVIDE([Doomsday Actual ($M)] - [Forecast Opening ($M)], [Forecast Opening ($M)]))
+		formatString: 0.0%
+		lineageTag: 4d63741f-a528-40d7-bc30-6cf69f15d99d
+
+	measure 'Days to Doomsday' = MAX(0, DATEDIFF(TODAY(), DATE(2026, 12, 18), DAY))
+		formatString: 0
+		lineageTag: 1ddae2ee-ea21-460a-b467-3caae0d05ddc
+
+	measure 'Multiversal Threat Index' = MAX(Threat[Threat Index])
+		formatString: 0
+		lineageTag: 7d52cb00-e3fd-4d1a-94b2-2f1bce2260a8
+
+	measure 'Threat Status' = SELECTEDVALUE(Threat[Threat Level Label])
+		lineageTag: cf78d3bf-3275-414e-bd7e-2902875e1fb5
+
+	measure 'Team Readiness %' = DIVIDE(MAX(Threat[Readiness %]), 100)
+		formatString: 0.0%
+		lineageTag: 8b14a54e-4d1e-493a-938e-b9e0a8b52a06
+
+	measure 'Total Teams Evaluated' = MAX(Threat[Teams Evaluated])
+		formatString: #,0
+		lineageTag: 57b85a82-08d9-4dbc-be24-ebedd535ecaa
+
+	measure 'Top Roster' = SELECTEDVALUE(Threat[Best Roster])
+		lineageTag: 7fbb971f-2fc1-41a6-a4fb-624ff443eb27
+
+	measure 'Battles Fought' = COUNTROWS(Battles)
+		formatString: 0
+		lineageTag: fdbb7760-b6f6-46b7-ace5-fddf9d412736
+
+	measure 'Avg Quinjet Minutes' = AVERAGE('Battle Response'[Quinjet Minutes])
+		formatString: 0
+		lineageTag: 0513985d-5daa-4c36-8126-f7c32b3b9198
+
+	measure 'Quinjet Minutes from Latveria' = MIN('Doom Reach'[Quinjet Minutes])
+		formatString: 0
+		lineageTag: 88186843-105a-41a6-9463-5242ff48ad04
+
+	measure 'Latest Run' = CALCULATE(MAX('DQ Results'[Run Number]), ALL('DQ Results'))
+		formatString: 0
+		lineageTag: dfda65d1-ca21-4e69-9043-af781e822779
+
+	measure 'Tests (latest run)' = VAR r = [Latest Run] RETURN CALCULATE(COUNTROWS('DQ Results'), 'DQ Results'[Run Number] = r) + 0
+		formatString: 0
+		lineageTag: 33871512-cb2d-4a3e-acd7-5cd154cbc791
+
+	measure 'Tests Passed (latest run)' = VAR r = [Latest Run] RETURN CALCULATE(COUNTROWS('DQ Results'), 'DQ Results'[Run Number] = r, 'DQ Results'[Status] = "pass") + 0
+		formatString: 0
+		lineageTag: 9c8efd5b-d3e7-4a29-8f44-416e01f22b8b
+
+	measure 'Pass Rate (latest run)' = DIVIDE([Tests Passed (latest run)], [Tests (latest run)])
+		formatString: 0%
+		lineageTag: dd412212-b307-4317-85a4-b1df583828e0
+
+	measure 'Stones Stable (of 6)' = COUNTROWS(FILTER(VALUES(Stones[Stone]), [Tests (latest run)] > 0 && [Tests Passed (latest run)] = [Tests (latest run)])) + 0
+		formatString: 0
+		lineageTag: 5610c9d2-0d14-4107-9584-f83ae93fa2da
+
+	measure 'Stone Status' = IF([Tests (latest run)] = 0, "No tests", IF([Tests Passed (latest run)] = [Tests (latest run)], "Stable", "Nexus event"))
+		lineageTag: 52143af6-367a-4695-8c8b-40a17dd86cc3
+
+	measure 'Nexus Events (all runs)' = CALCULATE(COUNTROWS('DQ Results'), 'DQ Results'[Status] <> "pass") + 0
+		formatString: 0
+		lineageTag: cd241e11-073a-46e8-9109-b824a01a5eeb
+
+	measure 'Pipeline Runs' = DISTINCTCOUNT('DQ Results'[Run Number])
+		formatString: 0
+		lineageTag: 9262d01b-038b-4b92-9a74-128a2488eee7
+
+	measure 'Pass Rate by Run' = DIVIDE(CALCULATE(COUNTROWS('DQ Results'), 'DQ Results'[Status] = "pass"), COUNTROWS('DQ Results'))
+		formatString: 0%
+		lineageTag: b2ee1fa8-b512-420e-ac3a-9fb97aca1f71
+
+	measure 'Total Appearances' = CALCULATE(COUNTROWS(Appearances), Films[Status] = "released")
+		formatString: 0
+		lineageTag: af02d659-cd61-4886-85d6-15eac8bd527a
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 8280f6aa-fdb3-4977-8efc-c1838de9ba0e
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Placeholder = text], {})
+

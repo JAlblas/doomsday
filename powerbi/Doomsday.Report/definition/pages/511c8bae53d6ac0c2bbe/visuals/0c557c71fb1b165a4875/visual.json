@@ -1,0 +1,133 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "0c557c71fb1b165a4875",
+  "position": {
+    "x": 650,
+    "y": 465,
+    "z": 9000,
+    "height": 240,
+    "width": 610,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stones"
+                    }
+                  },
+                  "Property": "Stone Name"
+                }
+              },
+              "queryRef": "Stones.Stone Name",
+              "nativeQueryRef": "Stone Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stones"
+                    }
+                  },
+                  "Property": "Dimension"
+                }
+              },
+              "queryRef": "Stones.Dimension",
+              "nativeQueryRef": "Dimension"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tests (latest run)"
+                }
+              },
+              "queryRef": "_Measures.Tests (latest run)",
+              "nativeQueryRef": "Tests (latest run)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tests Passed (latest run)"
+                }
+              },
+              "queryRef": "_Measures.Tests Passed (latest run)",
+              "nativeQueryRef": "Tests Passed (latest run)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Stone Status"
+                }
+              },
+              "queryRef": "_Measures.Stone Status",
+              "nativeQueryRef": "Stone Status"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Stones"
+                  }
+                },
+                "Property": "Stone Name"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Stone status'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

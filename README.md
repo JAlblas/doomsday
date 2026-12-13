@@ -64,6 +64,17 @@ start dashboard\index.html
 - **Snap test:** delete rows from any `bronze.*` table and re-run. Gold row counts come back unchanged.
 - **Release day:** from Dec 18, 2026 the Time Stone test `assert_timeline_is_intact` fails on purpose until you set Doomsday's status to `released` and add its actuals.
 
+## Power BI version
+
+The same gold layer also feeds a Power BI report, so one warehouse serves two front ends.
+
+- `export/to_parquet.py` (step 5 of `run_all.ps1`) writes the gold tables and the full test-run history to `powerbi/data/*.parquet`.
+- `powerbi/Doomsday.pbip` is a Power BI Project: the semantic model is plain-text **TMDL** (17 tables, 9 relationships, 31 DAX measures) and the report is **PBIR** JSON, so every change shows up as a readable git diff.
+- 4 pages: Mission Briefing, Box Office, Battle Map and Infinity Stones (data quality history across every pipeline run).
+- `export/build_pbip.py` generated the first version. After that, Power BI Desktop owns the files. Re-run the script only to reset them.
+
+Open `powerbi/Doomsday.pbip` in Power BI Desktop (2.118 or later; built with 2.160). If you cloned the repo somewhere other than `C:\Projects\marvel`, change the **DataFolder** parameter (Transform data → Edit parameters) to your `powerbi\data\` folder, then click **Refresh**. The map visual needs map visuals switched on in Desktop's options (Security → Map and filled map visuals).
+
 ## Data
 
 - `data/raw/films.csv`: 37 released MCU films plus *Spider-Man: Brand New Day* (actuals still to add) and *Avengers: Doomsday*. Budget, domestic 3-day opening, worldwide gross and Rotten Tomatoes score are approximate, compiled from public sources (Box Office Mojo, The Numbers, Wikipedia). Check them before quoting.

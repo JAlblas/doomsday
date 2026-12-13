@@ -1,0 +1,81 @@
+table 'Battle Response'
+	lineageTag: 061cf684-7742-4dd0-a8fb-62a1fc1cac41
+
+	column 'Battle ID'
+		dataType: string
+		isHidden
+		lineageTag: a2457d43-890c-4b92-a100-36bd7df23aff
+		summarizeBy: none
+		sourceColumn: battle_id
+
+	column 'Battle Name'
+		dataType: string
+		lineageTag: c6267384-816d-4cb7-8a52-211daf54df27
+		summarizeBy: none
+		sourceColumn: battle_name
+
+	column 'Film Title'
+		dataType: string
+		lineageTag: a91f2ba9-7018-464b-bfc6-6a8fee03cfa5
+		summarizeBy: none
+		sourceColumn: film_title
+
+	column 'Release Year'
+		dataType: int64
+		lineageTag: 0545b700-8de8-467b-81da-4c3110826c40
+		summarizeBy: none
+		sourceColumn: release_year
+
+	column 'Location Name'
+		dataType: string
+		lineageTag: b61dd369-a852-48cb-ac9e-7ab38b82bd0c
+		summarizeBy: none
+		sourceColumn: location_name
+
+	column Latitude
+		dataType: double
+		lineageTag: 5b4e5077-d3cd-40a9-a26c-312369acc937
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: lat
+
+	column Longitude
+		dataType: double
+		lineageTag: 12345002-fedf-43fe-928a-9c21300965aa
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: lon
+
+	column 'Nearest Base ID'
+		dataType: string
+		isHidden
+		lineageTag: 5488a317-4167-4c62-87ec-449c03d48919
+		summarizeBy: none
+		sourceColumn: nearest_base_id
+
+	column 'Nearest Base'
+		dataType: string
+		lineageTag: 4399f66d-e335-4e3b-8aae-f75c3359f889
+		summarizeBy: none
+		sourceColumn: nearest_base
+
+	column 'Distance Km'
+		dataType: double
+		lineageTag: 071c7a7a-a035-40a6-930f-869deba29e65
+		summarizeBy: sum
+		sourceColumn: distance_km
+
+	column 'Quinjet Minutes'
+		dataType: double
+		lineageTag: b3143c55-d089-41dd-963a-0ec7a0e618ad
+		summarizeBy: sum
+		sourceColumn: quinjet_minutes
+
+	partition 'Battle Response' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "mart_battle_response.parquet"))
+				in
+				    Source
+

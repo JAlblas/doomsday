@@ -1,0 +1,88 @@
+table Films
+	lineageTag: 0799cb4f-af4b-4c56-b27c-d792aca79ba5
+
+	column 'Film ID'
+		dataType: string
+		isHidden
+		lineageTag: 1a9e4de7-5167-4d63-82f3-04d61b68c1c2
+		summarizeBy: none
+		sourceColumn: film_id
+
+	column Title
+		dataType: string
+		lineageTag: 97d8b1b4-2cf2-4bad-8a40-a707c8605147
+		summarizeBy: none
+		sourceColumn: title
+		sortByColumn: 'Film Sequence'
+
+	column 'Release Date'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 6ca79499-2f28-40c4-bb80-0929dd9a58f8
+		summarizeBy: none
+		sourceColumn: release_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Release Year'
+		dataType: int64
+		lineageTag: 88978016-2943-4fa1-b98d-6606b012a938
+		summarizeBy: none
+		sourceColumn: release_year
+
+	column Phase
+		dataType: int64
+		lineageTag: 32c26f70-1f23-48d0-812c-207db26d64b7
+		summarizeBy: none
+		sourceColumn: phase
+
+	column 'Phase Label'
+		dataType: string
+		lineageTag: 207b57e8-b139-492f-a0e2-40cebaf0f5f9
+		summarizeBy: none
+		sourceColumn: phase_label
+
+	column Saga
+		dataType: string
+		lineageTag: 7817ec30-b7b3-4b60-a949-c147065c70e7
+		summarizeBy: none
+		sourceColumn: saga
+
+	column 'Runtime Min'
+		dataType: int64
+		lineageTag: aebbe86b-a91f-4fd5-b3d1-c062cd70192b
+		summarizeBy: sum
+		sourceColumn: runtime_min
+
+	column 'RT Score'
+		dataType: int64
+		lineageTag: f1056270-e78b-4977-9de0-94d1b1347775
+		summarizeBy: sum
+		sourceColumn: rt_score
+
+	column 'Is Avengers Event'
+		dataType: boolean
+		lineageTag: 9ad82f42-9fb4-40c0-8c8e-ebd90949bb62
+		summarizeBy: none
+		sourceColumn: is_avengers_event
+
+	column Status
+		dataType: string
+		lineageTag: b88e4b05-ab12-40b2-8211-8bbeb51d56c7
+		summarizeBy: none
+		sourceColumn: status
+
+	column 'Film Sequence'
+		dataType: int64
+		lineageTag: bca7dbe5-cc35-4992-a823-af3ac498937e
+		summarizeBy: none
+		sourceColumn: film_sequence
+
+	partition Films = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_film.parquet"))
+				in
+				    Source
+

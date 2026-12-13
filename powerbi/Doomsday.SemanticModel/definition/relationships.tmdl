@@ -1,0 +1,36 @@
+relationship 25c47631-5aef-54a3-8f21-86c1e612f99b
+	fromColumn: 'Box Office'.'Film ID'
+	toColumn: Films.'Film ID'
+
+relationship 6d55fed8-8ac5-55a1-9c27-38fbf318d0e0
+	fromColumn: Appearances.'Film ID'
+	toColumn: Films.'Film ID'
+
+relationship 807989c6-1073-5426-b9bd-6bc547951c75
+	fromColumn: Appearances.'Character ID'
+	toColumn: Characters.'Character ID'
+
+relationship f4f5d12b-ab0c-5b23-b2ee-ec02ef99c9c4
+	fromColumn: Films.Phase
+	toColumn: Phases.Phase
+
+relationship b61407ca-9f2a-50dd-9553-fd428eeb5fa3
+	fromColumn: Films.'Release Date'
+	toColumn: Calendar.Date
+
+relationship 67f62818-4f3d-5aed-9eee-aa1a61762322
+	fromColumn: Battles.'Film ID'
+	toColumn: Films.'Film ID'
+
+relationship ffa2a7a7-8f40-5fd9-9692-f1a6f735e1c3
+	fromColumn: Battles.'Location ID'
+	toColumn: Locations.'Location ID'
+
+relationship 640728d8-f2d6-53a7-b225-a66e5113dd27
+	fromColumn: 'Battle Response'.'Battle ID'
+	toColumn: Battles.'Battle ID'
+
+relationship 2d0bcd67-ceb2-56a2-a328-cd331101f07d
+	fromColumn: 'DQ Results'.Stone
+	toColumn: Stones.Stone
+

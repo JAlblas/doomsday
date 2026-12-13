@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Doomsday"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d2cb186c-cc53-4a40-af77-fce7043f896d"
+  }
+}

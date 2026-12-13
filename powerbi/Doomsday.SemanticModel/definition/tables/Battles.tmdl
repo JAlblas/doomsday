@@ -1,0 +1,130 @@
+table Battles
+	lineageTag: ee3559b4-9848-4923-9801-97ef642a59c2
+
+	column 'Battle ID'
+		dataType: string
+		isHidden
+		lineageTag: 6e952ee8-3539-4103-9e9f-c8749a3c4293
+		summarizeBy: none
+		sourceColumn: battle_id
+
+	column 'Battle Name'
+		dataType: string
+		lineageTag: 3a6937e3-b5da-4bae-b834-57fd26a1b901
+		summarizeBy: none
+		sourceColumn: battle_name
+
+	column 'Film ID'
+		dataType: string
+		isHidden
+		lineageTag: 31ef6778-efe2-4264-8528-a9cbd47dc074
+		summarizeBy: none
+		sourceColumn: film_id
+
+	column 'Film Title'
+		dataType: string
+		lineageTag: 331ddb3c-9f61-4c20-a1f8-a4fcbd298b9d
+		summarizeBy: none
+		sourceColumn: film_title
+
+	column 'Release Date'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 74bf3dfd-ca83-4fab-8924-58e5ff20c9a4
+		summarizeBy: none
+		sourceColumn: release_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Release Year'
+		dataType: int64
+		lineageTag: 2dd44a6c-ff21-4fd6-bf38-1688921ce400
+		summarizeBy: sum
+		sourceColumn: release_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phase
+		dataType: int64
+		lineageTag: b8b38b1f-a7d0-43a3-b6d2-5759787f95aa
+		summarizeBy: sum
+		sourceColumn: phase
+
+		annotation SummarizationSetBy = Automatic
+
+	column Saga
+		dataType: string
+		lineageTag: 08971e4a-f5e1-47d7-87db-5db98b3eae2c
+		summarizeBy: none
+		sourceColumn: saga
+
+	column 'Location ID'
+		dataType: string
+		isHidden
+		lineageTag: 5d3ea02e-7952-42f3-8a03-cf0d8d796133
+		summarizeBy: none
+		sourceColumn: location_id
+
+	column 'Location Name'
+		dataType: string
+		lineageTag: e61588cf-127b-4dbf-97ca-7bc10b03f70b
+		summarizeBy: none
+		sourceColumn: location_name
+
+	column Country
+		dataType: string
+		lineageTag: 26512e20-3516-4700-8dd7-e5267dc6afaf
+		summarizeBy: none
+		sourceColumn: country
+
+	column 'ISO N3'
+		dataType: string
+		lineageTag: eaac6bcb-cd04-43ce-af4a-9263a4dacc7b
+		summarizeBy: none
+		sourceColumn: iso_n3
+
+	column Latitude
+		dataType: double
+		lineageTag: a5fc685d-eb8c-4c5e-9cdf-3b3e02d17ab6
+		dataCategory: Latitude
+		summarizeBy: sum
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitude
+		dataType: double
+		lineageTag: a3d9a25b-61c2-4b5f-aa82-450c2c5448c0
+		dataCategory: Longitude
+		summarizeBy: sum
+		sourceColumn: lon
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Fictional'
+		dataType: boolean
+		lineageTag: a57ca490-53a5-4969-a095-07326a334760
+		summarizeBy: none
+		sourceColumn: is_fictional
+
+	column 'Villain ID'
+		dataType: string
+		isHidden
+		lineageTag: c0b0e48e-59aa-4238-8c66-dc1069a23dd1
+		summarizeBy: none
+		sourceColumn: villain_id
+
+	column 'Villain Name'
+		dataType: string
+		lineageTag: af155546-801d-48d3-bc08-fa250014b3c7
+		summarizeBy: none
+		sourceColumn: villain_name
+
+	partition Battles = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fct_battle.parquet"))
+				in
+				    Source
+

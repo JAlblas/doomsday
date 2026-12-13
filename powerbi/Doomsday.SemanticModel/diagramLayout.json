@@ -1,0 +1,226 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2295.7056958394569,
+            "y": 338.80552311120516
+          },
+          "nodeIndex": "_Measures",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.24225100339817,
+            "y": 195.24218318408441
+          },
+          "nodeIndex": "Appearances",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1493.7056958394571,
+            "y": 303.7662167689823
+          },
+          "nodeIndex": "Battle Response",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1120.4905924884811,
+            "y": 273.81236491173314
+          },
+          "nodeIndex": "Battles",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 843.160188544767,
+            "y": 627.61104622241032
+          },
+          "nodeIndex": "Box Office",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 480.27666948410695,
+            "y": 626.98496121659957
+          },
+          "nodeIndex": "Calendar",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 134.7831816026553
+          },
+          "nodeIndex": "Characters",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2579.7056958394569,
+            "y": 388.80552311120516
+          },
+          "nodeIndex": "Country Battles",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2863.7056958394569,
+            "y": 364.80552311120516
+          },
+          "nodeIndex": "Doom Reach",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2061.7056958394569,
+            "y": 314.80552311120516
+          },
+          "nodeIndex": "DQ Results",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 664.88647318764049,
+            "y": 273.89404950309807
+          },
+          "nodeIndex": "Films",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3147.7056958394569,
+            "y": 376.80552311120516
+          },
+          "nodeIndex": "Forecast",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1407.5042672943919,
+            "y": -50
+          },
+          "nodeIndex": "Locations",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 621.354258929952,
+            "y": -3.4631266003272003
+          },
+          "nodeIndex": "Phases",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3431.7056958394569,
+            "y": 338.80552311120516
+          },
+          "nodeIndex": "Rosters",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1777.7056958394571,
+            "y": 338.80552311120516
+          },
+          "nodeIndex": "Stones",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3715.7056958394569,
+            "y": 340.80552311120516
+          },
+          "nodeIndex": "Threat",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

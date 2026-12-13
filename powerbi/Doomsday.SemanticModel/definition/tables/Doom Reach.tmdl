@@ -1,0 +1,56 @@
+table 'Doom Reach'
+	lineageTag: 0c67040d-c425-4e37-b2d1-bac16435b892
+
+	column 'Base ID'
+		dataType: string
+		isHidden
+		lineageTag: f714e3ac-3119-4821-b22d-e66049665056
+		summarizeBy: none
+		sourceColumn: base_id
+
+	column 'Base Name'
+		dataType: string
+		lineageTag: eb20964c-e320-494d-9c8c-4f20a07f0c64
+		summarizeBy: none
+		sourceColumn: base_name
+
+	column Latitude
+		dataType: double
+		lineageTag: 53809556-9864-481e-b1aa-47feeae79a83
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: lat
+
+	column Longitude
+		dataType: double
+		lineageTag: 7626c3b4-ddf4-4531-bd25-437ea83f70a7
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: lon
+
+	column 'Distance Km'
+		dataType: double
+		lineageTag: 3808e014-f8f0-4f67-9fc0-db6deba90b65
+		summarizeBy: sum
+		sourceColumn: distance_km
+
+	column 'Quinjet Minutes'
+		dataType: double
+		lineageTag: ea4b184f-335c-4fb1-b26c-6cca61664e0c
+		summarizeBy: sum
+		sourceColumn: quinjet_minutes
+
+	column 'Target Rank'
+		dataType: int64
+		lineageTag: fa314073-fed1-4751-aaed-2ef91301427c
+		summarizeBy: none
+		sourceColumn: target_rank
+
+	partition 'Doom Reach' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "mart_doom_reach.parquet"))
+				in
+				    Source
+

@@ -1,0 +1,65 @@
+table Threat
+	lineageTag: 489c2fc4-c048-43b1-a11b-a92487b701a6
+
+	column Villain
+		dataType: string
+		lineageTag: 03d393c8-c05d-44c7-9cc2-802f77108a06
+		summarizeBy: none
+		sourceColumn: villain
+
+	column 'Threat Level'
+		dataType: double
+		lineageTag: a6ee3de6-7bf1-42da-b359-c4303696dd16
+		summarizeBy: sum
+		sourceColumn: threat_level
+
+	column 'Villain Power %'
+		dataType: double
+		lineageTag: 0715664b-1bcf-4b21-ab49-9654bd151c5e
+		summarizeBy: sum
+		sourceColumn: villain_power_pct
+
+	column 'Best Roster'
+		dataType: string
+		lineageTag: 67e21b78-8cdb-4f97-931f-622419278323
+		summarizeBy: none
+		sourceColumn: best_roster
+
+	column 'Team Score'
+		dataType: double
+		lineageTag: 9dcc466a-e11b-46c9-8949-37a7d4235d9a
+		summarizeBy: sum
+		sourceColumn: team_score
+
+	column 'Teams Evaluated'
+		dataType: int64
+		lineageTag: b915c979-fa90-438f-80fc-6b9774ff57de
+		summarizeBy: sum
+		sourceColumn: teams_evaluated
+
+	column 'Readiness %'
+		dataType: double
+		lineageTag: c18b00bc-0592-4609-b362-fa338472563d
+		summarizeBy: sum
+		sourceColumn: readiness_pct
+
+	column 'Threat Index'
+		dataType: double
+		lineageTag: 355a3cea-5c3c-404b-a3ff-2b1a9a876c3a
+		summarizeBy: sum
+		sourceColumn: threat_index
+
+	column 'Threat Level Label'
+		dataType: string
+		lineageTag: 615f576c-11eb-4fb0-a633-8148d192f159
+		summarizeBy: none
+		sourceColumn: threat_level_label
+
+	partition Threat = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "mart_threat_index.parquet"))
+				in
+				    Source
+

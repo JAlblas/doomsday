@@ -1,0 +1,42 @@
+table 'Country Battles'
+	lineageTag: ad24fc1c-8c22-4572-9cf7-9b0b4b81d9c2
+
+	column 'ISO N3'
+		dataType: string
+		lineageTag: 50ffd775-f6a5-440e-b0ed-fb705196c5ea
+		summarizeBy: none
+		sourceColumn: iso_n3
+
+	column Country
+		dataType: string
+		lineageTag: 6fe589dd-5be3-42da-a35c-d1830b99c58c
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country
+
+	column Battles
+		dataType: int64
+		lineageTag: 8a7e557d-ffda-4dc1-ab43-3b1a617a9368
+		summarizeBy: sum
+		sourceColumn: battles
+
+	column Sites
+		dataType: int64
+		lineageTag: 8ecac534-e01f-42f4-9903-e472c360582d
+		summarizeBy: sum
+		sourceColumn: sites
+
+	column Films
+		dataType: string
+		lineageTag: 6097f607-462f-4922-a119-4338e693c198
+		summarizeBy: none
+		sourceColumn: films
+
+	partition 'Country Battles' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "mart_country_battles.parquet"))
+				in
+				    Source
+

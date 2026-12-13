@@ -1,0 +1,75 @@
+table Locations
+	lineageTag: 7c60a096-52ff-4e97-9caa-bb2483c6c658
+
+	column 'Location ID'
+		dataType: string
+		isHidden
+		lineageTag: 9bb706b8-df96-4246-a49e-fa15a5c05ee4
+		summarizeBy: none
+		sourceColumn: location_id
+
+	column Name
+		dataType: string
+		lineageTag: 8dab0ed3-e1de-4b98-aabd-d2490bbb7959
+		dataCategory: Place
+		summarizeBy: none
+		sourceColumn: name
+
+	column Country
+		dataType: string
+		lineageTag: afeb1fb2-9f68-400e-a4f6-904cba7e2706
+		summarizeBy: none
+		sourceColumn: country
+
+	column 'ISO N3'
+		dataType: string
+		lineageTag: 530dad59-3485-46c1-88d9-f94cfe01cc83
+		summarizeBy: none
+		sourceColumn: iso_n3
+
+	column Latitude
+		dataType: double
+		lineageTag: b38c19c5-ea2c-4ac1-b2ae-0752ec606457
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: lat
+
+	column Longitude
+		dataType: double
+		lineageTag: eb3d97f2-061a-41b7-b2ed-6310cc0d01cd
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: lon
+
+	column 'Location Type'
+		dataType: string
+		lineageTag: 43483107-e99d-4681-9cca-8f6361bb5ae3
+		summarizeBy: none
+		sourceColumn: location_type
+
+	column 'Is Fictional'
+		dataType: boolean
+		lineageTag: c9514956-ab7f-4bbc-b745-8da12f5f18cf
+		summarizeBy: none
+		sourceColumn: is_fictional
+
+	column 'Is Active Base'
+		dataType: boolean
+		lineageTag: 5fb51f2b-6e79-4ea8-aae5-2c364cc830e4
+		summarizeBy: none
+		sourceColumn: is_active_base
+
+	column 'Battle Count'
+		dataType: int64
+		lineageTag: cf98740a-2226-42b8-b21b-5f99cd634b0d
+		summarizeBy: sum
+		sourceColumn: battle_count
+
+	partition Locations = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_location.parquet"))
+				in
+				    Source
+

@@ -1,0 +1,83 @@
+table 'Box Office'
+	lineageTag: eb20d543-4999-4e64-a9cc-20f902ab6c91
+
+	column 'Film ID'
+		dataType: string
+		isHidden
+		lineageTag: 6c5e8b52-afe2-4dcd-b102-5da172abd147
+		summarizeBy: none
+		sourceColumn: film_id
+
+	column Title
+		dataType: string
+		lineageTag: 4652d0f0-0bc6-4bcd-8962-71a706574c15
+		summarizeBy: none
+		sourceColumn: title
+
+	column 'Release Date'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 8a1000ca-03fc-4b51-abc4-1677c86fa2d0
+		summarizeBy: none
+		sourceColumn: release_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Phase
+		dataType: int64
+		lineageTag: b2723c27-7b6e-4e07-8920-3a5688ede4d7
+		summarizeBy: sum
+		sourceColumn: phase
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Avengers Event'
+		dataType: boolean
+		lineageTag: 7536e9aa-d08d-4d03-a287-fc2ca65f86dc
+		summarizeBy: none
+		sourceColumn: is_avengers_event
+
+	column 'Budget ($M)'
+		dataType: double
+		lineageTag: 711c4d16-d873-425b-acd5-4117177393b2
+		summarizeBy: sum
+		sourceColumn: budget_musd
+
+	column 'Opening Weekend ($M)'
+		dataType: double
+		lineageTag: 3b6fb7dc-1c5f-4d5c-a08c-be5672dafd1e
+		summarizeBy: sum
+		sourceColumn: opening_weekend_musd
+
+	column 'Worldwide Gross ($M)'
+		dataType: double
+		lineageTag: 49d8049a-ea14-4d07-8111-4c985e63a95d
+		summarizeBy: sum
+		sourceColumn: worldwide_gross_musd
+
+	column 'RT Score'
+		dataType: int64
+		lineageTag: aaf359b0-f1c9-480a-8deb-ca6fe39e9610
+		summarizeBy: sum
+		sourceColumn: rt_score
+
+	column 'Gross To Budget'
+		dataType: double
+		lineageTag: 29ff7f0c-e2b7-415d-bf03-5ab4483646db
+		summarizeBy: sum
+		sourceColumn: gross_to_budget
+
+	column 'Opening % Of WW'
+		dataType: double
+		lineageTag: 6f57c93b-e8fe-411e-b8cb-f92bb6cfc008
+		summarizeBy: sum
+		sourceColumn: opening_pct_of_ww
+
+	partition 'Box Office' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fct_box_office.parquet"))
+				in
+				    Source
+

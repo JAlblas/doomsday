@@ -1,0 +1,54 @@
+table Phases
+	lineageTag: c04f013c-c78c-464a-ba00-464206086df2
+
+	column Phase
+		dataType: int64
+		lineageTag: 2117d490-c6eb-43b4-a160-f8714f4b7a26
+		summarizeBy: none
+		sourceColumn: phase
+
+	column Saga
+		dataType: string
+		lineageTag: 02c3e249-7758-4f74-8adb-88c9b673d4a8
+		summarizeBy: none
+		sourceColumn: saga
+
+	column 'Film Count'
+		dataType: int64
+		lineageTag: ea37438a-4d95-4c5d-97b7-5ce7ec05b69f
+		summarizeBy: sum
+		sourceColumn: film_count
+
+	column 'First Release'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 800e92ab-3d02-4f37-960c-438aef0bf959
+		summarizeBy: none
+		sourceColumn: first_release
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Last Release'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: bed109c5-4ff2-4208-b94c-c4c0197c2421
+		summarizeBy: none
+		sourceColumn: last_release
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Phase Label'
+		dataType: string
+		lineageTag: 7adcbde1-aa08-4846-9a3d-8deda62f529d
+		summarizeBy: none
+		sourceColumn: phase_label
+		sortByColumn: Phase
+
+	partition Phases = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_phase.parquet"))
+				in
+				    Source
+

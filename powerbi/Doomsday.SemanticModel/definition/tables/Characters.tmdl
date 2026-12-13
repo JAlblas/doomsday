@@ -1,0 +1,105 @@
+table Characters
+	lineageTag: 845ed410-6717-4492-99ee-b778473f9d4d
+
+	column 'Character ID'
+		dataType: string
+		isHidden
+		lineageTag: 4169c055-82f0-4733-b706-5fce0802dec2
+		summarizeBy: none
+		sourceColumn: character_id
+
+	column Name
+		dataType: string
+		lineageTag: 38fdcc23-e344-4850-8f96-5d7c1089c2b3
+		summarizeBy: none
+		sourceColumn: name
+
+	column Alignment
+		dataType: string
+		lineageTag: e6418571-258c-4e10-b8ac-066b5244283d
+		summarizeBy: none
+		sourceColumn: alignment
+
+	column Team
+		dataType: string
+		lineageTag: 0f43eced-c753-4274-97ce-f1320374aa88
+		summarizeBy: none
+		sourceColumn: team
+
+	column 'Doomsday Status'
+		dataType: string
+		lineageTag: 5093e3b1-dcbd-4f8d-9f65-543b31790c9a
+		summarizeBy: none
+		sourceColumn: doomsday_status
+
+	column Strength
+		dataType: int64
+		lineageTag: 42576e10-8fda-45ae-b625-3699dbe0fcb9
+		summarizeBy: sum
+		sourceColumn: strength
+
+	column Tech
+		dataType: int64
+		lineageTag: 6608726f-e83e-4162-ab85-8ac20ab8bc86
+		summarizeBy: sum
+		sourceColumn: tech
+
+	column Magic
+		dataType: int64
+		lineageTag: a6086102-94e6-480e-8e14-4934dccf8ab1
+		summarizeBy: sum
+		sourceColumn: magic
+
+	column Leadership
+		dataType: int64
+		lineageTag: c887a1ad-f276-4b24-8eb9-4aed0bca9148
+		summarizeBy: sum
+		sourceColumn: leadership
+
+	column Cosmic
+		dataType: int64
+		lineageTag: ca404f8b-a206-48c8-b3db-9fff040c33b3
+		summarizeBy: sum
+		sourceColumn: cosmic
+
+	column 'Threat Level'
+		dataType: double
+		lineageTag: d0b8a8c0-ca90-4e94-9f55-840254c481f6
+		summarizeBy: sum
+		sourceColumn: threat_level
+
+	column 'MCU Appearances'
+		dataType: int64
+		lineageTag: d04ee78c-9a16-4774-913d-beaa5d7163f0
+		summarizeBy: sum
+		sourceColumn: mcu_appearances
+
+	column 'Weighted Appearances'
+		dataType: double
+		lineageTag: 2fb1c3e2-a44c-4ea9-8e50-8c7430a6dfcd
+		summarizeBy: sum
+		sourceColumn: weighted_appearances
+
+	column 'First Appearance'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 7da67047-5b09-46cc-8918-f43616bd22d8
+		summarizeBy: none
+		sourceColumn: first_appearance
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Is Doomsday Confirmed'
+		dataType: boolean
+		lineageTag: 2c683d23-2455-4c21-9972-b36e3b178755
+		summarizeBy: none
+		sourceColumn: is_doomsday_confirmed
+
+	partition Characters = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_character.parquet"))
+				in
+				    Source
+

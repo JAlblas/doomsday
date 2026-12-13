@@ -1,0 +1,71 @@
+table Rosters
+	lineageTag: 98120b1d-a0a4-4a9d-95a6-d75600292424
+
+	column 'Team Rank'
+		dataType: int64
+		lineageTag: a1832756-e579-4877-b377-b484cfeef0a9
+		summarizeBy: none
+		sourceColumn: team_rank
+
+	column Roster
+		dataType: string
+		lineageTag: 3f50afbd-f1f1-439b-a4f5-4317fdf2fb76
+		summarizeBy: none
+		sourceColumn: roster
+
+	column 'Team Score'
+		dataType: double
+		lineageTag: 7b496441-309b-4121-92fc-4aa395911479
+		summarizeBy: sum
+		sourceColumn: team_score
+
+	column Strength
+		dataType: int64
+		lineageTag: 512f9d36-1399-4c4e-a3ef-f26430db9068
+		summarizeBy: sum
+		sourceColumn: strength
+
+	column Tech
+		dataType: int64
+		lineageTag: f865f1e1-d7e8-4ede-9341-a38228aca593
+		summarizeBy: sum
+		sourceColumn: tech
+
+	column Magic
+		dataType: int64
+		lineageTag: 33486e95-b90d-4985-81b4-b7f026c7be98
+		summarizeBy: sum
+		sourceColumn: magic
+
+	column Leadership
+		dataType: int64
+		lineageTag: 7de205d1-ea54-4918-a825-cc8f27102f8b
+		summarizeBy: sum
+		sourceColumn: leadership
+
+	column Cosmic
+		dataType: int64
+		lineageTag: 54a5847a-225b-48e3-8e66-1f461c71319a
+		summarizeBy: sum
+		sourceColumn: cosmic
+
+	column Experience
+		dataType: double
+		lineageTag: 7b07809a-d7e1-491e-8b4e-c5bc11dcaadd
+		summarizeBy: sum
+		sourceColumn: experience
+
+	column 'Teams Evaluated'
+		dataType: int64
+		lineageTag: 2a611832-250a-4629-9220-4af700dc0db0
+		summarizeBy: sum
+		sourceColumn: teams_evaluated
+
+	partition Rosters = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "mart_roster_optimizer.parquet"))
+				in
+				    Source
+

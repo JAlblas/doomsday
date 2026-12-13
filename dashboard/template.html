@@ -57,13 +57,24 @@ section{padding:56px 0;border-top:1px solid var(--line)}
 /* roster */
 .grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px}
 .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.hero-card{background:var(--card);border-radius:12px;padding:14px;border-top:4px solid var(--red)}
+.hero-card{background:var(--card);border-radius:12px;padding:14px;border-top:4px solid var(--red);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .hero-card b{display:block;font:600 19px/1.15 "Barlow Condensed",sans-serif}
 .hero-card span{color:var(--mute);font-size:13px}
 .rows{display:grid;gap:10px}
 .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
 .row .track{height:14px;background:var(--line);border-radius:0 4px 4px 0}
 .row .bar{height:14px;background:var(--c,var(--red));border-radius:0 4px 4px 0}
+/* portraits: original SVG art from hero_art.json, or an initials disc */
+.av{display:inline-grid;place-items:center;flex:none;border-radius:50%;overflow:hidden;background:var(--line);font:800 12px/1 "Barlow Condensed",sans-serif;font-style:normal;color:#fff}
+.av svg{display:block;width:100%;height:100%}
+.av.mono{background:hsl(var(--h) 42% 38%)}
+.av.lg{width:64px;height:64px;font-size:26px;box-shadow:0 0 0 2px var(--line)}
+.av.sm{box-shadow:0 0 0 1px var(--line)}
+.av.sm{width:28px;height:28px;font-size:12px}
+.hero-card .av.lg{color:#fff;font-size:26px}
+.row.lead{grid-template-columns:11em minmax(0,1fr) 3em}
+.who{display:flex;align-items:center;gap:8px}
+.who .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row em{font-style:normal;font-variant-numeric:tabular-nums;text-align:end}
 .alt{margin-top:22px;font-size:14px;color:var(--mute)}
 .alt li{margin-bottom:6px}
@@ -106,7 +117,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
 td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
 @media(max-width:900px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.stones{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.stones{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.clock div{min-width:70px}}
+@media(max-width:520px){.stones{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.clock div{min-width:70px}.row.lead{grid-template-columns:9.5em minmax(0,1fr) 2.6em}.hero-card{padding:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -227,6 +238,14 @@ const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = v => '$' + Math.round(v).toLocaleString('en-US') + 'M';
 const short = n => n.split(' / ')[0];
+// Portraits are our own hand-drawn SVGs from hero_art.json (trusted, built into the page); any
+// character without one gets a neutral initials disc. All text still goes through esc().
+const ART = D.art || {};
+const initials = n => short(String(n || '?')).split(/[\s-]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const hue = id => [...String(id || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
+const avatar = (id, name, size) => Object.hasOwn(ART, id)
+  ? `<span class="av ${size}" aria-hidden="true">${ART[id].replaceAll(`${id}-`, `${id}-${size}-`)}</span>`
+  : `<span class="av mono ${size}" aria-hidden="true" style="--h:${hue(id)}">${esc(initials(name))}</span>`;
 
 // countdown to local midnight on release day
 const target = new Date(2026, 11, 18, 0, 0, 0);
@@ -432,7 +451,7 @@ const ro = new ResizeObserver(draw); ro.observe(svg);
 // roster
 const best = D.rosters[0];
 $('roster-lede').textContent = `SQL brute force over every 6-person team from the confirmed Doomsday cast: ${T.teams_evaluated.toLocaleString('en-US')} combinations, each scored on skill coverage plus MCU experience. The winner scores ${best.team_score} of 60.`;
-$('team').innerHTML = D.best_team.map(h => `<div class="hero-card"><b>${esc(short(h.name))}</b><span>${esc(h.team || '')} · ${esc(h.mcu_appearances)} films</span></div>`).join('');
+$('team').innerHTML = D.best_team.map(h => `<div class="hero-card">${avatar(h.character_id, h.name, 'lg')}<div><b>${esc(short(h.name))}</b><span>${esc(h.team || '')} · ${esc(h.mcu_appearances)} films</span></div></div>`).join('');
 const skills = [['Strength', best.strength], ['Tech', best.tech], ['Magic', best.magic], ['Leadership', best.leadership], ['Cosmic', best.cosmic], ['Experience', best.experience]];
 $('coverage').innerHTML = skills.map(([k, v]) => `<div class="row"><span>${k}</span><div class="track"><div class="bar" style="width:${v * 10}%"></div></div><em>${v}</em></div>`).join('');
 $('alt').innerHTML = D.rosters.slice(1, 4).map(r => `<li>${esc(r.roster.map(short).join(', '))} · ${esc(r.team_score)}</li>`).join('');
@@ -441,7 +460,7 @@ $('alt').innerHTML = D.rosters.slice(1, 4).map(r => `<li>${esc(r.roster.map(shor
 const pmax = Math.max(...D.phases.map(p => p.worldwide_gross_musd || 0));
 $('phases').innerHTML = D.phases.map(p => `<div class="row"><span>${esc(p.phase_label)}</span><div class="track"><div class="bar" style="width:${(p.worldwide_gross_musd || 0) / pmax * 100}%;--c:${p.saga === 'Infinity' ? 'var(--avg)' : 'var(--other)'}"></div></div><em>$${((p.worldwide_gross_musd || 0) / 1000).toFixed(1)}B</em></div>`).join('');
 const lmax = Math.max(...D.leaderboard.map(l => l.mcu_appearances));
-$('leaders').innerHTML = D.leaderboard.map(l => `<div class="row"><span title="${esc(l.name)}">${esc(short(l.name))}</span><div class="track"><div class="bar" style="width:${l.mcu_appearances / lmax * 100}%;--c:${l.doomsday_status === 'confirmed' ? 'var(--avg)' : 'var(--other)'}"></div></div><em>${esc(l.mcu_appearances)}</em></div>`).join('');
+$('leaders').innerHTML = D.leaderboard.map(l => `<div class="row lead"><span class="who" title="${esc(l.name)}">${avatar(l.character_id, l.name, 'sm')}<span class="nm">${esc(short(l.name))}</span></span><div class="track"><div class="bar" style="width:${l.mcu_appearances / lmax * 100}%;--c:${l.doomsday_status === 'confirmed' ? 'var(--avg)' : 'var(--other)'}"></div></div><em>${esc(l.mcu_appearances)}</em></div>`).join('');
 
 // pipeline
 const C = D.counts;

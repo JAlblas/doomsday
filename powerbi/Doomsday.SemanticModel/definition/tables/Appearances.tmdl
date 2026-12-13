@@ -1,0 +1,59 @@
+table Appearances
+	lineageTag: 4d4c768c-cd7b-4dae-8942-dd0a40aab609
+
+	column 'Appearance Key'
+		dataType: string
+		isHidden
+		lineageTag: 4aac287b-ca81-4969-b452-9ec8f13e3045
+		summarizeBy: none
+		sourceColumn: appearance_key
+
+	column 'Character ID'
+		dataType: string
+		isHidden
+		lineageTag: 2ebb7512-fe3d-4bb8-95cf-60e31e8b627f
+		summarizeBy: none
+		sourceColumn: character_id
+
+	column 'Film ID'
+		dataType: string
+		isHidden
+		lineageTag: 891a2ced-2b8c-469c-bf5e-7eb771f5c85e
+		summarizeBy: none
+		sourceColumn: film_id
+
+	column 'Role Type'
+		dataType: string
+		lineageTag: f60997b1-0a3f-404b-b9a1-d0d75ab65253
+		summarizeBy: none
+		sourceColumn: role_type
+
+	column 'Role Weight'
+		dataType: int64
+		lineageTag: 3fe98871-bfd0-4dd0-910a-fdc25e6a0382
+		summarizeBy: sum
+		sourceColumn: role_weight
+
+	column 'Release Date'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 0dbed864-7870-4a0b-9466-e18906774061
+		summarizeBy: none
+		sourceColumn: release_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Prior Appearances'
+		dataType: int64
+		lineageTag: 88512262-9f8f-4ad7-a9a5-32fa525ed435
+		summarizeBy: sum
+		sourceColumn: prior_appearances
+
+	partition Appearances = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fct_appearance.parquet"))
+				in
+				    Source
+

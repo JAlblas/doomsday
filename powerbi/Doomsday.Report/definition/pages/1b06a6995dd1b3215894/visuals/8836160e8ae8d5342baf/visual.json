@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "8836160e8ae8d5342baf",
+  "position": {
+    "x": 650,
+    "y": 225,
+    "z": 8000,
+    "height": 480,
+    "width": 610,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rosters"
+                    }
+                  },
+                  "Property": "Team Rank"
+                }
+              },
+              "queryRef": "Rosters.Team Rank",
+              "nativeQueryRef": "Team Rank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rosters"
+                    }
+                  },
+                  "Property": "Roster"
+                }
+              },
+              "queryRef": "Rosters.Roster",
+              "nativeQueryRef": "Roster"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rosters"
+                    }
+                  },
+                  "Property": "Team Score"
+                }
+              },
+              "queryRef": "Rosters.Team Score",
+              "nativeQueryRef": "Team Score"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Rosters"
+                  }
+                },
+                "Property": "Team Rank"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top 10 Avengers rosters (27,132 teams scored in SQL)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

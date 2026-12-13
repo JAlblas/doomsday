@@ -88,7 +88,7 @@ def main() -> int:
             from gold.dim_phase p left join gold.fct_box_office b using (phase)
             group by all order by p.phase"""),
         "leaderboard": rows(con, """
-            select name, alignment, doomsday_status, mcu_appearances, weighted_appearances
+            select character_id, name, alignment, doomsday_status, mcu_appearances, weighted_appearances
             from gold.dim_character where mcu_appearances > 0
             order by mcu_appearances desc, weighted_appearances desc, name limit 12"""),
         "stones": rows(con, """
@@ -113,6 +113,9 @@ def main() -> int:
     data["geo"] = build_geo(con)
     data["forecast"] = json.loads((ROOT / "analysis" / "forecast.json").read_text(encoding="utf-8"))
     con.close()
+    # Original, hand-drawn SVG portraits (character_id -> markup); the page falls back to initials.
+    art_file = DASH / "hero_art.json"
+    data["art"] = json.loads(art_file.read_text(encoding="utf-8")) if art_file.exists() else {}
 
     payload = json.dumps(data, default=default, ensure_ascii=False)
     (DASH / "data.json").write_text(json.dumps(data, default=default, indent=2, ensure_ascii=False), encoding="utf-8")

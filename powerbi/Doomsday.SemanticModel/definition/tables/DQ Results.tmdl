@@ -1,0 +1,56 @@
+table 'DQ Results'
+	lineageTag: fc659575-c733-45c5-a928-4c1755f0ad06
+
+	column 'Run Started At'
+		dataType: dateTime
+		lineageTag: 2ab3ff46-e90a-47db-b794-9fac0897993a
+		summarizeBy: none
+		sourceColumn: run_started_at
+
+	column 'Invocation ID'
+		dataType: string
+		isHidden
+		lineageTag: b0a14a2d-07d6-4e86-addf-633dca0826f9
+		summarizeBy: none
+		sourceColumn: invocation_id
+
+	column 'Test Name'
+		dataType: string
+		lineageTag: 1db3a9b7-9523-4cf7-bf18-97f0e7b0646d
+		summarizeBy: none
+		sourceColumn: test_name
+
+	column Stone
+		dataType: string
+		lineageTag: 01629d7b-1ac7-424c-9797-bf129e5e4cce
+		summarizeBy: none
+		sourceColumn: stone
+
+	column Status
+		dataType: string
+		lineageTag: 9aae9390-8b22-46a4-ae5a-5f47a169c470
+		summarizeBy: none
+		sourceColumn: status
+
+	column Failures
+		dataType: int64
+		lineageTag: 571c9252-fb22-4605-b580-43315c0296a7
+		summarizeBy: sum
+		sourceColumn: failures
+
+	column 'Run Number'
+		dataType: int64
+		lineageTag: 5e231f36-01d7-4a3a-903b-64ab427bd8df
+		summarizeBy: sum
+		sourceColumn: run_number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DQ Results' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dq_results.parquet"))
+				in
+				    Source
+

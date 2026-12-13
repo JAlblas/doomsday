@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Films","Phases","Characters","Locations","Appearances","Box Office","Battles","Battle Response","Country Battles","Doom Reach","Rosters","Threat","Forecast","DQ Results","Calendar","Stones","_Measures","DataFolder"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Films
+ref table Phases
+ref table Characters
+ref table Locations
+ref table Appearances
+ref table 'Box Office'
+ref table Battles
+ref table 'Battle Response'
+ref table 'Country Battles'
+ref table 'Doom Reach'
+ref table Rosters
+ref table Threat
+ref table Forecast
+ref table 'DQ Results'
+ref table Calendar
+ref table Stones
+ref table _Measures
+
