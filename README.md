@@ -4,6 +4,8 @@
 
 A fan-made, end-to-end data engineering + BI project: raw MCU data → Python ingest → DuckDB → dbt medallion layers → data quality tests themed as Infinity Stones → a regression forecast → a single-page dashboard.
 
+**Live dashboard: https://jalblas.github.io/doomsday/**
+
 ![dashboard](docs/dashboard.png)
 
 ## What it does
