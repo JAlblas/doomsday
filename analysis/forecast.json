@@ -1,0 +1,354 @@
+{
+  "film": "Avengers: Doomsday",
+  "release_date": "2026-12-18",
+  "star_power": 160,
+  "forecast_musd": 268.5,
+  "interval_80_musd": [
+    145.9,
+    494.1
+  ],
+  "r_squared": 0.381,
+  "n_training_films": 37,
+  "coefficients": {
+    "intercept": 4.4046,
+    "is_avengers_event": 0.5712,
+    "is_post_2020": 0.0779,
+    "log_star_power": 0.1061
+  },
+  "model": "OLS: log(opening) ~ avengers_event + post_2020 + log1p(star_power)",
+  "fitted": [
+    {
+      "film_id": "im1",
+      "title": "Iron Man",
+      "release_year": 2008,
+      "is_avengers_event": false,
+      "star_power": 0,
+      "actual": 98.6,
+      "fitted": 81.8
+    },
+    {
+      "film_id": "tih",
+      "title": "The Incredible Hulk",
+      "release_year": 2008,
+      "is_avengers_event": false,
+      "star_power": 1,
+      "actual": 55.4,
+      "fitted": 88.1
+    },
+    {
+      "film_id": "im2",
+      "title": "Iron Man 2",
+      "release_year": 2010,
+      "is_avengers_event": false,
+      "star_power": 6,
+      "actual": 128.1,
+      "fitted": 100.6
+    },
+    {
+      "film_id": "thor1",
+      "title": "Thor",
+      "release_year": 2011,
+      "is_avengers_event": false,
+      "star_power": 0,
+      "actual": 65.7,
+      "fitted": 81.8
+    },
+    {
+      "film_id": "cafa",
+      "title": "Captain America: The First Avenger",
+      "release_year": 2011,
+      "is_avengers_event": false,
+      "star_power": 0,
+      "actual": 65.1,
+      "fitted": 81.8
+    },
+    {
+      "film_id": "avg1",
+      "title": "The Avengers",
+      "release_year": 2012,
+      "is_avengers_event": true,
+      "star_power": 26,
+      "actual": 207.4,
+      "fitted": 205.5
+    },
+    {
+      "film_id": "im3",
+      "title": "Iron Man 3",
+      "release_year": 2013,
+      "is_avengers_event": false,
+      "star_power": 14,
+      "actual": 174.1,
+      "fitted": 109.1
+    },
+    {
+      "film_id": "tdw",
+      "title": "Thor: The Dark World",
+      "release_year": 2013,
+      "is_avengers_event": false,
+      "star_power": 14,
+      "actual": 85.7,
+      "fitted": 109.1
+    },
+    {
+      "film_id": "tws",
+      "title": "Captain America: The Winter Soldier",
+      "release_year": 2014,
+      "is_avengers_event": false,
+      "star_power": 17,
+      "actual": 95.0,
+      "fitted": 111.2
+    },
+    {
+      "film_id": "gotg",
+      "title": "Guardians of the Galaxy",
+      "release_year": 2014,
+      "is_avengers_event": false,
+      "star_power": 2,
+      "actual": 94.3,
+      "fitted": 91.9
+    },
+    {
+      "film_id": "aou",
+      "title": "Avengers: Age of Ultron",
+      "release_year": 2015,
+      "is_avengers_event": true,
+      "star_power": 62,
+      "actual": 191.3,
+      "fitted": 224.8
+    },
+    {
+      "film_id": "am1",
+      "title": "Ant-Man",
+      "release_year": 2015,
+      "is_avengers_event": false,
+      "star_power": 7,
+      "actual": 57.2,
+      "fitted": 102.0
+    },
+    {
+      "film_id": "cw",
+      "title": "Captain America: Civil War",
+      "release_year": 2016,
+      "is_avengers_event": true,
+      "star_power": 68,
+      "actual": 179.1,
+      "fitted": 227.0
+    },
+    {
+      "film_id": "ds1",
+      "title": "Doctor Strange",
+      "release_year": 2016,
+      "is_avengers_event": false,
+      "star_power": 4,
+      "actual": 85.1,
+      "fitted": 97.1
+    },
+    {
+      "film_id": "gotg2",
+      "title": "Guardians of the Galaxy Vol. 2",
+      "release_year": 2017,
+      "is_avengers_event": false,
+      "star_power": 6,
+      "actual": 146.5,
+      "fitted": 100.6
+    },
+    {
+      "film_id": "smh",
+      "title": "Spider-Man: Homecoming",
+      "release_year": 2017,
+      "is_avengers_event": false,
+      "star_power": 24,
+      "actual": 117.0,
+      "fitted": 115.1
+    },
+    {
+      "film_id": "rag",
+      "title": "Thor: Ragnarok",
+      "release_year": 2017,
+      "is_avengers_event": false,
+      "star_power": 37,
+      "actual": 122.7,
+      "fitted": 120.4
+    },
+    {
+      "film_id": "bp1",
+      "title": "Black Panther",
+      "release_year": 2018,
+      "is_avengers_event": false,
+      "star_power": 6,
+      "actual": 202.0,
+      "fitted": 100.6
+    },
+    {
+      "film_id": "iw",
+      "title": "Avengers: Infinity War",
+      "release_year": 2018,
+      "is_avengers_event": true,
+      "star_power": 136,
+      "actual": 257.7,
+      "fitted": 244.2
+    },
+    {
+      "film_id": "amw",
+      "title": "Ant-Man and the Wasp",
+      "release_year": 2018,
+      "is_avengers_event": false,
+      "star_power": 6,
+      "actual": 75.8,
+      "fitted": 100.6
+    },
+    {
+      "film_id": "cm",
+      "title": "Captain Marvel",
+      "release_year": 2019,
+      "is_avengers_event": false,
+      "star_power": 6,
+      "actual": 153.4,
+      "fitted": 100.6
+    },
+    {
+      "film_id": "eg",
+      "title": "Avengers: Endgame",
+      "release_year": 2019,
+      "is_avengers_event": true,
+      "star_power": 208,
+      "actual": 357.1,
+      "fitted": 255.3
+    },
+    {
+      "film_id": "ffh",
+      "title": "Spider-Man: Far From Home",
+      "release_year": 2019,
+      "is_avengers_event": false,
+      "star_power": 12,
+      "actual": 92.6,
+      "fitted": 107.4
+    },
+    {
+      "film_id": "bw",
+      "title": "Black Widow",
+      "release_year": 2021,
+      "is_avengers_event": false,
+      "star_power": 24,
+      "actual": 80.4,
+      "fitted": 124.5
+    },
+    {
+      "film_id": "sc",
+      "title": "Shang-Chi and the Legend of the Ten Rings",
+      "release_year": 2021,
+      "is_avengers_event": false,
+      "star_power": 7,
+      "actual": 75.4,
+      "fitted": 110.3
+    },
+    {
+      "film_id": "eter",
+      "title": "Eternals",
+      "release_year": 2021,
+      "is_avengers_event": false,
+      "star_power": 0,
+      "actual": 71.3,
+      "fitted": 88.5
+    },
+    {
+      "film_id": "nwh",
+      "title": "Spider-Man: No Way Home",
+      "release_year": 2021,
+      "is_avengers_event": false,
+      "star_power": 27,
+      "actual": 260.1,
+      "fitted": 126.0
+    },
+    {
+      "film_id": "mom",
+      "title": "Doctor Strange in the Multiverse of Madness",
+      "release_year": 2022,
+      "is_avengers_event": false,
+      "star_power": 27,
+      "actual": 187.4,
+      "fitted": 126.0
+    },
+    {
+      "film_id": "lat",
+      "title": "Thor: Love and Thunder",
+      "release_year": 2022,
+      "is_avengers_event": false,
+      "star_power": 24,
+      "actual": 144.2,
+      "fitted": 124.5
+    },
+    {
+      "film_id": "wf",
+      "title": "Black Panther: Wakanda Forever",
+      "release_year": 2022,
+      "is_avengers_event": false,
+      "star_power": 15,
+      "actual": 181.3,
+      "fitted": 118.7
+    },
+    {
+      "film_id": "qm",
+      "title": "Ant-Man and the Wasp: Quantumania",
+      "release_year": 2023,
+      "is_avengers_event": false,
+      "star_power": 12,
+      "actual": 106.1,
+      "fitted": 116.1
+    },
+    {
+      "film_id": "gotg3",
+      "title": "Guardians of the Galaxy Vol. 3",
+      "release_year": 2023,
+      "is_avengers_event": false,
+      "star_power": 24,
+      "actual": 118.4,
+      "fitted": 124.5
+    },
+    {
+      "film_id": "marv",
+      "title": "The Marvels",
+      "release_year": 2023,
+      "is_avengers_event": false,
+      "star_power": 6,
+      "actual": 46.1,
+      "fitted": 108.7
+    },
+    {
+      "film_id": "dpw",
+      "title": "Deadpool & Wolverine",
+      "release_year": 2024,
+      "is_avengers_event": false,
+      "star_power": 0,
+      "actual": 211.4,
+      "fitted": 88.5
+    },
+    {
+      "film_id": "bnw",
+      "title": "Captain America: Brave New World",
+      "release_year": 2025,
+      "is_avengers_event": false,
+      "star_power": 15,
+      "actual": 88.8,
+      "fitted": 118.7
+    },
+    {
+      "film_id": "tbolts",
+      "title": "Thunderbolts*",
+      "release_year": 2025,
+      "is_avengers_event": false,
+      "star_power": 27,
+      "actual": 74.3,
+      "fitted": 126.0
+    },
+    {
+      "film_id": "ff1",
+      "title": "The Fantastic Four: First Steps",
+      "release_year": 2025,
+      "is_avengers_event": false,
+      "star_power": 0,
+      "actual": 117.6,
+      "fitted": 88.5
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+character_id,name,alignment,team,doomsday_status,strength,tech,magic,leadership,cosmic,threat_level
+iron_man,Tony Stark / Iron Man,hero,Avengers,no,6,10,1,8,4,
+cap_rogers,Steve Rogers / Captain America,hero,Avengers,reported,7,3,1,10,2,
+thor,Thor,hero,Avengers,confirmed,10,2,7,7,9,
+hulk,Bruce Banner / Hulk,hero,Avengers,no,10,8,1,4,3,
+black_widow,Natasha Romanoff / Black Widow,hero,Avengers,no,4,5,1,7,1,
+hawkeye,Clint Barton / Hawkeye,hero,Avengers,no,3,4,1,5,1,
+loki,Loki,antihero,Asgard,confirmed,6,3,9,5,8,
+spider_man,Peter Parker / Spider-Man,hero,Avengers,no,7,8,1,4,2,
+dr_strange,Stephen Strange / Doctor Strange,hero,Masters of the Mystic Arts,no,3,3,10,6,8,
+black_panther,T'Challa / Black Panther,hero,Wakanda,no,7,8,2,9,2,
+shuri,Shuri / Black Panther,hero,Wakanda,confirmed,6,10,3,8,3,
+cap_wilson,Sam Wilson / Captain America,hero,Avengers,confirmed,6,6,1,9,2,
+bucky,Bucky Barnes,hero,Thunderbolts,confirmed,7,4,1,5,1,
+ant_man,Scott Lang / Ant-Man,hero,Avengers,confirmed,5,7,1,5,5,
+captain_marvel,Carol Danvers / Captain Marvel,hero,Avengers,no,10,3,2,6,10,
+scarlet_witch,Wanda Maximoff / Scarlet Witch,hero,Avengers,no,4,1,10,4,8,
+star_lord,Peter Quill / Star-Lord,hero,Guardians,no,4,6,1,6,7,
+rocket,Rocket,hero,Guardians,no,3,9,1,6,7,
+shang_chi,Shang-Chi,hero,Ten Rings,confirmed,7,2,6,6,4,
+yelena,Yelena Belova,hero,Thunderbolts,confirmed,5,4,1,6,1,
+reed,Reed Richards / Mister Fantastic,hero,Fantastic Four,confirmed,4,10,1,9,8,
+sue,Sue Storm / Invisible Woman,hero,Fantastic Four,confirmed,6,5,1,8,6,
+johnny,Johnny Storm / Human Torch,hero,Fantastic Four,confirmed,7,3,1,4,6,
+ben,Ben Grimm / The Thing,hero,Fantastic Four,confirmed,9,2,1,5,3,
+deadpool,Wade Wilson / Deadpool,antihero,X-Force,no,6,3,1,2,4,
+wolverine,Logan / Wolverine,antihero,X-Men,no,8,1,1,5,3,
+namor,Namor,antihero,Talokan,confirmed,9,4,2,8,2,
+mbaku,M'Baku,hero,Wakanda,confirmed,8,2,1,7,1,
+red_guardian,Alexei Shostakov / Red Guardian,hero,Thunderbolts,confirmed,7,2,1,4,1,
+us_agent,John Walker / U.S. Agent,antihero,Thunderbolts,confirmed,7,3,1,5,1,
+sentry,Bob Reynolds / Sentry,antihero,Thunderbolts,confirmed,10,1,3,2,9,
+ghost,Ava Starr / Ghost,antihero,Thunderbolts,confirmed,4,6,1,3,4,
+torres,Joaquin Torres / Falcon,hero,Avengers,confirmed,5,7,1,5,2,
+thanos,Thanos,villain,Black Order,no,10,6,6,9,10,10
+ultron,Ultron,villain,,no,8,10,1,6,4,7
+hela,Hela,villain,Asgard,no,9,1,8,6,8,7.5
+kang,Kang the Conqueror,villain,Council of Kangs,no,6,10,1,8,9,8
+galactus,Galactus,villain,,no,10,8,5,5,10,9.5
+dormammu,Dormammu,villain,Dark Dimension,no,8,1,10,5,10,8.5
+ego,Ego,villain,,no,9,4,6,4,10,7
+red_skull,Red Skull,villain,Hydra,no,7,7,2,7,3,5
+killmonger,Erik Killmonger,villain,,no,7,6,1,8,1,6
+gorr,Gorr the God Butcher,villain,,no,7,1,7,3,6,6.5
+zemo,Helmut Zemo,villain,,no,4,5,1,8,1,4
+doctor_doom,Victor Von Doom / Doctor Doom,villain,Latveria,confirmed,8,10,9,10,9,10

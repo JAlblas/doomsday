@@ -1,0 +1,11 @@
+.venv/
+warehouse/*.duckdb
+warehouse/*.wal
+shield_dbt/target/
+shield_dbt/logs/
+shield_dbt/dbt_packages/
+logs/
+__pycache__/
+shield_dbt/.user.yml
+# post drafts stay local
+linkedin/

@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_locations
+    description: "Places on Earth. Fictional places have approximate coordinates and no ISO code."
+    columns:
+      - name: location_id
+        data_tests:
+          - unique: {config: {tags: [stone_soul]}}
+          - not_null: {config: {tags: [stone_space]}}
+      - name: lat
+        data_tests:
+          - not_null: {config: {tags: [stone_space]}}
+          - value_between: {arguments: {min_value: -90, max_value: 90}, config: {tags: [stone_power]}}
+      - name: lon
+        data_tests:
+          - not_null: {config: {tags: [stone_space]}}
+          - value_between: {arguments: {min_value: -180, max_value: 180}, config: {tags: [stone_power]}}
+      - name: location_type
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['city', 'base', 'lair']}
+              config: {tags: [stone_power]}
+
+  - name: stg_battles
+    columns:
+      - name: battle_id
+        data_tests:
+          - unique: {config: {tags: [stone_soul]}}
+          - not_null: {config: {tags: [stone_space]}}
+      - name: film_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_films'), field: film_id}
+              config: {tags: [stone_mind]}
+      - name: location_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_locations'), field: location_id}
+              config: {tags: [stone_mind]}
+      - name: villain_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_characters'), field: character_id}
+              config: {tags: [stone_mind]}

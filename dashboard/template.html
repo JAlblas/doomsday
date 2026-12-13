@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doomsday Readiness Command Center</title>
+<meta name="claude:search" content="A fan-made data dashboard that counts down to the Avengers: Doomsday release and sums up an MCU data pipeline: a threat index gauge, a box office forecast, world maps of MCU battle sites and Doom's reach, an optimal six-hero roster and data quality checks themed as Infinity Stones. Crimson command-center styling with bar charts of opening weekends and phase grosses. Also a portfolio piece for data engineering and BI, built with DuckDB and dbt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#110b0c);--ink:light-dark(#1a1414,#f3eded);--mute:light-dark(#62595a,#a99e9f);
+--line:light-dark(#e9e3e3,#2c2223);--card:light-dark(#f7f3f3,#1b1314);
+--red:light-dark(#a8131c,#8e1018);--red-ink:#fff;--avg:light-dark(#c8202a,#e2444c);--other:light-dark(#7d8794,#6f7986);
+--doom:light-dark(#137a4b,#2fbf7c);--land:light-dark(#ddd5d5,#2e2526);
+--q1:light-dark(#f3c9cb,#4d1c20);--q2:light-dark(#e58a8f,#82232a);--q3:light-dark(#c8202a,#c8323b);--q4:light-dark(#7d0f16,#f08b90)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5.2vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-bottom:6px}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.scroll{overflow-x:auto}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.lede{color:var(--mute);max-width:68ch;margin-bottom:28px}
+/* hero */
+.hero{background:var(--red);color:var(--red-ink);padding:40px 0 44px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
+.kicker{font-weight:600;opacity:.85;margin-bottom:12px}
+.hero p.sub{opacity:.9;max-width:56ch;margin-top:14px}
+.clock{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.clock div{background:rgb(0 0 0/.22);border-radius:10px;padding:10px 14px;min-width:84px;text-align:center}
+.clock b{display:block;font:800 clamp(36px,5vw,56px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.clock span{font-size:13px;opacity:.85}
+.gauge{width:100%;max-width:440px;justify-self:center}
+.gauge text{fill:#fff;font-family:"Barlow Condensed",sans-serif}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.kpi{background:var(--bg);padding:22px clamp(16px,2vw,24px)}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi b{display:block;font:800 clamp(30px,3.6vw,44px)/1.05 "Barlow Condensed",sans-serif;margin:4px 0}
+.kpi small{color:var(--mute);font-size:13px}
+/* stones */
+.stones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.stone{background:var(--card);border-radius:14px;padding:18px 14px;text-align:center}
+.gem{width:54px;height:62px;margin:0 auto 12px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--c)}
+.stone.ok .gem{filter:drop-shadow(0 0 10px var(--c))}
+.stone.bad .gem{background:var(--line)}
+.stone h3{font-size:22px}
+.stone p{color:var(--mute);font-size:14px}
+.stat{display:inline-flex;gap:6px;align-items:center;margin-top:8px;font-size:14px;font-weight:600}
+.stat svg{width:16px;height:16px}
+.nexus{margin-top:18px;color:var(--mute);font-size:14px}
+/* roster */
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hero-card{background:var(--card);border-radius:12px;padding:14px;border-top:4px solid var(--red)}
+.hero-card b{display:block;font:600 19px/1.15 "Barlow Condensed",sans-serif}
+.hero-card span{color:var(--mute);font-size:13px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.row .track{height:14px;background:var(--line);border-radius:0 4px 4px 0}
+.row .bar{height:14px;background:var(--c,var(--red));border-radius:0 4px 4px 0}
+.row em{font-style:normal;font-variant-numeric:tabular-nums;text-align:end}
+.alt{margin-top:22px;font-size:14px;color:var(--mute)}
+.alt li{margin-bottom:6px}
+/* chart */
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#ow{width:100%;height:340px;display:block}
+#ow text{fill:var(--mute);font-size:12px;font-family:Barlow,sans-serif}
+#ow .val{fill:var(--ink);font-weight:600}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:8px;font-size:13px;line-height:1.35;opacity:0;transition:opacity .1s;z-index:5;max-width:240px}
+.note{color:var(--mute);font-size:14px;margin-top:12px;max-width:80ch}
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.views{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.views button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.views button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.views button:focus-visible{outline:2px solid var(--avg);outline-offset:2px}
+#map{width:100%;height:auto;display:block}
+#map .land{fill:var(--land);stroke:var(--bg);stroke-width:.6}
+#map .lbl{fill:var(--ink);font:600 13px Barlow,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+#map .hit{fill:transparent;cursor:pointer}
+.mapside h3{margin-bottom:12px}
+.mapside .row{grid-template-columns:8.5em minmax(0,1fr) 3.4em}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#map .lbl{display:none}}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}
+.step{background:var(--card);border-radius:12px;padding:16px;position:relative}
+.step b{display:block;font:800 28px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+:root:not([data-theme=light]) .step b{color:var(--avg)}
+.step h3{margin:6px 0 4px}
+.step p{font-size:14px;color:var(--mute)}
+footer{background:var(--red);color:var(--red-ink);padding:28px 0;font-size:14px}
+footer a{color:#fff}
+details{margin-top:22px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:2px solid var(--avg);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.stones{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.stones{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.clock div{min-width:70px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">S.H.I.E.L.D. Doomsday Readiness Command Center</p>
+      <h1 id="headline">Earth's best team cuts Doom's threat in half. It is still Doom.</h1>
+      <p class="sub" id="sub">A fan-built data platform: raw MCU data goes through a DuckDB + dbt medallion pipeline, gets checked by six Infinity Stones of data quality, and comes out here.</p>
+      <div class="clock" id="clock" aria-live="off">
+        <div><b id="cd-d">--</b><span>days</span></div>
+        <div><b id="cd-h">--</b><span>hours</span></div>
+        <div><b id="cd-m">--</b><span>minutes</span></div>
+        <div><b id="cd-s">--</b><span>seconds</span></div>
+      </div>
+    </div>
+    <svg class="gauge" id="gauge" viewBox="0 0 440 270" role="img" aria-label="Multiversal Threat Index gauge"></svg>
+  </div>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<main>
+<section id="stones-section">
+  <div class="wrap">
+    <h2 id="stones-title">The Infinity Stones of data quality</h2>
+    <p class="lede">Every dbt test is tagged with the stone it guards. A stone glows only when all its tests pass on the latest run. Any failure is logged to the TVA as a Nexus Event: an on-run-end hook writes every result to <code>tva.dq_results</code>, and the failing rows are stored for inspection.</p>
+    <div class="stones" id="stones"></div>
+    <p class="nexus" id="nexus"></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 id="forecast-title">Forecast: a big opening, but not an Endgame one</h2>
+    <p class="lede" id="forecast-lede"></p>
+    <div class="legend"><span><i style="background:var(--avg)"></i>Avengers event</span><span><i style="background:var(--other)"></i>Other MCU film</span><span><i style="background:var(--doom)"></i>Doomsday forecast (80% interval)</span></div>
+    <svg id="ow" role="img" aria-label="Domestic opening weekend by MCU film, in millions of dollars"></svg>
+    <p class="note">Domestic 3-day opening weekend, US$ millions. Model: <span id="model"></span>. Hover a column for details.</p>
+  </div>
+</section>
+
+<section id="battle-map">
+  <div class="wrap">
+    <h2 id="map-title">New York keeps getting hit. Doom is closest to New Asgard.</h2>
+    <p class="lede" id="map-lede"></p>
+    <div class="views" role="group" aria-label="Map view">
+      <button type="button" id="v-sites" aria-pressed="true">Battle sites</button>
+      <button type="button" id="v-countries" aria-pressed="false">Most attacked countries</button>
+      <button type="button" id="v-reach" aria-pressed="false">Doom's reach</button>
+    </div>
+    <div class="mapgrid">
+      <div>
+        <div class="legend" id="map-legend"></div>
+        <svg id="map" role="img" aria-label="World map of MCU battles"></svg>
+        <p class="note">Natural Earth projection. Fictional places (Wakanda, Sokovia, Latveria, Puente Antiguo, Gulmira) sit at approximate, fan-chosen coordinates. Quinjet speed assumed at 3,000 km/h.</p>
+      </div>
+      <div class="mapside"><h3 id="side-title"></h3><div class="rows" id="side"></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid2">
+    <div>
+      <h2>The optimal roster</h2>
+      <p class="lede" id="roster-lede"></p>
+      <div class="team" id="team"></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:14px">Team skill coverage (best member per skill, out of 10)</h3>
+      <div class="rows" id="coverage"></div>
+      <ol class="alt" id="alt" start="2"></ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid2">
+    <div>
+      <h2>The Infinity Saga still out-earns the Multiverse</h2>
+      <p class="lede">Worldwide gross by phase, US$ billions. Phase 6 has one film released in this dataset so far.</p>
+      <div class="rows" id="phases"></div>
+    </div>
+    <div>
+      <h2>Most experienced heroes</h2>
+      <p class="lede">MCU film appearances (cameos count). A red bar means the character is confirmed for Doomsday.</p>
+      <div class="rows" id="leaders"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How the pipeline works</h2>
+    <p class="lede">One command (<code>run_all.ps1</code>) runs every step. Bronze is rebuilt with CREATE OR REPLACE on each run, so the pipeline is snap-proof: wipe half the data, re-run, and everything comes back.</p>
+    <div class="pipe" id="pipe"></div>
+    <details>
+      <summary>Show the film data behind the charts</summary>
+      <div class="scroll"><table id="films"></table></div>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Unofficial fan project, not affiliated with Marvel or Disney. Box office figures are approximate, compiled from public sources (Box Office Mojo, The Numbers, Wikipedia). Ability scores and threat levels are fan-assigned. <span id="gen"></span></p>
+  </div>
+</footer>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+{
+const D = /*__SHIELD_DATA__*/null;
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = v => '$' + Math.round(v).toLocaleString('en-US') + 'M';
+const short = n => n.split(' / ')[0];
+
+// countdown to local midnight on release day
+const target = new Date(2026, 11, 18, 0, 0, 0);
+const pad = n => String(n).padStart(2, '0');
+const tick = () => {
+  const ms = target - new Date();
+  if (ms <= 0) {
+    $('clock').innerHTML = '<div><b>Doomsday is here</b><span>Now go compare the forecast with the actuals</span></div>';
+    return clearInterval(timer);
+  }
+  const s = Math.floor(ms / 1000);
+  $('cd-d').textContent = Math.floor(s / 86400);
+  $('cd-h').textContent = pad(Math.floor(s % 86400 / 3600));
+  $('cd-m').textContent = pad(Math.floor(s % 3600 / 60));
+  $('cd-s').textContent = pad(s % 60);
+};
+const timer = setInterval(tick, 1000); tick();
+
+const T = D.threat, F = D.forecast;
+
+// gauge: 180 degree arc, 0-100
+{
+  const cx = 220, cy = 220, r = 170, val = T.threat_index;
+  const pt = v => { const a = Math.PI * (1 - v / 100); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
+  const arc = (a, b) => { const [x1, y1] = pt(a), [x2, y2] = pt(b); return `M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}`; };
+  const ticks = [25, 50, 75].map(v => { const [x, y] = pt(v); const [x2, y2] = [cx + (x - cx) * 0.86, cy + (y - cy) * 0.86]; return `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`; }).join('');
+  $('gauge').innerHTML = `
+    <path d="${arc(0, 100)}" fill="none" stroke="rgb(0 0 0 / .25)" stroke-width="30" stroke-linecap="round"/>
+    <path d="${arc(0, val)}" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+    ${ticks}
+    <text x="${cx}" y="${cy - 40}" text-anchor="middle" font-size="96" font-weight="800">${esc(val)}</text>
+    <text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="22" font-weight="600">${esc(T.threat_level_label)} THREAT, OUT OF 100</text>
+    <text x="${cx}" y="${cy + 34}" text-anchor="middle" font-size="18" opacity=".85">Multiversal Threat Index</text>`;
+}
+
+// kpis
+const stonesOk = D.stones.filter(s => s.passed === s.tests).length;
+const kpis = [
+  ['Multiversal Threat Index', T.threat_index + '/100', `${T.threat_level_label.toLowerCase()} · Doom power ${T.villain_power_pct}%`],
+  ['Forecast opening weekend', money(F.forecast_musd), `80% interval ${money(F.interval_80_musd[0])} to ${money(F.interval_80_musd[1])}`],
+  ['Infinity Stones stable', stonesOk + ' of 6', `${D.stones.reduce((a, s) => a + s.passed, 0)} of ${D.stones.reduce((a, s) => a + s.tests, 0)} dbt tests passing`],
+  ['Team readiness', T.readiness_pct + '%', `best of ${T.teams_evaluated.toLocaleString('en-US')} teams evaluated`],
+];
+$('kpis').innerHTML = kpis.map(([l, v, s]) => `<div class="kpi"><span>${esc(l)}</span><b>${esc(v)}</b><small>${esc(s)}</small></div>`).join('');
+
+// stones
+const META = {
+  space:   ['Space', 'Completeness', '#2f6fdb'],
+  time:    ['Time', 'Timeliness', '#1f9d55'],
+  reality: ['Reality', 'Accuracy', '#d0262f'],
+  power:   ['Power', 'Validity', '#7b3fc6'],
+  mind:    ['Mind', 'Consistency', '#e2b100'],
+  soul:    ['Soul', 'Uniqueness', '#ef7a1a'],
+};
+const okIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#0aac23"/><path d="M4.5 8.2l2.2 2.2 4.6-4.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const badIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l7 13H1z" fill="#dc3c3d"/><path d="M8 6v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="12" r="1" fill="#fff"/></svg>';
+const byStone = Object.fromEntries(D.stones.map(s => [s.stone, s]));
+$('stones').innerHTML = Object.entries(META).map(([k, [name, dim, c]]) => {
+  const s = byStone[k] || {tests: 0, passed: 0};
+  const ok = s.tests > 0 && s.passed === s.tests;
+  return `<div class="stone ${ok ? 'ok' : 'bad'}" style="--c:${c}"><div class="gem"></div><h3>${name}</h3><p>${dim}</p>
+    <div class="stat">${ok ? okIcon : badIcon}${ok ? 'Stable' : 'Nexus event'} · ${s.passed}/${s.tests}</div></div>`;
+}).join('');
+const events = D.stones.flatMap(s => s.nexus_events || []);
+$('stones-title').textContent = stonesOk === 6 ? 'All six Infinity Stones are stable' : `${6 - stonesOk} Infinity Stone${6 - stonesOk > 1 ? 's' : ''} lost: the TVA has logged a Nexus Event`;
+$('nexus').textContent = events.length ? 'Nexus events on the latest run: ' + events.join(', ') : 'No Nexus events on the latest run. The Sacred Timeline is intact.';
+
+// forecast chart
+$('forecast-lede').textContent = `A regression on ${F.n_training_films} released MCU films puts the Avengers: Doomsday domestic opening at ${money(F.forecast_musd)}, with an 80% interval from ${money(F.interval_80_musd[0])} to ${money(F.interval_80_musd[1])}. Being an Avengers event is the strongest signal. The model explains only ${Math.round(F.r_squared * 100)}% of the variance, so treat the range as the real answer.`;
+$('model').textContent = F.model + `, R² ${F.r_squared}`;
+const tip = $('tip');
+const showTip = (e, html) => { tip.innerHTML = html; tip.style.opacity = 1; const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x + 'px'; tip.style.top = (e.clientY - tip.offsetHeight - 12) + 'px'; };
+const hideTip = () => tip.style.opacity = 0;
+const films = D.films.filter(f => f.status === 'released').map(f => ({...f, v: f.opening_weekend_musd}));
+films.push({title: F.film, release_date: F.release_date, v: F.forecast_musd, lo: F.interval_80_musd[0], hi: F.interval_80_musd[1], forecast: true});
+const svg = $('ow');
+const draw = () => {
+  const W = svg.clientWidth, H = svg.clientHeight, m = {t: 24, r: 8, b: 28, l: 44};
+  const max = Math.ceil(Math.max(...films.map(f => f.hi || f.v)) / 100) * 100;
+  const iw = W - m.l - m.r, ih = H - m.t - m.b, band = iw / films.length, bw = Math.min(24, band - 2);
+  const y = v => m.t + ih - v / max * ih;
+  let out = '';
+  for (let g = 0; g <= max; g += 100) out += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${m.l - 8}" y="${y(g) + 4}" text-anchor="end">${g === 0 ? '0' : '$' + g + 'M'}</text>`;
+  let lastYear = 0;
+  films.forEach((f, i) => {
+    const x = m.l + i * band + (band - bw) / 2, yr = +f.release_date.slice(0, 4), h = ih - (y(f.v) - m.t);
+    const fill = f.forecast ? 'var(--doom)' : f.is_avengers_event ? 'var(--avg)' : 'var(--other)';
+    const r = Math.min(4, bw / 2);
+    out += `<path d="M${x} ${m.t + ih} V${y(f.v) + r} q0 -${r} ${r} -${r} H${x + bw - r} q${r} 0 ${r} ${r} V${m.t + ih} Z" fill="${fill}"/>`;
+    if (f.forecast) {
+      const cx = x + bw / 2;
+      out += `<line x1="${cx}" x2="${cx}" y1="${y(f.hi)}" y2="${y(f.lo)}" stroke="var(--ink)" stroke-width="2"/><line x1="${cx - 6}" x2="${cx + 6}" y1="${y(f.hi)}" y2="${y(f.hi)}" stroke="var(--ink)" stroke-width="2"/><line x1="${cx - 6}" x2="${cx + 6}" y1="${y(f.lo)}" y2="${y(f.lo)}" stroke="var(--ink)" stroke-width="2"/>`;
+      out += `<text class="val" x="${x + bw}" y="${y(f.hi) - 8}" text-anchor="end">Doomsday ${money(f.v)}</text>`;
+    }
+    if (f.title === 'Avengers: Endgame') out += `<text class="val" x="${x + bw / 2}" y="${y(f.v) - 8}" text-anchor="middle">Endgame ${money(f.v)}</text>`;
+    if (yr !== lastYear && (yr % 3 === 2 || i === 0)) { out += `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle">${yr}</text>`; }
+    lastYear = yr;
+    out += `<rect class="hit" data-i="${i}" x="${m.l + i * band}" y="${m.t}" width="${band}" height="${ih}" fill="transparent"/>`;
+  });
+  svg.innerHTML = out;
+};
+svg.addEventListener('pointermove', e => {
+  const i = e.target.dataset && e.target.dataset.i; if (i === undefined) return hideTip();
+  const f = films[i];
+  showTip(e, f.forecast
+    ? `<b>${esc(f.title)}</b><br>Forecast ${money(f.v)}<br>80% interval ${money(f.lo)} to ${money(f.hi)}`
+    : `<b>${esc(f.title)}</b><br>${esc(f.release_date)} · Phase ${esc(f.phase)}<br>Opening ${money(f.v)}<br>Worldwide ${money(f.worldwide_gross_musd)}`);
+});
+svg.addEventListener('pointerleave', hideTip);
+const ro = new ResizeObserver(draw); ro.observe(svg);
+
+
+// maps
+{
+  const G = D.geo, svgm = $('map');
+  svgm.setAttribute('viewBox', `0 0 ${G.width} ${G.height}`);
+  const byIso = Object.fromEntries(G.country_battles.map(c => [c.iso_n3, c]));
+  const bin = n => n >= 4 ? 4 : n;
+  const qFill = n => n ? `var(--q${bin(n)})` : 'var(--land)';
+  const top = G.sites[0], first = G.reach[0];
+  $('map-lede').textContent = `${D.counts.battles} on-screen battles at ${G.sites.length} places on Earth, mapped from a location dimension and SQL haversine distances. ${top.name} has been attacked ${top.battle_count} times. From Latveria, ${short(first.base_name.split(' (')[0])} is the nearest hero base: ${first.distance_km.toLocaleString('en-US')} km, ${first.quinjet_minutes} minutes by Quinjet.`;
+  const r = n => 4 + Math.sqrt(n) * 3.2;
+  const diamond = (x, y, k, fill) => `<path d="M${x} ${y - k}L${x + k} ${y}L${x} ${y + k}L${x - k} ${y}Z" fill="${fill}" stroke="var(--card)" stroke-width="2"/>`;
+  const lair = G.lair;
+  const base = `<defs><clipPath id="globe"><path d="${G.outline}"/></clipPath></defs>
+    <path d="${G.outline}" fill="var(--card)"/>
+    <g clip-path="url(#globe)" id="lands">${G.countries.map(c => `<path class="land" data-iso="${esc(c.id)}" data-name="${esc(c.name)}" d="${c.d}"/>`).join('')}</g>
+    <g id="layer"></g>`;
+  svgm.innerHTML = base;
+  const lands = [...svgm.querySelectorAll('.land')];
+  const layer = $('layer');
+  const lairMark = (label) => `<circle cx="${lair.x}" cy="${lair.y}" r="7" fill="var(--doom)" stroke="var(--card)" stroke-width="2"/>${label ? `<text class="lbl" x="${lair.x + 10}" y="${lair.y - 8}">Latveria</text>` : ''}<circle class="hit" data-k="lair" cx="${lair.x}" cy="${lair.y}" r="14"/>`;
+  const rowsHtml = (items, max, val, lab, fmt, color) => items.map(i => `<div class="row"><span title="${esc(lab(i))}">${esc(lab(i))}</span><div class="track"><div class="bar" style="width:${val(i) / max * 100}%;--c:${color ? color(i) : 'var(--avg)'}"></div></div><em>${esc(fmt(i))}</em></div>`).join('');
+  const sw = (c, t, shape) => `<span>${shape === 'd' ? `<svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px;margin-right:6px"><path d="M7 1L13 7L7 13L1 7Z" fill="${c}"/></svg>` : `<i class="swatch" style="background:${c};${shape === 'c' ? 'border-radius:50%' : ''}"></i>`}${t}</span>`;
+
+  const views = {
+    sites() {
+      lands.forEach(p => p.style.fill = '');
+      const labelled = new Set(['new_york', 'san_francisco', 'london', 'birnin_zana']);
+      layer.innerHTML = G.bases.map(b => diamond(b.x, b.y, 6, b.is_active_base ? 'var(--ink)' : 'var(--other)')).join('')
+        + G.sites.map(s => `<circle cx="${s.x}" cy="${s.y}" r="${r(s.battle_count)}" fill="var(--avg)" fill-opacity=".85" stroke="var(--card)" stroke-width="2"/>`).join('')
+        + G.sites.filter(s => labelled.has(s.location_id)).map(s => { const left = s.location_id === 'london'; return `<text class="lbl" x="${left ? s.x - r(s.battle_count) - 4 : s.x + r(s.battle_count) + 4}" y="${s.y + 4}" text-anchor="${left ? 'end' : 'start'}">${esc(s.name.split(' (')[0])} · ${s.battle_count}</text>`; }).join('')
+        + lairMark(true)
+        + G.sites.map((s, i) => `<circle class="hit" data-k="site" data-i="${i}" cx="${s.x}" cy="${s.y}" r="${Math.max(12, r(s.battle_count) + 4)}"/>`).join('')
+        + G.bases.map((b, i) => `<circle class="hit" data-k="base" data-i="${i}" cx="${b.x}" cy="${b.y}" r="10"/>`).join('');
+      $('map-legend').innerHTML = sw('var(--avg)', 'Battle site (size = battles)', 'c') + sw('var(--ink)', 'Active hero base', 'd') + sw('var(--other)', 'Destroyed base', 'd') + sw('var(--doom)', "Doom's lair", 'c');
+      $('side-title').textContent = 'Most attacked places';
+      const list = G.sites.slice(0, 10);
+      $('side').innerHTML = rowsHtml(list, list[0].battle_count, s => s.battle_count, s => s.name.split(' (')[0], s => s.battle_count);
+    },
+    countries() {
+      lands.forEach(p => { const c = byIso[p.dataset.iso]; p.style.fill = qFill(c ? c.battles : 0); });
+      layer.innerHTML = lairMark(true);
+      $('map-legend').innerHTML = sw('var(--q1)', '1 battle') + sw('var(--q2)', '2') + sw('var(--q3)', '3') + sw('var(--q4)', '4 or more') + sw('var(--doom)', "Doom's lair", 'c');
+      $('side-title').textContent = 'Battles by country';
+      const list = G.country_battles.slice(0, 10);
+      $('side').innerHTML = rowsHtml(list, list[0].battles, c => c.battles, c => c.country, c => c.battles, c => qFill(c.battles));
+    },
+    reach() {
+      lands.forEach(p => p.style.fill = '');
+      const seen = [];
+      const labels = G.reach.filter(t => { const clash = seen.some(s => Math.hypot(s.x - t.x, s.y - t.y) < 30); if (!clash) seen.push(t); return !clash; });
+      layer.innerHTML = G.reach.map(t => `<path d="${t.arc}" fill="none" stroke="var(--doom)" stroke-width="2" stroke-linecap="round"/>`).join('')
+        + G.reach.map(t => diamond(t.x, t.y, 6, 'var(--ink)')).join('')
+        + labels.map(t => `<text class="lbl" x="${t.x + 9}" y="${t.y + 4}" ${t.x > G.width - 140 ? `text-anchor="end" dx="-18"` : ''}>${esc(t.base_name.split(' (')[0])} · ${t.quinjet_minutes} min</text>`).join('')
+        + lairMark(true)
+        + G.reach.map((t, i) => `<circle class="hit" data-k="reach" data-i="${i}" cx="${t.x}" cy="${t.y}" r="12"/>`).join('');
+      $('map-legend').innerHTML = sw('var(--doom)', 'Great-circle route from Latveria') + sw('var(--ink)', 'Active hero base', 'd');
+      $('side-title').textContent = "Doom's likely targets (Quinjet minutes)";
+      $('side').innerHTML = rowsHtml(G.reach, G.reach[G.reach.length - 1].quinjet_minutes, t => t.quinjet_minutes, t => t.base_name.split(' (')[0], t => t.quinjet_minutes, () => 'var(--doom)');
+    },
+  };
+  const show = v => {
+    for (const k of Object.keys(views)) $('v-' + k).setAttribute('aria-pressed', k === v);
+    views[v]();
+    try { localStorage.setItem('shield-map', v); } catch (e) {}
+  };
+  for (const k of Object.keys(views)) $('v-' + k).addEventListener('click', () => show(k));
+  let start = 'sites'; try { start = localStorage.getItem('shield-map') || 'sites'; } catch (e) {}
+  show(views[start] ? start : 'sites');
+
+  svgm.addEventListener('pointermove', e => {
+    const t = e.target, k = t.dataset && t.dataset.k;
+    if (k === 'site') {
+      const s = G.sites[t.dataset.i];
+      showTip(e, `<b>${esc(s.name)}</b>${s.is_fictional ? ' (fictional)' : ''}<br>${s.battles.slice(0, 6).map(b => `${esc(b.battle)} · ${esc(b.year)}`).join('<br>')}<br>Nearest base today: ${esc(s.nearest_base.split(' (')[0])}, ${esc(s.quinjet_minutes)} min`);
+    } else if (k === 'base') {
+      const b = G.bases[t.dataset.i];
+      showTip(e, `<b>${esc(b.name)}</b><br>${b.is_active_base ? 'Active hero base' : 'Destroyed'}`);
+    } else if (k === 'reach') {
+      const r2 = G.reach[t.dataset.i];
+      showTip(e, `<b>${esc(r2.base_name)}</b><br>Target #${esc(r2.target_rank)} · ${esc(r2.distance_km.toLocaleString('en-US'))} km from Latveria<br>${esc(r2.quinjet_minutes)} min by Quinjet`);
+    } else if (k === 'lair') {
+      showTip(e, '<b>Latveria</b><br>Home of Victor Von Doom. Approximate, fictional location.');
+    } else if (t.classList && t.classList.contains('land')) {
+      const c = byIso[t.dataset.iso];
+      showTip(e, `<b>${esc(t.dataset.name)}</b><br>${c ? `${c.battles} battle${c.battles > 1 ? 's' : ''}` : 'No battles on record'}`);
+    } else hideTip();
+  });
+  svgm.addEventListener('pointerleave', hideTip);
+}
+
+// roster
+const best = D.rosters[0];
+$('roster-lede').textContent = `SQL brute force over every 6-person team from the confirmed Doomsday cast: ${T.teams_evaluated.toLocaleString('en-US')} combinations, each scored on skill coverage plus MCU experience. The winner scores ${best.team_score} of 60.`;
+$('team').innerHTML = D.best_team.map(h => `<div class="hero-card"><b>${esc(short(h.name))}</b><span>${esc(h.team || '')} · ${esc(h.mcu_appearances)} films</span></div>`).join('');
+const skills = [['Strength', best.strength], ['Tech', best.tech], ['Magic', best.magic], ['Leadership', best.leadership], ['Cosmic', best.cosmic], ['Experience', best.experience]];
+$('coverage').innerHTML = skills.map(([k, v]) => `<div class="row"><span>${k}</span><div class="track"><div class="bar" style="width:${v * 10}%"></div></div><em>${v}</em></div>`).join('');
+$('alt').innerHTML = D.rosters.slice(1, 4).map(r => `<li>${esc(r.roster.map(short).join(', '))} · ${esc(r.team_score)}</li>`).join('');
+
+// phases & leaderboard
+const pmax = Math.max(...D.phases.map(p => p.worldwide_gross_musd || 0));
+$('phases').innerHTML = D.phases.map(p => `<div class="row"><span>${esc(p.phase_label)}</span><div class="track"><div class="bar" style="width:${(p.worldwide_gross_musd || 0) / pmax * 100}%;--c:${p.saga === 'Infinity' ? 'var(--avg)' : 'var(--other)'}"></div></div><em>$${((p.worldwide_gross_musd || 0) / 1000).toFixed(1)}B</em></div>`).join('');
+const lmax = Math.max(...D.leaderboard.map(l => l.mcu_appearances));
+$('leaders').innerHTML = D.leaderboard.map(l => `<div class="row"><span title="${esc(l.name)}">${esc(short(l.name))}</span><div class="track"><div class="bar" style="width:${l.mcu_appearances / lmax * 100}%;--c:${l.doomsday_status === 'confirmed' ? 'var(--avg)' : 'var(--other)'}"></div></div><em>${esc(l.mcu_appearances)}</em></div>`).join('');
+
+// pipeline
+const C = D.counts;
+const steps = [
+  ['Bronze', 'Sacred Timeline', `${C.films} films, ${C.characters} characters, ${C.appearances} appearances, ${C.locations} places and ${C.battles} battles landed raw in DuckDB by Python.`],
+  ['Silver', 'Cleaned', 'dbt views cast types, trim text and build keys.'],
+  ['Gold', 'Star schema', `${C.models} dbt models: dims, facts and marts for the roster and the threat index.`],
+  ['Stones', 'Data quality', `${D.stones.reduce((a, s) => a + s.tests, 0)} tests in six stones, logged to the TVA after every run.`],
+  ['Output', 'Forecast + dashboard', 'Numpy OLS forecast, then JSON baked into this single page.'],
+];
+$('pipe').innerHTML = steps.map(([a, b, c]) => `<div class="step"><b>${a}</b><h3>${b}</h3><p>${esc(c)}</p></div>`).join('');
+
+// table view
+const cols = [['Film', 'title'], ['Released', 'release_date'], ['Phase', 'phase', 1], ['Opening $M', 'opening_weekend_musd', 1], ['Worldwide $M', 'worldwide_gross_musd', 1], ['Budget $M', 'budget_musd', 1], ['RT %', 'rt_score', 1]];
+$('films').innerHTML = `<thead><tr>${cols.map(([h, , n]) => `<th class="${n ? 'n' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${D.films.map(f => `<tr>${cols.map(([, k, n]) => `<td class="${n ? 'n' : ''}">${esc(f[k] ?? '—')}</td>`).join('')}</tr>`).join('')}</tbody>`;
+$('gen').textContent = 'Data built ' + D.generated_at.replace('T', ' ') + '.';
+}
+</script>
+</body>
+</html>

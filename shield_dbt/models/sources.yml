@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: sacred_timeline
+    description: "Bronze layer: raw CSVs landed as-is (all varchar) by ingest/load_bronze.py."
+    schema: bronze
+    tables:
+      - name: films
+      - name: characters
+      - name: appearances
+      - name: locations
+      - name: battles

@@ -1,0 +1,40 @@
+film_id,title,release_date,phase,saga,runtime_min,budget_musd,opening_weekend_musd,worldwide_gross_musd,rt_score,is_avengers_event,status
+im1,Iron Man,2008-05-02,1,Infinity,126,140,98.6,585.8,94,false,released
+tih,The Incredible Hulk,2008-06-13,1,Infinity,112,150,55.4,264.8,67,false,released
+im2,Iron Man 2,2010-05-07,1,Infinity,124,200,128.1,623.9,71,false,released
+thor1,Thor,2011-05-06,1,Infinity,115,150,65.7,449.3,77,false,released
+cafa,Captain America: The First Avenger,2011-07-22,1,Infinity,124,140,65.1,370.6,80,false,released
+avg1,The Avengers,2012-05-04,1,Infinity,143,220,207.4,1518.8,91,true,released
+im3,Iron Man 3,2013-05-03,2,Infinity,130,200,174.1,1214.8,79,false,released
+tdw,Thor: The Dark World,2013-11-08,2,Infinity,112,170,85.7,644.8,66,false,released
+tws,Captain America: The Winter Soldier,2014-04-04,2,Infinity,136,170,95.0,714.4,90,false,released
+gotg,Guardians of the Galaxy,2014-08-01,2,Infinity,121,170,94.3,773.3,92,false,released
+aou,Avengers: Age of Ultron,2015-05-01,2,Infinity,141,365,191.3,1402.8,76,true,released
+am1,Ant-Man,2015-07-17,2,Infinity,117,130,57.2,519.3,83,false,released
+cw,Captain America: Civil War,2016-05-06,3,Infinity,147,250,179.1,1153.3,90,true,released
+ds1,Doctor Strange,2016-11-04,3,Infinity,115,165,85.1,677.7,89,false,released
+gotg2,Guardians of the Galaxy Vol. 2,2017-05-05,3,Infinity,136,200,146.5,863.8,85,false,released
+smh,Spider-Man: Homecoming,2017-07-07,3,Infinity,133,175,117.0,880.2,92,false,released
+rag,Thor: Ragnarok,2017-11-03,3,Infinity,130,180,122.7,855.3,93,false,released
+bp1,Black Panther,2018-02-16,3,Infinity,134,200,202.0,1349.9,96,false,released
+iw,Avengers: Infinity War,2018-04-27,3,Infinity,149,325,257.7,2052.4,85,true,released
+amw,Ant-Man and the Wasp,2018-07-06,3,Infinity,118,162,75.8,622.7,87,false,released
+cm,Captain Marvel,2019-03-08,3,Infinity,123,175,153.4,1131.4,79,false,released
+eg,Avengers: Endgame,2019-04-26,3,Infinity,181,356,357.1,2799.4,94,true,released
+ffh,Spider-Man: Far From Home,2019-07-02,3,Infinity,129,160,92.6,1132.7,90,false,released
+bw,Black Widow,2021-07-09,4,Multiverse,134,200,80.4,379.8,79,false,released
+sc,Shang-Chi and the Legend of the Ten Rings,2021-09-03,4,Multiverse,132,150,75.4,432.2,91,false,released
+eter,Eternals,2021-11-05,4,Multiverse,156,200,71.3,402.1,47,false,released
+nwh,Spider-Man: No Way Home,2021-12-17,4,Multiverse,148,200,260.1,1921.8,93,false,released
+mom,Doctor Strange in the Multiverse of Madness,2022-05-06,4,Multiverse,126,200,187.4,955.8,74,false,released
+lat,Thor: Love and Thunder,2022-07-08,4,Multiverse,119,250,144.2,760.9,63,false,released
+wf,Black Panther: Wakanda Forever,2022-11-11,4,Multiverse,161,250,181.3,859.2,84,false,released
+qm,Ant-Man and the Wasp: Quantumania,2023-02-17,5,Multiverse,125,200,106.1,476.1,46,false,released
+gotg3,Guardians of the Galaxy Vol. 3,2023-05-05,5,Multiverse,150,250,118.4,845.6,82,false,released
+marv,The Marvels,2023-11-10,5,Multiverse,105,220,46.1,206.1,62,false,released
+dpw,Deadpool & Wolverine,2024-07-26,5,Multiverse,128,200,211.4,1338.1,78,false,released
+bnw,Captain America: Brave New World,2025-02-14,5,Multiverse,118,180,88.8,415.1,48,false,released
+tbolts,Thunderbolts*,2025-05-02,5,Multiverse,127,180,74.3,382.4,88,false,released
+ff1,The Fantastic Four: First Steps,2025-07-25,6,Multiverse,115,200,117.6,521.9,86,false,released
+sbnd,Spider-Man: Brand New Day,2026-07-31,6,Multiverse,,,,,,false,awaiting_data
+doom,Avengers: Doomsday,2026-12-18,6,Multiverse,,,,,,true,upcoming

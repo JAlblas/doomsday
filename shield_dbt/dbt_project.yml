@@ -1,0 +1,27 @@
+name: shield
+version: "1.0.0"
+config-version: 2
+profile: shield
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  shield:
+    silver:
+      +schema: silver
+      +materialized: view
+    gold:
+      +schema: gold
+      +materialized: table
+
+data_tests:
+  shield:
+    # Every failing row is kept for inspection: the TVA keeps records of every variant.
+    +store_failures: true
+    +schema: tva
+
+on-run-end:
+  - "{{ log_infinity_stones(results) }}"

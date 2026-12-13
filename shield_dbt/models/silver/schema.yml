@@ -1,0 +1,113 @@
+version: 2
+
+# Each test carries a tag naming its Infinity Stone of Data Quality:
+#   space = completeness   time = timeliness   reality = accuracy
+#   power = validity       mind = consistency  soul = uniqueness
+
+models:
+  - name: stg_films
+    description: "Typed MCU films. Money columns are in millions of USD; opening weekend is the domestic 3-day."
+    columns:
+      - name: film_id
+        data_tests:
+          - unique: {config: {tags: [stone_soul]}}
+          - not_null: {config: {tags: [stone_space]}}
+      - name: title
+        data_tests:
+          - unique: {config: {tags: [stone_soul]}}
+          - not_null: {config: {tags: [stone_space]}}
+      - name: release_date
+        data_tests:
+          - not_null: {config: {tags: [stone_space]}}
+      - name: phase
+        data_tests:
+          - not_null: {config: {tags: [stone_space]}}
+          - accepted_values:
+              arguments: {values: [1, 2, 3, 4, 5, 6], quote: false}
+              config: {tags: [stone_power]}
+      - name: saga
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['Infinity', 'Multiverse']}
+              config: {tags: [stone_power]}
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['released', 'upcoming', 'awaiting_data']}
+              config: {tags: [stone_power]}
+      - name: worldwide_gross_musd
+        data_tests:
+          - not_null:
+              config: {tags: [stone_space], where: "status = 'released'"}
+          - value_between:
+              arguments: {min_value: 0, max_value: 5000}
+              config: {tags: [stone_power]}
+      - name: opening_weekend_musd
+        data_tests:
+          - not_null:
+              config: {tags: [stone_space], where: "status = 'released'"}
+      - name: budget_musd
+        data_tests:
+          - not_null:
+              config: {tags: [stone_space], where: "status = 'released'"}
+          - value_between:
+              arguments: {min_value: 1, max_value: 1000}
+              config: {tags: [stone_power]}
+      - name: rt_score
+        data_tests:
+          - value_between:
+              arguments: {min_value: 0, max_value: 100}
+              config: {tags: [stone_power]}
+
+  - name: stg_characters
+    columns:
+      - name: character_id
+        data_tests:
+          - unique: {config: {tags: [stone_soul]}}
+          - not_null: {config: {tags: [stone_space]}}
+      - name: alignment
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['hero', 'antihero', 'villain']}
+              config: {tags: [stone_power]}
+      - name: doomsday_status
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['confirmed', 'reported', 'no']}
+              config: {tags: [stone_power]}
+      - name: strength
+        data_tests:
+          - value_between: {arguments: {min_value: 1, max_value: 10}, config: {tags: [stone_power]}}
+      - name: tech
+        data_tests:
+          - value_between: {arguments: {min_value: 1, max_value: 10}, config: {tags: [stone_power]}}
+      - name: magic
+        data_tests:
+          - value_between: {arguments: {min_value: 1, max_value: 10}, config: {tags: [stone_power]}}
+      - name: leadership
+        data_tests:
+          - value_between: {arguments: {min_value: 1, max_value: 10}, config: {tags: [stone_power]}}
+      - name: cosmic
+        data_tests:
+          - value_between: {arguments: {min_value: 1, max_value: 10}, config: {tags: [stone_power]}}
+
+  - name: stg_appearances
+    columns:
+      - name: appearance_key
+        data_tests:
+          - unique: {config: {tags: [stone_soul]}}
+      - name: role_type
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['lead', 'supporting', 'cameo']}
+              config: {tags: [stone_power]}
+      - name: film_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_films'), field: film_id}
+              config: {tags: [stone_mind]}
+      - name: character_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_characters'), field: character_id}
+              config: {tags: [stone_mind]}

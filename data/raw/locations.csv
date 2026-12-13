@@ -1,0 +1,33 @@
+location_id,name,country,iso_n3,lat,lon,location_type,is_fictional,is_active_base
+new_york,New York City,United States,840,40.7128,-74.0060,city,false,false
+watchtower,Watchtower (Midtown Manhattan),United States,840,40.7527,-73.9772,base,false,true
+sanctum,Sanctum Sanctorum (Greenwich Village),United States,840,40.7290,-74.0007,base,false,true
+avengers_compound,Avengers Compound (upstate New York),United States,840,41.7000,-74.2000,base,true,false
+new_asgard,New Asgard (Tønsberg),Norway,578,59.2675,10.4076,base,true,true
+birnin_zana,Birnin Zana (Wakanda),,,2.5000,33.0000,base,true,true
+kamar_taj,Kamar-Taj (Kathmandu),Nepal,524,27.7172,85.3240,base,true,true
+latveria,Latveria,,,45.5000,21.5000,lair,true,false
+puente_antiguo,Puente Antiguo (New Mexico),United States,840,34.4000,-106.9000,city,true,false
+gulmira,Gulmira,Afghanistan,004,34.5000,70.5000,city,true,false
+rio,Rio de Janeiro,Brazil,076,-22.9068,-43.1729,city,false,false
+culver,Culver University (Virginia),United States,840,37.2700,-79.9400,city,true,false
+monaco,Monaco,Monaco,492,43.7384,7.4246,city,false,false
+malibu,Malibu,United States,840,34.0259,-118.7798,city,false,false
+miami,Miami,United States,840,25.7617,-80.1918,city,false,false
+washington,Washington D.C.,United States,840,38.9072,-77.0369,city,false,false
+london,London,United Kingdom,826,51.5074,-0.1278,city,false,false
+sokovia,Novi Grad (Sokovia),,,48.8000,20.0000,city,true,false
+seoul,Seoul,South Korea,410,37.5665,126.9780,city,false,false
+johannesburg,Johannesburg,South Africa,710,-26.2041,28.0473,city,false,false
+lagos,Lagos,Nigeria,566,6.5244,3.3792,city,false,false
+leipzig,Leipzig/Halle Airport,Germany,276,51.4239,12.2364,city,false,false
+siberia,Hydra Siberian facility,Russia,643,61.5000,99.0000,city,true,false
+hong_kong,Hong Kong,China,156,22.3193,114.1694,city,false,false
+busan,Busan,South Korea,410,35.1796,129.0756,city,false,false
+edinburgh,Edinburgh,United Kingdom,826,55.9533,-3.1883,city,false,false
+los_angeles,Los Angeles,United States,840,34.0522,-118.2437,city,false,false
+venice,Venice,Italy,380,45.4408,12.3155,city,false,false
+prague,Prague,Czechia,203,50.0755,14.4378,city,false,false
+san_francisco,San Francisco,United States,840,37.7749,-122.4194,city,false,false
+macau,Macau,China,156,22.1987,113.5439,city,false,false
+budapest,Budapest,Hungary,348,47.4979,19.0402,city,false,false

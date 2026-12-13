@@ -1,0 +1,38 @@
+battle_id,film_id,location_id,name,villain_id
+b01,im1,gulmira,Iron Man liberates Gulmira,
+b02,tih,rio,Escape from Rio de Janeiro,
+b03,tih,culver,Battle of Culver University,
+b04,tih,new_york,Battle of Harlem,
+b05,im2,monaco,Whiplash at the Monaco Grand Prix,
+b06,thor1,puente_antiguo,The Destroyer in Puente Antiguo,loki
+b07,avg1,new_york,Battle of New York,loki
+b08,im3,malibu,Attack on the Malibu mansion,
+b09,im3,miami,Final battle at the Miami docks,
+b10,tdw,london,Battle of Greenwich,
+b11,tws,washington,Battle at the Triskelion,
+b12,aou,seoul,Chase through Seoul,ultron
+b13,aou,johannesburg,Hulk vs. Hulkbuster in Johannesburg,ultron
+b14,aou,sokovia,Battle of Sokovia,ultron
+b15,cw,lagos,Lagos incident,
+b16,cw,leipzig,Airport battle at Leipzig/Halle,
+b17,cw,siberia,Showdown in Siberia,zemo
+b18,ds1,hong_kong,Defense of the Hong Kong Sanctum,dormammu
+b19,bp1,busan,Casino chase in Busan,
+b20,bp1,birnin_zana,Battle for the throne of Wakanda,killmonger
+b21,iw,new_york,Ebony Maw over Greenwich Village,thanos
+b22,iw,edinburgh,Ambush in Edinburgh,thanos
+b23,iw,birnin_zana,Battle of Wakanda,thanos
+b24,cm,los_angeles,Skrull chase through Los Angeles,
+b25,eg,avengers_compound,Battle of Earth,thanos
+b26,ffh,venice,Water Elemental in Venice,
+b27,ffh,prague,Fire Elemental in Prague,
+b28,ffh,london,Battle of London,
+b29,bw,budapest,Budapest chase,
+b30,sc,san_francisco,Bus fight in San Francisco,
+b31,sc,macau,Golden Daggers Club fight in Macau,
+b32,nwh,new_york,Battle at the Statue of Liberty,
+b33,mom,new_york,Gargantos in New York,
+b34,am1,san_francisco,Battle at Pym Technologies,
+b35,amw,san_francisco,Chase through San Francisco,
+b36,bnw,washington,Red Hulk at the White House,
+b37,tbolts,new_york,The Void over New York,
