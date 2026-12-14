@@ -119,6 +119,52 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
 @media(max-width:900px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.stones{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.stones{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.clock div{min-width:70px}.row.lead{grid-template-columns:9.5em minmax(0,1fr) 2.6em}.hero-card{padding:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* fun: toast (shared by the easter eggs below; auto-dismisses, closable) */
+.fun-toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);z-index:20;display:flex;gap:12px;align-items:center;max-width:min(92vw,460px);background:var(--ink);color:var(--bg);padding:10px 10px 10px 16px;border-radius:10px;font-size:14px;line-height:1.4;box-shadow:0 8px 28px rgb(0 0 0/.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.fun-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.fun-toast b{font-family:"Barlow Condensed",sans-serif;letter-spacing:.04em}
+.fun-toast button{flex:none;min-width:36px;min-height:36px;border:0;border-radius:8px;background:transparent;color:inherit;font:600 18px/1 Barlow,sans-serif;cursor:pointer}
+.fun-toast button:focus-visible{outline:2px solid var(--avg)}
+/* fun: briefing ticker (rotating dry S.H.I.E.L.D. memos under the countdown) */
+.fun-brief{margin-top:14px;font-size:13px;opacity:.85;min-height:2.8em;max-width:56ch;transition:opacity .35s}
+.fun-brief.out{opacity:0}
+/* fun: countdown glitch (brief RGB split every so often, more often in the last 24h) */
+.clock.fun-glitch b{animation:fun-glitch .42s steps(2) 1}
+@keyframes fun-glitch{0%{text-shadow:2px 0 #0ff,-2px 0 #ff2b6e;transform:translateX(1px) skewX(-6deg)}40%{text-shadow:-3px 0 #0ff,3px 0 #ff2b6e;transform:translateX(-2px)}70%{text-shadow:1px 0 #0ff,-1px 0 #ff2b6e;clip-path:inset(30% 0 20% 0)}100%{text-shadow:none;transform:none;clip-path:none}}
+/* fun: gauge overload (6 clicks on the gauge) */
+.gauge.fun-shake{animation:fun-shake .5s ease-in-out 2}
+@keyframes fun-shake{0%,100%{transform:none}20%{transform:rotate(-2deg)}40%{transform:rotate(2.5deg)}60%{transform:rotate(-1.5deg)}80%{transform:rotate(1deg)}}
+/* fun: stone touch (stable stones pulse, unstable ones glitch) */
+.stone .gem{transition:transform .2s}
+.stone.fun-pulse .gem{animation:fun-pulse .9s ease-out 1}
+@keyframes fun-pulse{0%{transform:scale(1)}30%{transform:scale(1.22) rotate(8deg);filter:drop-shadow(0 0 22px var(--c)) brightness(1.3)}100%{transform:scale(1)}}
+.stone.fun-nope{animation:fun-shake .35s ease-in-out 2}
+/* fun: snap (dusts half the roster, the pipeline brings it back) */
+.fun-link{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.fun-link:focus-visible{outline:2px solid var(--avg);outline-offset:2px}
+.hero-card,.row.lead{transition:opacity .9s ease-in,filter .9s ease-in,transform .9s ease-in}
+.fun-dusted{opacity:.07;filter:blur(3px) grayscale(1) sepia(.6);transform:translate(14px,-10px) skewX(-8deg)}
+/* fun: Avengers, assemble (Konami code) */
+.fun-assemble .hero-card{animation:fun-assemble .7s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i) * 110ms)}
+@keyframes fun-assemble{from{opacity:0;transform:translate(var(--fx),var(--fy)) scale(.6)}to{opacity:1;transform:none}}
+.fun-jet{position:fixed;top:18%;left:-120px;width:110px;z-index:19;pointer-events:none;animation:fun-fly 2.4s ease-in-out 1 forwards}
+@keyframes fun-fly{0%{transform:translate(0,40px) rotate(-4deg)}50%{transform:translate(55vw,-10px) rotate(3deg)}100%{transform:translate(calc(100vw + 240px),-60px) rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){.clock.fun-glitch b,.gauge.fun-shake,.stone.fun-pulse .gem,.stone.fun-nope,.fun-assemble .hero-card{animation:none}.fun-jet{display:none}.fun-dusted{transform:none;filter:grayscale(1)}}
+/* DOOMBOT: Latverian Broadcast. Opt-in only (type "doom", or open the page with #latveria). Session-only, never persisted. Delete every DOOMBOT block to undo. */
+:root.doom-broadcast{--bg:light-dark(#ffffff,#0b120e);--ink:light-dark(#121a15,#e8f1ec);--mute:light-dark(#56605a,#9eaba3);--line:light-dark(#dfe5e1,#233029);--card:light-dark(#f2f5f3,#121b16);--red:light-dark(#1f3a2b,#17301f);--avg:light-dark(#2a7a4f,#4cc488);--other:light-dark(#6d7572,#7c8582);--doom:light-dark(#8a6d12,#d4b13c);--land:light-dark(#d6dbd8,#26302b);--q1:light-dark(#cfe6d8,#1c3a29);--q2:light-dark(#8cc7a4,#256b43);--q3:light-dark(#2a7a4f,#3a9e66);--q4:light-dark(#123d26,#9fe0bb)}
+:root.doom-broadcast .hero,:root.doom-broadcast footer{background-image:radial-gradient(circle at 12px 12px,rgb(255 255 255/.12) 1.6px,transparent 2.2px),linear-gradient(180deg,rgb(255 255 255/.05),rgb(0 0 0/.2));background-size:48px 48px,100% 100%}
+.doom-banner{position:sticky;top:0;z-index:18;display:flex;align-items:center;gap:14px;padding:10px clamp(16px,3vw,32px);background:#0e1a13;color:#d9f2e3;border-bottom:3px solid #4cc488;font-size:14px;line-height:1.4;animation:doom-drop .45s ease-out}
+.doom-banner p{flex:1}
+.doom-banner b{font:800 17px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:#7ee0a8}
+.doom-banner svg{width:36px;height:36px;flex:none}
+.doom-banner button{flex:none;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #4cc488;background:transparent;color:inherit;font:600 14px Barlow,sans-serif;cursor:pointer}
+.doom-banner button:focus-visible{outline:2px solid #7ee0a8;outline-offset:2px}
+@keyframes doom-drop{from{transform:translateY(-100%)}to{transform:none}}
+/* DOOMBOT: gauge decree (original texts hidden for ~2.6s, then restored) */
+.gauge.doom-decree>text{visibility:hidden}
+.gauge .doom-g{animation:doom-flicker .5s steps(3) 1}
+@keyframes doom-flicker{0%{opacity:0}33%{opacity:1}55%{opacity:.35}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.doom-banner,.gauge .doom-g{animation:none}}
 </style>
 </head>
 <body>
@@ -134,6 +180,7 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
         <div><b id="cd-m">--</b><span>minutes</span></div>
         <div><b id="cd-s">--</b><span>seconds</span></div>
       </div>
+      <p class="fun-brief" id="fun-brief" aria-live="off"></p><!-- fun: briefing ticker -->
     </div>
     <svg class="gauge" id="gauge" viewBox="0 0 440 270" role="img" aria-label="Multiversal Threat Index gauge"></svg>
   </div>
@@ -181,7 +228,7 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
   </div>
 </section>
 
-<section>
+<section id="roster">
   <div class="wrap grid2">
     <div>
       <h2>The optimal roster</h2>
@@ -214,7 +261,7 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
 <section>
   <div class="wrap">
     <h2>How the pipeline works</h2>
-    <p class="lede">One command (<code>run_all.ps1</code>) runs every step. Bronze is rebuilt with CREATE OR REPLACE on each run, so the pipeline is snap-proof: wipe half the data, re-run, and everything comes back.</p>
+    <p class="lede">One command (<code>run_all.ps1</code>) runs every step. Bronze is rebuilt with CREATE OR REPLACE on each run, so the pipeline is <button type="button" class="fun-link" id="fun-snap" title="Test it">snap-proof</button><!-- fun: snap trigger -->: wipe half the data, re-run, and everything comes back.</p>
     <div class="pipe" id="pipe"></div>
     <details>
       <summary>Show the film data behind the charts</summary>
@@ -477,6 +524,223 @@ $('pipe').innerHTML = steps.map(([a, b, c]) => `<div class="step"><b>${a}</b><h3
 const cols = [['Film', 'title'], ['Released', 'release_date'], ['Phase', 'phase', 1], ['Opening $M', 'opening_weekend_musd', 1], ['Worldwide $M', 'worldwide_gross_musd', 1], ['Budget $M', 'budget_musd', 1], ['RT %', 'rt_score', 1]];
 $('films').innerHTML = `<thead><tr>${cols.map(([h, , n]) => `<th class="${n ? 'n' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${D.films.map(f => `<tr>${cols.map(([, k, n]) => `<td class="${n ? 'n' : ''}">${esc(f[k] ?? '—')}</td>`).join('')}</tr>`).join('')}</tbody>`;
 $('gen').textContent = 'Data built ' + D.generated_at.replace('T', ' ') + '.';
+
+/* fun: shared helpers for the easter eggs. Everything below is decorative: it never changes data. */
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const replay = (el, cls, ms) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); };
+/* fun: toast */
+const toastEl = document.createElement('div');
+toastEl.className = 'fun-toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite');
+toastEl.innerHTML = '<span></span><button type="button" aria-label="Dismiss">×</button>';
+document.body.appendChild(toastEl);
+let toastTimer;
+const hideToast = () => { toastEl.classList.remove('on'); clearTimeout(toastTimer); };
+toastEl.querySelector('button').addEventListener('click', hideToast);
+const toast = (html, ms = 4200) => { toastEl.firstChild.innerHTML = html; toastEl.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, ms); };
+addEventListener('keydown', e => { if (e.key === 'Escape') hideToast(); });
+
+/* fun: briefing ticker */
+{
+  const memos = [
+    'Briefing: all agents are reminded the Quinjet is not a personal vehicle.',
+    'Facilities: please return borrowed hammers to the armory. If you can lift them.',
+    'Advisory: the Tesseract is not a desk ornament. It never was.',
+    'Data office: dbt tests are mandatory, even for gods.',
+    'Status: Sacred Timeline nominally intact. Nexus events are filed in triplicate.',
+    'HR: "I can do this all day" is not a valid timesheet entry.',
+    'Advisory: do not snap near production data. The pipeline is snap-proof, but still.',
+    'Helicarrier galley: the coffee has been reclassified as a Level 7 threat.',
+    'Reminder: shields are to be thrown at threats, not at colleagues.',
+    'Security: someone keeps entering ↑↑↓↓←→←→BA on the command console. Stop that.',
+  ];
+  const el = $('fun-brief');
+  let i = Math.floor(Math.random() * memos.length);
+  el.textContent = memos[i];
+  setInterval(() => {
+    if (document.hidden) return;
+    el.classList.add('out');
+    setTimeout(() => { i = (i + 1) % memos.length; el.textContent = memos[i]; el.classList.remove('out'); }, calm.matches ? 0 : 360);
+  }, 7000);
+}
+
+/* fun: countdown glitch */
+{
+  const clock = $('clock');
+  const glitch = () => {
+    const left = target - new Date();
+    if (left > 0 && !calm.matches && !document.hidden) replay(clock, 'fun-glitch', 450);
+    setTimeout(glitch, left < 864e5 ? 2500 + Math.random() * 3000 : 14000 + Math.random() * 12000);
+  };
+  setTimeout(glitch, 6000);
+}
+
+/* fun: gauge overload, click the gauge six times */
+{
+  const g = $('gauge'), lines = [
+    'Threat Index re-measured: still ' + T.threat_index + '. Clicking harder does not lower it.',
+    'Director\'s note: the gauge is not a stress ball.',
+    'Recalibration complete. The number is the number.',
+  ];
+  let clicks = 0, n = 0, reset;
+  g.addEventListener('click', () => {
+    clearTimeout(reset); reset = setTimeout(() => clicks = 0, 2500);
+    if (++clicks < 6) return;
+    clicks = 0;
+    replay(g, 'fun-shake', 1100);
+    toast('<b>GAUGE OVERLOAD.</b> ' + esc(lines[n++ % lines.length]));
+  });
+}
+
+/* fun: stone touch, click a stone; touch every stable one for a bonus */
+{
+  const touched = new Set();
+  const okCount = document.querySelectorAll('#stones .stone.ok').length;
+  $('stones').addEventListener('click', e => {
+    const st = e.target.closest('.stone'); if (!st) return;
+    const name = st.querySelector('h3').textContent;
+    if (st.classList.contains('bad')) {
+      replay(st, 'fun-nope', 800);
+      return toast(`<b>${esc(name.toUpperCase())} STONE UNSTABLE.</b> The TVA has been notified. Again.`);
+    }
+    replay(st, 'fun-pulse', 950);
+    touched.add(name);
+    if (touched.size === okCount && okCount > 0) {
+      touched.clear();
+      toast(`<b>${okCount} OF 6 STONES HANDLED.</b> Please do not snap. (If you must, the pipeline section knows how.)`, 6000);
+    }
+  });
+}
+
+/* fun: snap, dusts half the roster and brings it back via CREATE OR REPLACE */
+let snapping = false;
+const snap = () => {
+  if (snapping) return; snapping = true;
+  const els = [...document.querySelectorAll('#team .hero-card, #leaders .row.lead')];
+  const victims = els.map(el => [Math.random(), el]).sort((a, b) => a[0] - b[0]).slice(0, Math.ceil(els.length / 2)).map(p => p[1]);
+  $('roster').scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth', block: 'start'});
+  setTimeout(() => {
+    victims.forEach((el, k) => { el.style.transitionDelay = (calm.matches ? 0 : k * 70) + 'ms'; el.classList.add('fun-dusted'); });
+    toast('<b>SNAP.</b> Half the roster has been reduced to dust. Re-running bronze ingest…', 5000);
+  }, calm.matches ? 0 : 600);
+  setTimeout(() => {
+    victims.forEach(el => { el.style.transitionDelay = '0ms'; el.classList.remove('fun-dusted'); });
+    toast('<b>CREATE OR REPLACE complete.</b> Everyone is back. Readiness still ' + T.readiness_pct + '%.');
+    snapping = false;
+  }, 5600);
+};
+$('fun-snap').addEventListener('click', snap);
+
+/* fun: Avengers, assemble (Konami code) */
+const assemble = () => {
+  const team = $('team');
+  $('roster').scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth', block: 'start'});
+  team.querySelectorAll('.hero-card').forEach((c, k) => {
+    const a = k * 2.4; // fly in from all around
+    c.style.setProperty('--i', k); c.style.setProperty('--fx', Math.round(Math.cos(a) * 260) + 'px'); c.style.setProperty('--fy', Math.round(Math.sin(a) * 180) + 'px');
+  });
+  team.classList.remove('fun-assemble'); void team.offsetWidth; team.classList.add('fun-assemble');
+  setTimeout(() => team.classList.remove('fun-assemble'), 2000);
+  if (!calm.matches) {
+    // original Quinjet-ish silhouette, our own art
+    const jet = document.createElement('div'); jet.className = 'fun-jet'; jet.setAttribute('aria-hidden', 'true');
+    jet.innerHTML = '<svg viewBox="0 0 110 40"><path d="M4 22 L40 18 L58 4 L66 4 L60 18 L96 20 Q108 22 96 25 L60 27 L66 38 L58 38 L40 27 L4 24 Z" fill="var(--ink)"/><path d="M84 20.5 Q92 21 96 22 L84 23 Z" fill="var(--avg)"/><circle cx="12" cy="23" r="2.4" fill="#ffb347"/></svg>';
+    document.body.appendChild(jet); setTimeout(() => jet.remove(), 2600);
+  }
+  toast(`<b>AVENGERS, ASSEMBLE.</b> ${D.best_team.length} heroes reporting. Team readiness ${T.readiness_pct}%, which is still the honest number.`, 5500);
+};
+
+/* fun: keyboard listener for the Konami code and typing "snap" */
+{
+  const konami = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+  let keys = [];
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || /^(input|textarea|select)$/i.test(e.target.tagName || '') || e.target.isContentEditable) return;
+    keys = [...keys, (e.key || '').toLowerCase()].slice(-10);
+    if (keys.join() === konami.join()) { keys = []; assemble(); }
+    else if (keys.slice(-4).join('') === 'snap') { keys = []; snap(); }
+  });
+}
+
+/* DOOMBOT-7 was here. Everything in this block is a harmless, opt-in parody prank: it never changes data,
+   reuses the fun: toast helper, and resets on reload. Delete this block and the DOOMBOT CSS to undo. */
+{
+  const root = document.documentElement, gauge = $('gauge'), brief = $('fun-brief');
+  const decrees = [
+    'Latveria has reviewed your dbt tests. They pass. Doom is unimpressed.',
+    'Your forecast has an 80% interval. Doom operates at 100%.',
+    `R² ${F.r_squared}? Doom explains all of the variance. Doom IS the variance.`,
+    'Infinity Stones are a data quality framework. Doom is a data quality outcome.',
+    'S.H.I.E.L.D. is advised that CREATE OR REPLACE also works on governments.',
+    'Doom has read your SQL. Doom has notes. Several.',
+    `Team readiness ${T.readiness_pct}%. Doom readiness: yes.`,
+    'Resistance is statistically insignificant (p < 0.05, Doom checked twice).',
+  ];
+  const pick = () => decrees[Math.floor(Math.random() * decrees.length)];
+  const on = () => root.classList.contains('doom-broadcast');
+
+  /* DOOMBOT: gauge decree. Briefly overwrites the gauge readout, then snaps back to the honest number. */
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const gaugeDecree = () => {
+    if (gauge.querySelector('.doom-g')) return;
+    const g = document.createElementNS(SVGNS, 'g');
+    g.setAttribute('class', 'doom-g'); g.setAttribute('aria-hidden', 'true');
+    g.innerHTML = ['RESISTANCE IS', 'STATISTICALLY', 'INSIGNIFICANT'].map((t, k) => `<text x="220" y="${128 + k * 40}" text-anchor="middle" font-size="34" font-weight="800">${t}</text>`).join('')
+      + '<text x="220" y="246" text-anchor="middle" font-size="16" opacity=".8">by decree of DOOMBOT-7</text>';
+    gauge.appendChild(g); gauge.classList.add('doom-decree');
+    setTimeout(() => { g.remove(); gauge.classList.remove('doom-decree'); }, 2600);
+  };
+
+  /* DOOMBOT: Latverian Broadcast takeover (opt-in, dismissible, session-only) */
+  let banner = null, gaugeLoop = null;
+  const crest = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2L36 11V29L20 38L4 29V11Z" fill="#22352a" stroke="#7ee0a8" stroke-width="2"/>'
+    + [[20, 6.5], [32, 13], [32, 27], [20, 33.5], [8, 27], [8, 13]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.5" fill="#9fb3a7"/>`).join('')
+    + '<text x="20" y="25.5" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="14" fill="#7ee0a8">D-7</text></svg>';
+  const endBroadcast = () => {
+    if (!on()) return;
+    root.classList.remove('doom-broadcast');
+    if (banner) { banner.remove(); banner = null; }
+    clearInterval(gaugeLoop);
+    toast('<b>BROADCAST ENDED.</b> Doom permits you this small victory. Enjoy it.');
+  };
+  const startBroadcast = () => {
+    if (on()) return;
+    root.classList.add('doom-broadcast');
+    banner = document.createElement('div');
+    banner.className = 'doom-banner'; banner.setAttribute('role', 'region'); banner.setAttribute('aria-label', 'Latverian Broadcast (parody prank)');
+    banner.innerHTML = `${crest}<p><b>LATVERIAN BROADCAST</b><br>This command center is under the benevolent management of DOOMBOT-7. Your numbers are untouched. Doom merely disapproves of them.</p><button type="button">End broadcast</button>`;
+    banner.querySelector('button').addEventListener('click', endBroadcast);
+    document.body.prepend(banner);
+    gaugeDecree();
+    gaugeLoop = setInterval(() => { if (!document.hidden) gaugeDecree(); }, 20000);
+    toast('<b>DOOM HAS SEIZED THE BROADCAST.</b> Type "doom" again, press Escape or use the banner button to end it.', 6000);
+  };
+
+  /* DOOMBOT: ticker intercept. Rarely by default (about 1 in 7), every time during the broadcast. */
+  setTimeout(() => setInterval(() => {
+    if (document.hidden || (!on() && Math.random() > 0.15)) return;
+    brief.classList.add('out');
+    setTimeout(() => { brief.textContent = 'DOOMBOT-7 INTERCEPT: ' + pick(); brief.classList.remove('out'); }, calm.matches ? 0 : 360);
+  }, 7000), 3500); // offset half a beat from the S.H.I.E.L.D. ticker so they never fade over each other
+
+  /* DOOMBOT: click Latveria on the battle map for a decree (and a hint how to accept the broadcast) */
+  let lairClicks = 0;
+  $('map').addEventListener('click', e => {
+    if (!(e.target.dataset && e.target.dataset.k === 'lair')) return;
+    lairClicks++;
+    toast(`<b>LATVERIA ACKNOWLEDGES YOU.</b> ${esc(pick())}${on() ? '' : ' (Type "doom" to accept the Latverian Broadcast.)'}`, 6000);
+    if (lairClicks % 3 === 0 && !calm.matches) gaugeDecree();
+  });
+
+  /* DOOMBOT: counter easter egg, type "doom" to toggle; Escape ends it; #latveria opts in on load */
+  let keys = '';
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && on()) return endBroadcast();
+    if (e.ctrlKey || e.metaKey || e.altKey || /^(input|textarea|select)$/i.test(e.target.tagName || '') || e.target.isContentEditable) return;
+    keys = (keys + (e.key || '').toLowerCase()).slice(-4);
+    if (keys === 'doom') { keys = ''; on() ? endBroadcast() : startBroadcast(); }
+  });
+  if (location.hash === '#latveria') setTimeout(startBroadcast, 800);
+}
 }
 </script>
 </body>
