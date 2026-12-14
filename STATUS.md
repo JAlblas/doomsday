@@ -17,7 +17,7 @@ A fan-made MCU data project for a 4-day LinkedIn series: Python → DuckDB → d
 | dbt | silver `stg_*`, gold dims/facts/marts incl. roster optimizer, threat index, battle response, Doom's reach. Macros: `haversine_km`, `value_between`, `log_infinity_stones` (on-run-end → `tva.dq_results`) |
 | Forecast | Doomsday opening $268.5M (80% interval $146M to $494M), R² 0.38 |
 | Web dashboard | `dashboard/template.html` + `export/to_json.py` → `dashboard/index.html`. Countdown, threat gauge, 6 stones, forecast chart, 3-view battle map (pure SVG, Natural Earth projection in `export/geo.py`), roster with original SVG hero portraits (`dashboard/hero_art.json`), leaderboard with avatars |
-| Power BI | `powerbi/Doomsday.pbip`: TMDL model (17 tables, 9 relationships, 31 measures in `_Measures`) + 4-page PBIR report. Opens in Desktop 2.160; the user reviewed it ("looks great") |
+| Power BI | `powerbi/Doomsday.pbip`: TMDL model (17 tables, 9 relationships, 33 measures in `_Measures`) + 4-page PBIR report. Opens in Desktop 2.160; the user reviewed it ("looks great") |
 | GitHub | All work pushed to `main` (pipeline, dashboard, maps, portraits, Power BI, README, this file) |
 | LinkedIn | Drafts in `linkedin/posts.md` (git-ignored on purpose): Day 1–4 posts, a maps post, a "forecast vs reality" bonus |
 

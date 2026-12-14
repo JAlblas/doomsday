@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "S.H.I.E.L.D. Doomsday Readiness Command Center",
+                    "value": "S.H.I.E.L.D. DOOMSDAY READINESS COMMAND CENTER",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontFamily": "Bahnschrift SemiBold",
                       "fontSize": "24pt",
-                      "color": "#A8131C"
+                      "color": "#EFFCF3"
                     }
                   }
                 ]
@@ -34,7 +34,7 @@
                     "value": "Same DuckDB + dbt gold layer as the web dashboard, served to Power BI as Parquet.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#62595A"
+                      "color": "#9DB4A7"
                     }
                   }
                 ]

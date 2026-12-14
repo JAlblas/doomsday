@@ -40,12 +40,12 @@ table Stones
 				#table(
 				    type table [Stone = text, #"Stone Name" = text, Dimension = text, Color = text, #"Sort Order" = Int64.Type],
 				    {
-				        {"space", "Space", "Completeness", "#2F6FDB", 1},
-				        {"time", "Time", "Timeliness", "#1F9D55", 2},
-				        {"reality", "Reality", "Accuracy", "#D0262F", 3},
-				        {"power", "Power", "Validity", "#7B3FC6", 4},
-				        {"mind", "Mind", "Consistency", "#E2B100", 5},
-				        {"soul", "Soul", "Uniqueness", "#EF7A1A", 6}
+				        {"space", "Space", "Completeness", "#4F8FF7", 1},
+				        {"time", "Time", "Timeliness", "#2FBF6A", 2},
+				        {"reality", "Reality", "Accuracy", "#EC4440", 3},
+				        {"power", "Power", "Validity", "#A46FF2", 4},
+				        {"mind", "Mind", "Consistency", "#F0C62E", 5},
+				        {"soul", "Soul", "Uniqueness", "#FF8326", 6}
 				    }
 				)
 

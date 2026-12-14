@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Battle map: where Earth gets attacked",
+                    "value": "BATTLE MAP: WHERE EARTH GETS ATTACKED",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontFamily": "Bahnschrift SemiBold",
                       "fontSize": "24pt",
-                      "color": "#A8131C"
+                      "color": "#EFFCF3"
                     }
                   }
                 ]
@@ -34,7 +34,7 @@
                     "value": "Fictional places (Wakanda, Sokovia, Latveria) use approximate coordinates.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#62595A"
+                      "color": "#9DB4A7"
                     }
                   }
                 ]

@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "The Infinity Stones of data quality",
+                    "value": "THE INFINITY STONES OF DATA QUALITY",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontFamily": "Bahnschrift SemiBold",
                       "fontSize": "24pt",
-                      "color": "#A8131C"
+                      "color": "#EFFCF3"
                     }
                   }
                 ]
@@ -34,7 +34,7 @@
                     "value": "Every dbt test result, logged by an on-run-end hook. A failed test is a Nexus Event.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#62595A"
+                      "color": "#9DB4A7"
                     }
                   }
                 ]

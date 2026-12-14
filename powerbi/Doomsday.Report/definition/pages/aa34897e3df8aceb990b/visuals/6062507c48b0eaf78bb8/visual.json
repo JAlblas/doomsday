@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Box office and the Doomsday forecast",
+                    "value": "BOX OFFICE AND THE DOOMSDAY FORECAST",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontFamily": "Bahnschrift SemiBold",
                       "fontSize": "24pt",
-                      "color": "#A8131C"
+                      "color": "#EFFCF3"
                     }
                   }
                 ]

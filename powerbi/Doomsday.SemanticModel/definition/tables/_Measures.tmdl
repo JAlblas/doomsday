@@ -122,6 +122,26 @@ table _Measures
 		formatString: 0
 		lineageTag: af02d659-cd61-4886-85d6-15eac8bd527a
 
+	/// Hex fill for one film's bar: blood-orange for Avengers: Doomsday, emerald for other Avengers events, moss for the rest. Same split as the web dashboard (--doom/--avg/--other). Assumes a single film in filter context (Films[Title] on the axis); blank otherwise.
+	measure 'Film Bar Colour' =
+			VAR filmId = SELECTEDVALUE ( Films[Film ID] )
+			VAR isEvent = SELECTEDVALUE ( Films[Is Avengers Event] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( filmId ), BLANK (),
+			        filmId = "doom", "#FF5A3C",
+			        isEvent = TRUE (), "#4BE39A",
+			        "#56695F"
+			    )
+		displayFolder: Formatting
+		lineageTag: c983bfc9-aed4-47c4-a7aa-161523a89c7b
+
+	/// Hex fill for one stone's bar, taken from Stones[Color] (the web dashboard's stone palette). Assumes a single stone in filter context (Stones[Stone Name] on the axis); blank otherwise.
+	measure 'Stone Bar Colour' = SELECTEDVALUE ( Stones[Color] )
+		displayFolder: Formatting
+		lineageTag: 2abc3396-1e3b-4ba1-b18a-a8b5b49488ae
+
 	column Placeholder
 		dataType: string
 		isHidden

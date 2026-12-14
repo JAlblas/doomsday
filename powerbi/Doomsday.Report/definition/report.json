@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "DoomsdayTheme.json",
+      "name": "DoomsdayPoster.json",
       "reportVersionAtImport": {
         "visual": "1.8.97",
         "report": "2.0.97",
@@ -37,9 +37,14 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "DoomsdayTheme.json",
-          "path": "DoomsdayTheme.json",
+          "name": "DoomsdayPoster.json",
+          "path": "DoomsdayPoster.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "wallpaper-stained-glass.png",
+          "path": "wallpaper-stained-glass.png",
+          "type": "Image"
         }
       ]
     }

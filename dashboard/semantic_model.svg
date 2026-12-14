@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1178" width="100%" preserveAspectRatio="xMidYMin meet" role="img" aria-labelledby="sm-title sm-desc" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif' style="max-width:1200px;height:auto;display:block">
-<title id="sm-title">Semantic model: 17 tables · 9 relationships · 31 measures</title>
-<desc id="sm-desc">Diagram of the Power BI semantic model. Fact tables Appearances, Box Office, Battles, DQ Results sit in the centre; dimensions Films, Phases, Characters, Locations, Calendar, Stones filter them through one-to-many relationships. Standalone marts: Country Battles, Doom Reach, Rosters, Threat, Forecast. 31 measures live in _Measures.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1232" width="100%" preserveAspectRatio="xMidYMin meet" role="img" aria-labelledby="sm-title sm-desc" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif' style="max-width:1200px;height:auto;display:block">
+<title id="sm-title">Semantic model: 17 tables · 9 relationships · 33 measures</title>
+<desc id="sm-desc">Diagram of the Power BI semantic model. Fact tables Appearances, Box Office, Battles, DQ Results sit in the centre; dimensions Films, Phases, Characters, Locations, Calendar, Stones filter them through one-to-many relationships. Standalone marts: Country Battles, Doom Reach, Rosters, Threat, Forecast. 33 measures live in _Measures.</desc>
 <style>
 .sm-bg{fill:var(--panel,#0f1a14)}
 .sm-box{fill:var(--card,#13231a);stroke:var(--line,#2a4434);stroke-width:1.2}
@@ -32,8 +32,8 @@
 .sm-meas{fill:var(--ink,#e8f2ea);font-size:12.5px}
 .sm-leg{fill:var(--muted,var(--mute,#8fae98));font-size:11.5px}
 </style>
-<rect class="sm-bg" width="1200" height="1178" rx="12"/>
-<text class="sm-title" x="24" y="40">Semantic model: 17 tables · 9 relationships · 31 measures</text>
+<rect class="sm-bg" width="1200" height="1232" rx="12"/>
+<text class="sm-title" x="24" y="40">Semantic model: 17 tables · 9 relationships · 33 measures</text>
 <text class="sm-sub" x="24" y="62">Doomsday semantic model · import from Parquet via DataFolder · Auto date/time off</text>
 <g class="sm-legend">
 <path class="sm-rel" d="M620 34h56"/>
@@ -267,11 +267,11 @@
 <text class="sm-more" x="982" y="638">Text · folder for the Parquet files</text>
 </g>
 <g class="sm-table" data-role="measures">
-<rect class="sm-box measures" x="24" y="836" width="916" height="318" rx="8"/>
+<rect class="sm-box measures" x="24" y="836" width="916" height="372" rx="8"/>
 <path class="sm-head measures" d="M24 844a8 8 0 0 1 8-8h900a8 8 0 0 1 8 8v36h-916z"/>
 <text class="sm-role measures" x="34" y="851">measures table</text>
 <text class="sm-name" x="34" y="871">_Measures</text>
-<text class="sm-sub" x="928" y="866" text-anchor="end">31 explicit measures · grouped by the table each one reads</text>
+<text class="sm-sub" x="928" y="866" text-anchor="end">33 explicit measures · grouped by display folder</text>
 <text class="sm-fold" x="38.0" y="904">DQ Results · 9</text>
 <text class="sm-meas" x="38.0" y="922">Latest Run</text>
 <text class="sm-meas" x="38.0" y="940">Tests (latest run)</text>
@@ -301,17 +301,20 @@
 <text class="sm-meas" x="486.0" y="1048">Forecast Opening ($M)</text>
 <text class="sm-meas" x="486.0" y="1066">Forecast Low ($M)</text>
 <text class="sm-meas" x="486.0" y="1084">Forecast High ($M)</text>
-<text class="sm-fold" x="486.0" y="1120">Appearances · 1</text>
-<text class="sm-meas" x="486.0" y="1138">Total Appearances</text>
-<text class="sm-fold" x="710.0" y="904">Battle Response · 1</text>
-<text class="sm-meas" x="710.0" y="922">Avg Quinjet Minutes</text>
-<text class="sm-fold" x="710.0" y="958">Battles · 1</text>
-<text class="sm-meas" x="710.0" y="976">Battles Fought</text>
-<text class="sm-fold" x="710.0" y="1012">Doom Reach · 1</text>
-<text class="sm-meas" x="710.0" y="1030">Quinjet Minutes from Latveria</text>
-<text class="sm-fold" x="710.0" y="1066">Films · 1</text>
-<text class="sm-meas" x="710.0" y="1084">Films Released</text>
-<text class="sm-fold" x="710.0" y="1120">Other · 1</text>
-<text class="sm-meas" x="710.0" y="1138">Days to Doomsday</text>
+<text class="sm-fold" x="486.0" y="1120">Formatting · 2</text>
+<text class="sm-meas" x="486.0" y="1138">Film Bar Colour</text>
+<text class="sm-meas" x="486.0" y="1156">Stone Bar Colour</text>
+<text class="sm-fold" x="710.0" y="904">Appearances · 1</text>
+<text class="sm-meas" x="710.0" y="922">Total Appearances</text>
+<text class="sm-fold" x="710.0" y="958">Battle Response · 1</text>
+<text class="sm-meas" x="710.0" y="976">Avg Quinjet Minutes</text>
+<text class="sm-fold" x="710.0" y="1012">Battles · 1</text>
+<text class="sm-meas" x="710.0" y="1030">Battles Fought</text>
+<text class="sm-fold" x="710.0" y="1066">Doom Reach · 1</text>
+<text class="sm-meas" x="710.0" y="1084">Quinjet Minutes from Latveria</text>
+<text class="sm-fold" x="710.0" y="1120">Films · 1</text>
+<text class="sm-meas" x="710.0" y="1138">Films Released</text>
+<text class="sm-fold" x="710.0" y="1174">Other · 1</text>
+<text class="sm-meas" x="710.0" y="1192">Days to Doomsday</text>
 </g>
 </svg>
