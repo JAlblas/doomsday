@@ -1,0 +1,63 @@
+/* DOOMBOT havoc: styles for dashboard/doombot/havoc.js. Every selector is prefixed doombot- so it can be grepped out.
+   Colours come from the page's custom properties with fallbacks, so they follow both the green default and the red broadcast. */
+
+/* DOOMBOT: fallback toast (only used if the page's own fun: toast helper is not reachable) */
+.doombot-toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);z-index:20;display:flex;gap:12px;align-items:center;max-width:min(92vw,460px);background:var(--card,#0d1a14);color:var(--ink,#e8f5ee);border:1px solid var(--line,#24463a);border-left:2px solid var(--accent,#4be39a);padding:10px 10px 10px 16px;border-radius:var(--r-md,8px);font-size:14px;line-height:1.4;box-shadow:0 12px 36px rgb(0 0 0/.7);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.doombot-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.doombot-toast b{color:var(--accent-hi,#8ff5c0);letter-spacing:.06em}
+.doombot-toast button{flex:none;min-width:36px;min-height:36px;border:0;background:transparent;color:inherit;font:600 18px/1 system-ui,sans-serif;cursor:pointer}
+.doombot-toast button:focus-visible{outline:2px solid var(--focus,#8ff5c0)}
+
+/* DOOMBOT: audit drone (original hex-hull drone, our own art) */
+.doombot-drone{position:fixed;left:0;top:0;width:64px;height:56px;z-index:19;pointer-events:none;filter:drop-shadow(0 6px 10px rgb(0 0 0/.6))}
+.doombot-drone svg{display:block;width:100%;height:100%;overflow:visible}
+.doombot-drone .dbd-hull{fill:var(--card-hi,#13241c);stroke:var(--accent,#4be39a);stroke-width:2;stroke-linejoin:round}
+.doombot-drone .dbd-visor{fill:var(--accent,#4be39a)}
+.doombot-drone .dbd-strut{stroke:var(--mute,#8fb8a2);stroke-width:2;stroke-linecap:round;fill:none}
+.doombot-drone .dbd-rotor{fill:var(--mute,#8fb8a2);opacity:.75;transform-box:fill-box;transform-origin:center;animation:doombot-rotor .12s linear infinite}
+.doombot-drone .dbd-stamp{fill:var(--doom,#e5484d)}
+.doombot-drone .dbd-txt{fill:var(--bg-deep,#020604);font:800 7px system-ui,sans-serif}
+@keyframes doombot-rotor{50%{transform:scaleX(.25)}}
+
+/* DOOMBOT: "REVIEWED BY DOOM" stamp, lives inside a .kpi or .stone for ~4s, then is removed */
+.doombot-stamp{position:absolute;left:50%;top:50%;z-index:3;pointer-events:none;transform:translate(-50%,-50%) rotate(var(--tilt,-10deg));
+  padding:6px 12px 5px;border:3px double var(--doom,#e5484d);border-radius:4px;color:var(--doom,#e5484d);background:color-mix(in oklab,var(--bg-deep,#020604) 55%,transparent);
+  text-align:center;white-space:nowrap;mix-blend-mode:normal;animation:doombot-stamp 4s ease-out both}
+.doombot-stamp .doombot-stamp-t,.doombot-stamp .doombot-stamp-v{display:block;margin:0;color:var(--doom,#e5484d);text-transform:uppercase;font-variant-numeric:normal}
+.doombot-stamp .doombot-stamp-t{font:800 15px/1.1 var(--font-display,system-ui),sans-serif;letter-spacing:.14em}
+.doombot-stamp .doombot-stamp-v{font:600 11px/1.3 var(--font-mono,monospace);letter-spacing:.04em;text-transform:none;opacity:.9}
+@keyframes doombot-stamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--tilt,-10deg)) scale(2.2)}10%{opacity:1;transform:translate(-50%,-50%) rotate(var(--tilt,-10deg)) scale(.92)}16%{transform:translate(-50%,-50%) rotate(var(--tilt,-10deg)) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--tilt,-10deg)) scale(1)}}
+
+/* DOOMBOT: countdown sabotage (the real #cd-s keeps ticking underneath, just hidden for ~5s) */
+.clock.doombot-sabotage #cd-s{display:none}
+.clock b.doombot-sab{color:var(--doom,#e5484d);text-shadow:0 0 12px color-mix(in oklab,var(--doom,#e5484d) 55%,transparent)}
+.clock b.doombot-sab::after{content:"\25B2";font-size:.3em;vertical-align:super;margin-left:.08em}
+
+/* DOOMBOT: idle screensaver (any input dismisses it; it never takes pointer events) */
+.doombot-saver{position:fixed;inset:0;z-index:19;pointer-events:none;background:color-mix(in oklab,var(--bg-deep,#020604) 62%,transparent);animation:doombot-fade 1.2s ease-out both}
+.doombot-saver-card{position:absolute;left:50%;bottom:12vh;transform:translateX(-50%);width:min(92vw,520px);padding:18px 22px 16px;
+  background:var(--panel-fill,var(--card,#0d1a14));border:1px solid var(--panel-line-hi,var(--line,#24463a));border-top:3px solid var(--accent,#4be39a);border-radius:var(--r-lg,14px);
+  color:var(--ink,#e8f5ee);box-shadow:0 20px 50px rgb(0 0 0/.75),0 0 30px var(--glow-mid,rgb(40 190 120/.2));animation:doombot-slide .9s cubic-bezier(.2,.9,.3,1) both}
+.doombot-saver-k{display:block;font:800 13px/1.2 var(--font-display,system-ui),sans-serif;letter-spacing:.24em;color:var(--accent,#4be39a)}
+.doombot-saver-card p{margin:10px 0 8px;font:700 clamp(18px,2.4vw,24px)/1.25 var(--font-display,system-ui),sans-serif;color:var(--ink-hi,#fff);transition:opacity .4s}
+.doombot-saver-card p.out{opacity:0}
+.doombot-saver-card small{color:var(--mute,#8fb8a2);font-size:13px}
+.doombot-saver-logo{position:absolute;left:0;top:0;width:88px;height:88px;will-change:transform}
+.doombot-saver-logo svg{display:block;width:100%;height:100%}
+.doombot-saver-logo .crest-plate{fill:var(--card-hi,#13241c);stroke:var(--accent,#4be39a)}
+.doombot-saver-logo .crest-rivet{fill:var(--mute,#8fb8a2)}
+.doombot-saver-logo .crest-txt{fill:var(--accent,#4be39a);font:800 14px var(--font-display,system-ui),sans-serif}
+.doombot-saver-logo.doombot-corner .crest-plate{fill:var(--accent,#4be39a)}
+.doombot-saver-logo.doombot-corner .crest-txt{fill:var(--bg-deep,#020604)}
+@keyframes doombot-fade{from{opacity:0}to{opacity:1}}
+@keyframes doombot-slide{from{opacity:0;transform:translate(-50%,40px)}to{opacity:1;transform:translateX(-50%)}}
+
+/* DOOMBOT: "latveria" tilt, the whole page leans toward Doom for ~2.6s */
+:root.doombot-tilt body{animation:doombot-tilt 2.6s ease-in-out 1}
+@keyframes doombot-tilt{0%{transform:none}28%{transform:rotate(-1.6deg)}58%{transform:rotate(-1.6deg)}80%{transform:rotate(.35deg)}100%{transform:none}}
+
+/* DOOMBOT: reduced motion. No drone (the JS skips it), no rotors, no stamp slam, no slide, no tilt (the JS also skips it). */
+@media(prefers-reduced-motion:reduce){
+  .doombot-drone .dbd-rotor,.doombot-stamp,.doombot-saver,.doombot-saver-card,:root.doombot-tilt body{animation:none}
+  .doombot-saver-card p{transition:none}
+}

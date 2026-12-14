@@ -1,0 +1,317 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1178" width="100%" preserveAspectRatio="xMidYMin meet" role="img" aria-labelledby="sm-title sm-desc" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif' style="max-width:1200px;height:auto;display:block">
+<title id="sm-title">Semantic model: 17 tables · 9 relationships · 31 measures</title>
+<desc id="sm-desc">Diagram of the Power BI semantic model. Fact tables Appearances, Box Office, Battles, DQ Results sit in the centre; dimensions Films, Phases, Characters, Locations, Calendar, Stones filter them through one-to-many relationships. Standalone marts: Country Battles, Doom Reach, Rosters, Threat, Forecast. 31 measures live in _Measures.</desc>
+<style>
+.sm-bg{fill:var(--panel,#0f1a14)}
+.sm-box{fill:var(--card,#13231a);stroke:var(--line,#2a4434);stroke-width:1.2}
+.sm-box.fact{stroke:var(--accent,#3ddc84);stroke-width:1.8}
+.sm-box.mart{stroke-dasharray:5 4}
+.sm-box.measures{stroke:var(--accent,#3ddc84);stroke-width:1.4}
+.sm-box.parameter{stroke-dasharray:2 4}
+.sm-head{fill:var(--ink,#e8f2ea);fill-opacity:.05}
+.sm-head.fact,.sm-head.measures{fill:var(--accent,#3ddc84);fill-opacity:.16}
+.sm-head.dimension,.sm-head.date{fill:var(--ink,#e8f2ea);fill-opacity:.08}
+.sm-name{fill:var(--ink,#e8f2ea);font-size:15px;font-weight:700}
+.sm-role{fill:var(--muted,var(--mute,#8fae98));font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.sm-role.fact,.sm-role.measures{fill:var(--accent,#3ddc84)}
+.sm-src{fill:var(--muted,var(--mute,#8fae98));font-size:10.5px;font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+.sm-col{fill:var(--ink,#e8f2ea);font-size:12.5px}
+.sm-col.key{fill:var(--muted,var(--mute,#8fae98))}
+.sm-tag{font-size:9.5px;font-weight:700;letter-spacing:.06em;fill:var(--accent,#3ddc84)}
+.sm-tag.key{fill:var(--muted,var(--mute,#8fae98))}
+.sm-more{fill:var(--muted,var(--mute,#8fae98));font-size:12px;font-style:italic}
+.sm-rel{fill:none;stroke:var(--muted,var(--mute,#8fae98));stroke-width:1.6;stroke-linejoin:round}
+.sm-rel.inactive{stroke-dasharray:6 5}
+.sm-arrow{fill:var(--accent,#3ddc84)}
+.sm-card{fill:var(--ink,#e8f2ea);font-size:12px;font-weight:700}
+.sm-title{fill:var(--ink,#e8f2ea);font-size:20px;font-weight:700}
+.sm-sub{fill:var(--muted,var(--mute,#8fae98));font-size:12.5px}
+.sm-group{fill:none;stroke:var(--line,#2a4434);stroke-width:1;stroke-dasharray:3 5}
+.sm-glabel{fill:var(--muted,var(--mute,#8fae98));font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.sm-fold{fill:var(--accent,#3ddc84);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sm-meas{fill:var(--ink,#e8f2ea);font-size:12.5px}
+.sm-leg{fill:var(--muted,var(--mute,#8fae98));font-size:11.5px}
+</style>
+<rect class="sm-bg" width="1200" height="1178" rx="12"/>
+<text class="sm-title" x="24" y="40">Semantic model: 17 tables · 9 relationships · 31 measures</text>
+<text class="sm-sub" x="24" y="62">Doomsday semantic model · import from Parquet via DataFolder · Auto date/time off</text>
+<g class="sm-legend">
+<path class="sm-rel" d="M620 34h56"/>
+<text class="sm-card" x="622" y="29">1</text>
+<text class="sm-card" x="666" y="36" style="font-size:15px">*</text>
+<path class="sm-arrow" d="M654.5 34.0L641.5 39.2L641.5 28.8z"/>
+<text class="sm-leg" x="684" y="38">one-to-many, filter flows 1 → *</text>
+<path class="sm-rel inactive" d="M620 56h56"/>
+<text class="sm-leg" x="684" y="60">inactive</text>
+<path class="sm-rel" d="M750 56h56"/>
+<path class="sm-arrow" d="M765.5 56.0L776.5 51.6L776.5 60.4z"/>
+<path class="sm-arrow" d="M790.5 56.0L779.5 60.4L779.5 51.6z"/>
+<text class="sm-leg" x="814" y="60">bidirectional</text>
+<text class="sm-tag" x="920" y="34">PK</text>
+<text class="sm-leg" x="942" y="34">key on the 1 side</text>
+<text class="sm-tag" x="920" y="60">FK</text>
+<text class="sm-leg" x="942" y="60">key on the * side</text>
+</g>
+<path class="sm-rel" d="M456.0 305.0L508.0 305.0"/>
+<text class="sm-card" x="463.0" y="300.0" text-anchor="start">1</text>
+<text class="sm-card" x="501.0" y="307.0" text-anchor="end" style="font-size:15px">*</text>
+<path class="sm-arrow" d="M488.5 305.0L475.5 310.2L475.5 299.8z"/>
+<path class="sm-rel" d="M456.0 269.0L482.0 269.0L482.0 224.0L508.0 224.0"/>
+<text class="sm-card" x="463.0" y="264.0" text-anchor="start">1</text>
+<text class="sm-card" x="501.0" y="226.0" text-anchor="end" style="font-size:15px">*</text>
+<path class="sm-arrow" d="M482.0 240.0L487.2 253.0L476.8 253.0z"/>
+<path class="sm-rel" d="M750.0 170.0L698.0 170.0"/>
+<text class="sm-card" x="743.0" y="165.0" text-anchor="end">1</text>
+<text class="sm-card" x="705.0" y="172.0" text-anchor="start" style="font-size:15px">*</text>
+<path class="sm-arrow" d="M717.5 170.0L730.5 164.8L730.5 175.2z"/>
+<path class="sm-rel" d="M214.0 269.0L266.0 269.0"/>
+<text class="sm-card" x="221.0" y="264.0" text-anchor="start">1</text>
+<text class="sm-card" x="259.0" y="271.0" text-anchor="end" style="font-size:15px">*</text>
+<path class="sm-arrow" d="M246.5 269.0L233.5 274.2L233.5 263.8z"/>
+<path class="sm-rel" d="M214.0 362.0L266.0 362.0"/>
+<text class="sm-card" x="221.0" y="357.0" text-anchor="start">1</text>
+<text class="sm-card" x="259.0" y="364.0" text-anchor="end" style="font-size:15px">*</text>
+<path class="sm-arrow" d="M246.5 362.0L233.5 367.2L233.5 356.8z"/>
+<path class="sm-rel" d="M456.0 362.0L482.0 362.0L482.0 401.0L508.0 401.0"/>
+<text class="sm-card" x="463.0" y="357.0" text-anchor="start">1</text>
+<text class="sm-card" x="501.0" y="403.0" text-anchor="end" style="font-size:15px">*</text>
+<path class="sm-arrow" d="M482.0 388.0L476.8 375.0L487.2 375.0z"/>
+<path class="sm-rel" d="M750.0 449.5L698.0 449.0"/>
+<text class="sm-card" x="743.0" y="444.5" text-anchor="end">1</text>
+<text class="sm-card" x="705.0" y="451.0" text-anchor="start" style="font-size:15px">*</text>
+<path class="sm-arrow" d="M717.6 449.2L730.5 444.2L730.4 454.5z"/>
+<path class="sm-rel" d="M698.0 513.0L724.0 513.0L724.0 545.0L750.0 545.0"/>
+<text class="sm-card" x="705.0" y="508.0" text-anchor="start">1</text>
+<text class="sm-card" x="743.0" y="547.0" text-anchor="end" style="font-size:15px">*</text>
+<path class="sm-arrow" d="M724.0 535.5L718.8 522.5L729.2 522.5z"/>
+<path class="sm-rel" d="M456.0 733.5L508.0 733.0"/>
+<text class="sm-card" x="463.0" y="728.5" text-anchor="start">1</text>
+<text class="sm-card" x="501.0" y="735.0" text-anchor="end" style="font-size:15px">*</text>
+<path class="sm-arrow" d="M488.4 733.2L475.6 738.5L475.5 728.2z"/>
+<g class="sm-table" data-role="dimension">
+<rect class="sm-box dimension" x="266" y="242" width="190" height="132" rx="8"/>
+<path class="sm-head dimension" d="M266 250a8 8 0 0 1 8-8h174a8 8 0 0 1 8 8v36h-190z"/>
+<text class="sm-role dimension" x="276" y="257">dimension</text>
+<text class="sm-src" x="447" y="257" text-anchor="end">dim_film</text>
+<text class="sm-name" x="276" y="277">Films</text>
+<text class="sm-tag " x="276" y="303">PK</text>
+<text class="sm-col " x="306" y="303">Film ID</text>
+<text class="sm-tag " x="276" y="322">FK</text>
+<text class="sm-col " x="306" y="322">Release Date</text>
+<text class="sm-tag " x="276" y="341">FK</text>
+<text class="sm-col " x="306" y="341">Phase</text>
+<text class="sm-more" x="276" y="360">+ 9 more columns</text>
+</g>
+<g class="sm-table" data-role="dimension">
+<rect class="sm-box dimension" x="24" y="203" width="190" height="94" rx="8"/>
+<path class="sm-head dimension" d="M24 211a8 8 0 0 1 8-8h174a8 8 0 0 1 8 8v36h-190z"/>
+<text class="sm-role dimension" x="34" y="218">dimension</text>
+<text class="sm-src" x="205" y="218" text-anchor="end">dim_phase</text>
+<text class="sm-name" x="34" y="238">Phases</text>
+<text class="sm-tag " x="34" y="264">PK</text>
+<text class="sm-col " x="64" y="264">Phase</text>
+<text class="sm-more" x="34" y="283">+ 5 more columns</text>
+</g>
+<g class="sm-table" data-role="dimension">
+<rect class="sm-box dimension" x="750" y="123" width="190" height="94" rx="8"/>
+<path class="sm-head dimension" d="M750 131a8 8 0 0 1 8-8h174a8 8 0 0 1 8 8v36h-190z"/>
+<text class="sm-role dimension" x="760" y="138">dimension</text>
+<text class="sm-src" x="931" y="138" text-anchor="end">dim_character</text>
+<text class="sm-name" x="760" y="158">Characters</text>
+<text class="sm-tag " x="760" y="184">PK</text>
+<text class="sm-col " x="790" y="184">Character ID</text>
+<text class="sm-more" x="760" y="203">+ 14 more columns</text>
+</g>
+<g class="sm-table" data-role="dimension">
+<rect class="sm-box dimension" x="750" y="402" width="190" height="94" rx="8"/>
+<path class="sm-head dimension" d="M750 410a8 8 0 0 1 8-8h174a8 8 0 0 1 8 8v36h-190z"/>
+<text class="sm-role dimension" x="760" y="417">dimension</text>
+<text class="sm-src" x="931" y="417" text-anchor="end">dim_location</text>
+<text class="sm-name" x="760" y="437">Locations</text>
+<text class="sm-tag " x="760" y="463">PK</text>
+<text class="sm-col " x="790" y="463">Location ID</text>
+<text class="sm-more" x="760" y="482">+ 9 more columns</text>
+</g>
+<g class="sm-table" data-role="fact">
+<rect class="sm-box fact" x="508" y="104" width="190" height="132" rx="8"/>
+<path class="sm-head fact" d="M508 112a8 8 0 0 1 8-8h174a8 8 0 0 1 8 8v36h-190z"/>
+<text class="sm-role fact" x="518" y="119">fact</text>
+<text class="sm-src" x="689" y="119" text-anchor="end">fct_appearance</text>
+<text class="sm-name" x="518" y="139">Appearances</text>
+<text class="sm-tag " x="518" y="165">FK</text>
+<text class="sm-col " x="548" y="165">Character ID</text>
+<text class="sm-tag " x="518" y="184">FK</text>
+<text class="sm-col " x="548" y="184">Film ID</text>
+<text class="sm-tag key" x="518" y="203">key</text>
+<text class="sm-col key" x="548" y="203">Appearance Key</text>
+<text class="sm-more" x="518" y="222">+ 4 more columns</text>
+</g>
+<g class="sm-table" data-role="fact">
+<rect class="sm-box fact" x="508" y="258" width="190" height="94" rx="8"/>
+<path class="sm-head fact" d="M508 266a8 8 0 0 1 8-8h174a8 8 0 0 1 8 8v36h-190z"/>
+<text class="sm-role fact" x="518" y="273">fact</text>
+<text class="sm-src" x="689" y="273" text-anchor="end">fct_box_office</text>
+<text class="sm-name" x="518" y="293">Box Office</text>
+<text class="sm-tag " x="518" y="319">FK</text>
+<text class="sm-col " x="548" y="319">Film ID</text>
+<text class="sm-more" x="518" y="338">+ 10 more columns</text>
+</g>
+<g class="sm-table" data-role="fact">
+<rect class="sm-box fact" x="508" y="374" width="190" height="151" rx="8"/>
+<path class="sm-head fact" d="M508 382a8 8 0 0 1 8-8h174a8 8 0 0 1 8 8v36h-190z"/>
+<text class="sm-role fact" x="518" y="389">fact</text>
+<text class="sm-src" x="689" y="389" text-anchor="end">fct_battle</text>
+<text class="sm-name" x="518" y="409">Battles</text>
+<text class="sm-tag " x="518" y="435">PK</text>
+<text class="sm-col " x="548" y="435">Battle ID</text>
+<text class="sm-tag " x="518" y="454">FK</text>
+<text class="sm-col " x="548" y="454">Film ID</text>
+<text class="sm-tag " x="518" y="473">FK</text>
+<text class="sm-col " x="548" y="473">Location ID</text>
+<text class="sm-tag key" x="518" y="492">key</text>
+<text class="sm-col key" x="548" y="492">Villain ID</text>
+<text class="sm-more" x="518" y="511">+ 13 more columns</text>
+</g>
+<g class="sm-table" data-role="mart">
+<rect class="sm-box mart" x="750" y="518" width="190" height="113" rx="8"/>
+<path class="sm-head mart" d="M750 526a8 8 0 0 1 8-8h174a8 8 0 0 1 8 8v36h-190z"/>
+<text class="sm-role mart" x="760" y="533">mart</text>
+<text class="sm-src" x="931" y="533" text-anchor="end">mart_battle_response</text>
+<text class="sm-name" x="760" y="553">Battle Response</text>
+<text class="sm-tag " x="760" y="579">FK</text>
+<text class="sm-col " x="790" y="579">Battle ID</text>
+<text class="sm-tag key" x="760" y="598">key</text>
+<text class="sm-col key" x="790" y="598">Nearest Base ID</text>
+<text class="sm-more" x="760" y="617">+ 9 more columns</text>
+</g>
+<g class="sm-table" data-role="fact">
+<rect class="sm-box fact" x="508" y="677" width="190" height="113" rx="8"/>
+<path class="sm-head fact" d="M508 685a8 8 0 0 1 8-8h174a8 8 0 0 1 8 8v36h-190z"/>
+<text class="sm-role fact" x="518" y="692">fact</text>
+<text class="sm-src" x="689" y="692" text-anchor="end">dq_results</text>
+<text class="sm-name" x="518" y="712">DQ Results</text>
+<text class="sm-tag " x="518" y="738">FK</text>
+<text class="sm-col " x="548" y="738">Stone</text>
+<text class="sm-tag key" x="518" y="757">key</text>
+<text class="sm-col key" x="548" y="757">Invocation ID</text>
+<text class="sm-more" x="518" y="776">+ 5 more columns</text>
+</g>
+<g class="sm-table" data-role="date">
+<rect class="sm-box date" x="24" y="319" width="190" height="94" rx="8"/>
+<path class="sm-head date" d="M24 327a8 8 0 0 1 8-8h174a8 8 0 0 1 8 8v36h-190z"/>
+<text class="sm-role date" x="34" y="334">date dimension</text>
+<text class="sm-name" x="34" y="354">Calendar</text>
+<text class="sm-tag " x="34" y="380">PK</text>
+<text class="sm-col " x="64" y="380">Date</text>
+<text class="sm-more" x="34" y="399">+ 3 more columns</text>
+</g>
+<g class="sm-table" data-role="dimension">
+<rect class="sm-box dimension" x="266" y="686" width="190" height="94" rx="8"/>
+<path class="sm-head dimension" d="M266 694a8 8 0 0 1 8-8h174a8 8 0 0 1 8 8v36h-190z"/>
+<text class="sm-role dimension" x="276" y="701">dimension</text>
+<text class="sm-name" x="276" y="721">Stones</text>
+<text class="sm-tag " x="276" y="747">PK</text>
+<text class="sm-col " x="306" y="747">Stone</text>
+<text class="sm-more" x="276" y="766">+ 4 more columns</text>
+</g>
+<text class="sm-glabel" x="266" y="663">separate star · DQ Results</text>
+<text class="sm-glabel" x="24" y="90">star schema · facts centre, dimensions filter inwards</text>
+<rect class="sm-group" x="960" y="94" width="216" height="560" rx="10"/>
+<text class="sm-glabel" x="972" y="114">standalone marts</text>
+<g class="sm-table" data-role="mart">
+<rect class="sm-box mart" x="972" y="126" width="192" height="73" rx="8"/>
+<path class="sm-head mart" d="M972 134a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8v36h-192z"/>
+<text class="sm-role mart" x="982" y="141">mart</text>
+<text class="sm-src" x="1155" y="141" text-anchor="end">mart_country_battles</text>
+<text class="sm-name" x="982" y="161">Country Battles</text>
+<text class="sm-more" x="982" y="187">5 columns</text>
+</g>
+<g class="sm-table" data-role="mart">
+<rect class="sm-box mart" x="972" y="211" width="192" height="73" rx="8"/>
+<path class="sm-head mart" d="M972 219a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8v36h-192z"/>
+<text class="sm-role mart" x="982" y="226">mart</text>
+<text class="sm-src" x="1155" y="226" text-anchor="end">mart_doom_reach</text>
+<text class="sm-name" x="982" y="246">Doom Reach</text>
+<text class="sm-more" x="982" y="272">7 columns</text>
+</g>
+<g class="sm-table" data-role="mart">
+<rect class="sm-box mart" x="972" y="296" width="192" height="73" rx="8"/>
+<path class="sm-head mart" d="M972 304a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8v36h-192z"/>
+<text class="sm-role mart" x="982" y="311">mart</text>
+<text class="sm-src" x="1155" y="311" text-anchor="end">mart_roster_optimiz…</text>
+<text class="sm-name" x="982" y="331">Rosters</text>
+<text class="sm-more" x="982" y="357">10 columns</text>
+</g>
+<g class="sm-table" data-role="mart">
+<rect class="sm-box mart" x="972" y="381" width="192" height="73" rx="8"/>
+<path class="sm-head mart" d="M972 389a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8v36h-192z"/>
+<text class="sm-role mart" x="982" y="396">mart</text>
+<text class="sm-src" x="1155" y="396" text-anchor="end">mart_threat_index</text>
+<text class="sm-name" x="982" y="416">Threat</text>
+<text class="sm-more" x="982" y="442">9 columns</text>
+</g>
+<g class="sm-table" data-role="mart">
+<rect class="sm-box mart" x="972" y="466" width="192" height="73" rx="8"/>
+<path class="sm-head mart" d="M972 474a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8v36h-192z"/>
+<text class="sm-role mart" x="982" y="481">mart</text>
+<text class="sm-src" x="1155" y="481" text-anchor="end">forecast</text>
+<text class="sm-name" x="982" y="501">Forecast</text>
+<text class="sm-more" x="982" y="527">6 columns</text>
+</g>
+<text class="sm-glabel" x="972" y="567">parameter (not a table)</text>
+<g class="sm-table" data-role="parameter">
+<rect class="sm-box parameter" x="972" y="577" width="192" height="73" rx="8"/>
+<path class="sm-head parameter" d="M972 585a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8v36h-192z"/>
+<text class="sm-role parameter" x="982" y="592">parameter</text>
+<text class="sm-name" x="982" y="612">DataFolder</text>
+<text class="sm-more" x="982" y="638">Text · folder for the Parquet files</text>
+</g>
+<g class="sm-table" data-role="measures">
+<rect class="sm-box measures" x="24" y="836" width="916" height="318" rx="8"/>
+<path class="sm-head measures" d="M24 844a8 8 0 0 1 8-8h900a8 8 0 0 1 8 8v36h-916z"/>
+<text class="sm-role measures" x="34" y="851">measures table</text>
+<text class="sm-name" x="34" y="871">_Measures</text>
+<text class="sm-sub" x="928" y="866" text-anchor="end">31 explicit measures · grouped by the table each one reads</text>
+<text class="sm-fold" x="38.0" y="904">DQ Results · 9</text>
+<text class="sm-meas" x="38.0" y="922">Latest Run</text>
+<text class="sm-meas" x="38.0" y="940">Tests (latest run)</text>
+<text class="sm-meas" x="38.0" y="958">Tests Passed (latest run)</text>
+<text class="sm-meas" x="38.0" y="976">Pass Rate (latest run)</text>
+<text class="sm-meas" x="38.0" y="994">Stones Stable (of 6)</text>
+<text class="sm-meas" x="38.0" y="1012">Stone Status</text>
+<text class="sm-meas" x="38.0" y="1030">Nexus Events (all runs)</text>
+<text class="sm-meas" x="38.0" y="1048">Pipeline Runs</text>
+<text class="sm-meas" x="38.0" y="1066">Pass Rate by Run</text>
+<text class="sm-fold" x="262.0" y="904">Box Office · 8</text>
+<text class="sm-meas" x="262.0" y="922">Total Worldwide Gross ($M)</text>
+<text class="sm-meas" x="262.0" y="940">Total Opening ($M)</text>
+<text class="sm-meas" x="262.0" y="958">Avg Opening ($M)</text>
+<text class="sm-meas" x="262.0" y="976">Total Budget ($M)</text>
+<text class="sm-meas" x="262.0" y="994">Return on Budget</text>
+<text class="sm-meas" x="262.0" y="1012">Avg RT Score</text>
+<text class="sm-meas" x="262.0" y="1030">Doomsday Actual ($M)</text>
+<text class="sm-meas" x="262.0" y="1048">Forecast Error %</text>
+<text class="sm-fold" x="486.0" y="904">Threat · 5</text>
+<text class="sm-meas" x="486.0" y="922">Multiversal Threat Index</text>
+<text class="sm-meas" x="486.0" y="940">Threat Status</text>
+<text class="sm-meas" x="486.0" y="958">Team Readiness %</text>
+<text class="sm-meas" x="486.0" y="976">Total Teams Evaluated</text>
+<text class="sm-meas" x="486.0" y="994">Top Roster</text>
+<text class="sm-fold" x="486.0" y="1030">Forecast · 3</text>
+<text class="sm-meas" x="486.0" y="1048">Forecast Opening ($M)</text>
+<text class="sm-meas" x="486.0" y="1066">Forecast Low ($M)</text>
+<text class="sm-meas" x="486.0" y="1084">Forecast High ($M)</text>
+<text class="sm-fold" x="486.0" y="1120">Appearances · 1</text>
+<text class="sm-meas" x="486.0" y="1138">Total Appearances</text>
+<text class="sm-fold" x="710.0" y="904">Battle Response · 1</text>
+<text class="sm-meas" x="710.0" y="922">Avg Quinjet Minutes</text>
+<text class="sm-fold" x="710.0" y="958">Battles · 1</text>
+<text class="sm-meas" x="710.0" y="976">Battles Fought</text>
+<text class="sm-fold" x="710.0" y="1012">Doom Reach · 1</text>
+<text class="sm-meas" x="710.0" y="1030">Quinjet Minutes from Latveria</text>
+<text class="sm-fold" x="710.0" y="1066">Films · 1</text>
+<text class="sm-meas" x="710.0" y="1084">Films Released</text>
+<text class="sm-fold" x="710.0" y="1120">Other · 1</text>
+<text class="sm-meas" x="710.0" y="1138">Days to Doomsday</text>
+</g>
+</svg>

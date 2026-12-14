@@ -37,6 +37,8 @@ A fan-made MCU data project for a 4-day LinkedIn series: Python → DuckDB → d
 - Bronze loads are `CREATE OR REPLACE` (the "snap-proof" story). Don't make them incremental.
 - The web dashboard is one self-contained HTML file (data + map baked in by `export/to_json.py`). No runtime fetches, no map library.
 - `linkedin/` and `shield_dbt/.user.yml` stay out of git.
+- The web dashboard inlines three extra source files at build time (`export/to_json.py`): `dashboard/semantic_model.svg` (generated from the TMDL by `export/model_diagram.py`, step 4 of `run_all.ps1`) and DOOMBOT-7's `dashboard/doombot/havoc.css` / `havoc.js`. Edit those files, not `index.html`.
+- Theme: Doom-green stained-glass poster look (2026-12-14). Easter eggs are tagged `fun:` (S.H.I.E.L.D.) and `DOOMBOT` (Latveria; type `doom` for the red Broadcast). Agents for this live in `.claude/agents/`.
 
 ## Gotchas learned
 

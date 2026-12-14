@@ -4,45 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Doomsday Readiness Command Center</title>
-<meta name="claude:search" content="A fan-made data dashboard that counts down to the Avengers: Doomsday release and sums up an MCU data pipeline: a threat index gauge, a box office forecast, world maps of MCU battle sites and Doom's reach, an optimal six-hero roster and data quality checks themed as Infinity Stones. Dark gunmetal command-center styling with an incursion behind the gauge (a second Earth looming over ours, the seam between them cracking), with bar charts of opening weekends and phase grosses. Also a portfolio piece for data engineering and BI, built with DuckDB and dbt.">
+<meta name="claude:search" content="A fan-made data dashboard that counts down to the Avengers: Doomsday release and sums up an MCU data pipeline: a threat index gauge, a box office forecast, world maps of MCU battle sites and Doom's reach, an optimal six-hero roster and data quality checks themed as Infinity Stones. Dark cathedral styling in emerald and black: an original gothic stained-glass window with a rose and invented runes glows behind the gauge, with green smoke and a crack of lightning, and bar charts of opening weekends and phase grosses. Also a portfolio piece for data engineering and BI, built with DuckDB and dbt.">
 <style>
-/* ============ Design system: "Doomsday" — iron, gunmetal, amber, and an incursion burning on the horizon. Dark-only. ============ */
+/* ============ Design system: "Doomsday" — a cathedral at night. Near-black with a green cast, emerald light pouring
+   through an original gothic stained-glass window, pale green-white type, ember for danger, gilt for "stable". Dark-only. ============ */
 :root{color-scheme:dark;
 /* raw palette (the only place hex values live) */
---iron-950:#060807;--iron-900:#0a0e0c;--iron-850:#0e1311;--iron-800:#131816;--iron-750:#181e1c;--iron-700:#202725;--iron-600:#2c3432;
---steel-500:#4b5553;--steel-400:#717c7a;--steel-300:#a3aba8;--steel-200:#c4cac7;
---bone-50:#f8f2e4;--bone-100:#ece5d6;--bone-300:#c8bfac;--bone-500:#978f7f;
---amber-800:#5c3d17;--amber-700:#7a5020;--amber-600:#b06c26;--amber-500:#e08f34;--amber-400:#f4ab3e;--amber-300:#ffc469;--amber-200:#ffd995;
---ember-600:#b8321f;--ember-500:#ff5f2a;--ember-400:#f2674e;--venom-400:#5ed08e;--glint-300:#a9d9ff;
---rust-900:#1c110d;--rust-800:#2b1610;--bruise-900:#120d12;
+--void-950:#020504;--void-900:#040907;--void-850:#07100c;--void-800:#0a1510;--void-750:#0e1b15;--void-700:#14251d;--void-600:#1d3429;--void-550:#233d31;--void-500:#2b4a3b;
+--moss-500:#56695f;--moss-400:#6f8a7c;--moss-300:#9db4a7;--moss-200:#c2d4c9;
+--pale-50:#effcf3;--pale-100:#dcefe3;--pale-300:#b2cdbd;--pale-500:#7f9c8b;
+--em-900:#06281a;--em-800:#0b3d27;--em-700:#126b43;--em-600:#1a9a5e;--em-500:#27c47b;--em-400:#4be39a;--em-300:#8ff5c0;--em-200:#c6ffe0;
+--ember-600:#b8321f;--ember-500:#ff5f2a;--ember-400:#ff6b55;--blood-400:#ff5a3c;--gilt-300:#ead38c;--glint-300:#a9d9ff;
 --st-space:#4f8ff7;--st-time:#2fbf6a;--st-reality:#ec4440;--st-power:#a46ff2;--st-mind:#f0c62e;--st-soul:#ff8326;
 --glitch-a:#00f0ff;--glitch-b:#ff2b6e;
+/* stained glass: leaded panes in varied greens (bottle, teal, olive, emerald, pale) */
+--glass-1:#0a3a25;--glass-2:#0f5e3a;--glass-3:#178a54;--glass-4:#2fbf78;--glass-5:#8ff5c0;--glass-6:#0f5550;--glass-7:#3f7a1c;
+--lead:#010302;--stone:#08110d;--stone-2:#0d1a14;
 /* semantic roles */
---bg:var(--iron-900);--bg-deep:var(--iron-950);--card:var(--iron-750);--card-hi:var(--iron-700);
---line:var(--iron-600);--edge:var(--steel-500);--ink:var(--bone-100);--ink-hi:var(--bone-50);--mute:var(--steel-300);
---accent:var(--amber-400);--accent-hi:var(--amber-200);--accent-lo:var(--amber-600);--on-accent:var(--iron-950);
---danger:var(--ember-400);--good:var(--venom-400);--focus:var(--glint-300);--glint:var(--glint-300);
---metal-top:var(--bone-50);--metal-mid:var(--bone-300);--metal-low:var(--bone-500);
-/* chart + map series (names used by the script) */
---avg:var(--amber-400);--other:var(--steel-400);--doom:var(--venom-400);
---land:var(--iron-600);--sea:var(--iron-850);--gauge-track:var(--iron-600);
---q1:var(--amber-700);--q2:var(--amber-600);--q3:var(--amber-400);--q4:var(--amber-200);
-/* atmosphere */
---glow-core:rgb(255 170 66/.46);--glow-mid:rgb(200 96 26/.18);--glow-cast:rgb(30 62 44/.55);
---hilite:rgb(255 255 255/.06);
-/* hero dial art: an incursion. A second Earth looms over ours; where the two meet the seam burns and reality cracks (all vector, see .dial-art) */
---sky-mid:rgb(40 18 26/.34);--sky-low:rgb(96 34 16/.42);
---orb-top:var(--iron-950);--orb-mid:var(--bruise-900);--orb-low:var(--rust-800);--orb-limb:var(--steel-400);--orb-limb-hot:var(--ember-500);
---wire:var(--steel-300);--wire-a:.15;--star:var(--steel-200);
---ground:var(--iron-950);--contour:var(--steel-400);--horizon:var(--amber-400);
---seam:var(--ember-500);--seam-hi:var(--amber-200);--seam-glow:rgb(255 95 42/.7);--crack:var(--ember-500);--crack-hi:var(--amber-300);
---av-ground:var(--iron-800);--av-tint:46%;--av-filter:saturate(.72) contrast(1.06);--av-rim:rgb(255 196 105/.45);
-/* panels: flat iron surfaces, a 1px hairline, a fine top highlight and a thin light-leak edge (see .kpi, .stone, ...) */
---panel-fill:linear-gradient(180deg,rgb(255 255 255/.03),rgb(255 255 255/.006) 55%),var(--iron-800);
---panel-line:rgb(196 202 199/.1);--panel-line-hi:rgb(196 202 199/.2);
---panel-hi:inset 0 1px 0 rgb(255 255 255/.055);
---panel-shadow:0 1px 2px rgb(0 0 0/.45),0 20px 40px -26px rgb(0 0 0/.95);
---panel-edge-h:1px;--panel-edge-a:.8;
+--bg:var(--void-900);--bg-deep:var(--void-950);--card:var(--void-750);--card-hi:var(--void-700);
+--line:var(--void-600);--edge:var(--void-500);--ink:var(--pale-100);--ink-hi:var(--pale-50);--mute:var(--moss-300);
+--accent:var(--em-400);--accent-hi:var(--em-300);--accent-lo:var(--em-700);--on-accent:var(--void-950);
+--danger:var(--ember-400);--good:var(--gilt-300);--focus:var(--glint-300);--glint:var(--glint-300);
+--metal-top:var(--pale-50);--metal-mid:var(--pale-300);--metal-low:var(--pale-500);
+/* chart + map series (names used by the script): emerald for Avengers events, dim moss for the rest, blood-orange for Doom */
+--avg:var(--em-400);--other:var(--moss-500);--doom:var(--blood-400);
+--land:var(--void-550);--sea:var(--void-850);--gauge-track:var(--void-600);
+--q1:#287a51;--q2:#35a86c;--q3:var(--em-400);--q4:var(--em-200);
+/* atmosphere: a bounded bloom (small radius, low alpha) for live numbers */
+--glow-core:rgb(75 227 154/.42);--glow-mid:rgb(40 190 120/.2);--glow-cast:rgb(18 90 56/.32);
+--hilite:rgb(170 255 210/.06);
+/* hero dial art: the window (all vector, see .dial-art) */
+--backlight-hi:var(--em-200);--backlight:var(--em-500);--backlight-lo:var(--em-900);--pane-a:.64;
+--tracery:rgb(143 245 192/.42);--rune:var(--em-300);--rune-band:var(--void-950);--hub:var(--void-950);
+--ray:var(--em-400);--haze:var(--em-500);--haze-a:.13;--bolt:var(--em-200);--bolt-glow:rgb(75 227 154/.28);
+--av-ground:var(--void-800);--av-tint:42%;--av-filter:saturate(.7) contrast(1.06);--av-rim:rgb(143 245 192/.45);
+/* panels: dark green glass, a 1px emerald hairline, a fine top highlight and a thin light-leak edge (see .kpi, .stone, ...) */
+--panel-fill:linear-gradient(180deg,rgb(110 255 180/.045),rgb(110 255 180/.01) 55%),var(--void-800);
+--panel-line:rgb(90 230 160/.13);--panel-line-hi:rgb(90 230 160/.28);
+--panel-hi:inset 0 1px 0 rgb(170 255 210/.07);
+--panel-shadow:0 1px 2px rgb(0 0 0/.5),0 20px 40px -26px rgb(0 0 0/.95);
+--panel-edge-h:1px;--panel-edge-a:.75;
 /* type */
 --font-body:system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 --font-display:Bahnschrift,"Avenir Next Condensed","Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
@@ -58,12 +59,14 @@
 body{margin:0;color:var(--ink);font:16px/1.55 var(--font-body);overflow-x:clip;
   background:var(--grain) 0 0/180px 180px,radial-gradient(ellipse 120% 60% at 50% 0,var(--glow-cast),transparent 70%),var(--bg);background-attachment:fixed}
 h1,h2,h3{font-family:var(--font-display);font-stretch:condensed;line-height:1.05;margin:0}
-h1{font-size:clamp(34px,5.4vw,58px);font-weight:800;text-transform:uppercase;letter-spacing:.01em}
-h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:var(--sp-2);text-transform:uppercase;letter-spacing:.015em}
+h1{font-size:clamp(34px,5.2vw,60px);font-weight:800;text-transform:uppercase;letter-spacing:.035em;line-height:1}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:var(--sp-2);text-transform:uppercase;letter-spacing:.04em}
 h3{font-size:20px;font-weight:600;letter-spacing:.02em}
-/* engraved metal headings: gradient fill + a hard drop shadow (text-shadow would sit on top of the clipped fill) */
-h1,h2{color:var(--metal-mid);background:linear-gradient(180deg,var(--metal-top) 0,var(--metal-top) 38%,var(--metal-mid) 62%,var(--metal-low) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 var(--bg-deep))}
-h2::after{content:"";display:block;width:72px;height:2px;margin-top:var(--sp-2);background:linear-gradient(90deg,var(--accent),transparent)}
+/* backlit headings: pale green-white gradient fill + a hard drop shadow (text-shadow would sit on top of the clipped fill) */
+h1,h2{color:var(--metal-mid);background:linear-gradient(180deg,var(--metal-top) 0,var(--metal-top) 40%,var(--metal-mid) 70%,var(--metal-low) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 var(--bg-deep))}
+/* heading ornament: a small lozenge and a fading hairline (shape from an inline SVG mask, colour from the tokens) */
+h2::after{content:"";display:block;width:132px;height:9px;margin-top:var(--sp-3);background:linear-gradient(90deg,var(--accent) 20%,transparent);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='9'%3E%3Cpath d='M4.5 0L9 4.5L4.5 9L0 4.5Z'/%3E%3Cpath d='M14 4h118v1H14z'/%3E%3C/svg%3E") no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='9'%3E%3Cpath d='M4.5 0L9 4.5L4.5 9L0 4.5Z'/%3E%3Cpath d='M14 4h118v1H14z'/%3E%3C/svg%3E") no-repeat}
 p{margin:0}
 a{color:var(--accent)}
 code{font:.9em var(--font-mono);background:var(--card-hi);border:1px solid var(--line);border-radius:var(--r-sm);padding:0 4px;color:var(--accent-hi)}
@@ -75,34 +78,41 @@ section{padding:var(--sp-7) 0;border-top:1px solid var(--panel-line)}
    Flat iron with a whisper of gradient, a 1px hairline, a fine inner top highlight, and (via ::before) a thin light-leak edge. */
 .kpi,.stone,.hero-card,.step,.clock div{position:relative;background:var(--panel-fill);border:1px solid var(--panel-line);box-shadow:var(--panel-hi),var(--panel-shadow)}
 .kpi::before,.stone::before,.hero-card::before,.step::before{content:"";position:absolute;left:14%;right:14%;top:-1px;height:var(--panel-edge-h);background:linear-gradient(90deg,transparent,var(--edge-c,var(--accent)) 50%,transparent);opacity:var(--panel-edge-a);pointer-events:none}
-/* hero: green-black iron, a calm text side, and an incursion behind the gauge: a second Earth looms over our horizon,
-   the seam where they meet burns, and hard-edged fractures run out from it. Pure vector (inline SVG), so it stays sharp at any DPI. */
-.hero{position:relative;isolation:isolate;overflow:hidden;color:var(--ink);padding:48px 0 52px;border-bottom:1px solid var(--bg-deep);
-  background:linear-gradient(100deg,var(--iron-850) 0,var(--bg) 55%,var(--bg-deep) 100%)}
+/* hero = the poster: a dark nave, and behind the gauge an original gothic lancet window with a rose, leaded panes in
+   varied greens and light pouring through. Runes (invented glyphs) are engraved in a band around the gauge; thin smoke
+   and a faint crack of lightning sit behind the glass. Pure vector (inline SVG, see .dial-art), crisp at any DPI. */
+.hero{position:relative;isolation:isolate;overflow:hidden;color:var(--ink);padding:76px 0 60px;border-bottom:1px solid var(--bg-deep);
+  background:radial-gradient(ellipse 46% 80% at 76% 62%,var(--glow-cast),transparent 72%),linear-gradient(180deg,var(--void-850) 0,var(--bg) 50%,var(--bg-deep) 100%)}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;z-index:-1;background:linear-gradient(90deg,transparent 10%,var(--edge) 50%,transparent 90%)}
-.dial{position:relative;width:100%;max-width:440px;justify-self:center}
-/* the art is 3x the dial, centred on the gauge pivot; it fades out toward the text column so the headline side stays calm */
-.dial-art{position:absolute;left:50%;top:81.4815%;width:300%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;overflow:visible;
-  -webkit-mask:linear-gradient(90deg,transparent 16%,#000 30%,#000 84%,transparent 98%);mask:linear-gradient(90deg,transparent 16%,#000 30%,#000 84%,transparent 98%)}
+.dial{position:relative;width:100%;max-width:400px;justify-self:center;align-self:end}
+/* the art is 3x the dial, centred on the gauge pivot (smoke and rays fade out toward the headline inside the SVG itself) */
+.dial-art{position:absolute;left:50%;top:81.4815%;width:300%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;overflow:visible}
 .dial-art .hair{fill:none;stroke-width:1;vector-effect:non-scaling-stroke}
-.dial-art .seam{filter:drop-shadow(0 0 2.5px var(--seam-glow))}
-.dial-art .orb{animation:orb-drift 70s ease-in-out infinite alternate}
-.dial-art .seam-glow{animation:seam-breathe 9s ease-in-out infinite alternate}
-@keyframes orb-drift{from{transform:translate(0,0)}to{transform:translate(-6px,3px)}}
-@keyframes seam-breathe{from{opacity:.7}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.dial-art .orb,.dial-art .seam-glow{animation:none}}
+.dial-art .pane{fill-opacity:var(--pane-a);stroke:var(--lead);stroke-width:3;stroke-linejoin:round}
+.dial-art .pane.lit{fill:var(--glass-4)}
+.dial-art pattern .pane{stroke-width:2.4}
+.dial-art .backlight{animation:glass-breathe 11s ease-in-out infinite alternate}
+.dial-art .bolt{opacity:.4;animation:bolt-flash 13s linear infinite}
+.dial-art .smoke{animation:smoke-drift 40s ease-in-out infinite alternate}
+@keyframes glass-breathe{from{opacity:.82}to{opacity:1}}
+@keyframes bolt-flash{0%,88%,100%{opacity:.4}89%{opacity:1}90%{opacity:.25}91.5%{opacity:.95}93%{opacity:.4}}
+@keyframes smoke-drift{from{transform:translateX(-10px)}to{transform:translateX(12px)}}
+@media(prefers-reduced-motion:reduce){.dial-art .backlight,.dial-art .bolt,.dial-art .smoke{animation:none}}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
-.kicker{display:flex;align-items:center;gap:var(--sp-2);font:700 13px/1.2 var(--font-display);font-stretch:condensed;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--sp-3)}
-.kicker svg{width:26px;height:26px;flex:none}
-.hero p.sub{color:var(--steel-200);max-width:56ch;margin-top:var(--sp-4)}
+/* poster kicker: tiny, very wide-spaced caps between hairlines */
+.kicker{display:flex;align-items:center;gap:var(--sp-3);font:700 12px/1.3 var(--font-display);font-stretch:condensed;letter-spacing:.38em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--sp-4)}
+.kicker::after{content:"";flex:0 1 72px;height:1px;background:linear-gradient(90deg,var(--accent),transparent)}
+.kicker svg{width:24px;height:28px;flex:none}
+.hero h1{text-wrap:balance;filter:drop-shadow(0 2px 0 var(--bg-deep)) drop-shadow(0 0 22px rgb(0 0 0/.9))}
+.hero p.sub{color:var(--moss-200);max-width:56ch;margin-top:var(--sp-5)}
 .clock{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
 .clock div{border-radius:var(--r-md);padding:12px 16px 10px;min-width:88px;text-align:center}
-.clock b{display:block;font:800 clamp(38px,5vw,58px)/1 var(--font-display);font-stretch:condensed;font-variant-numeric:tabular-nums;color:var(--accent-hi);text-shadow:0 0 8px var(--glow-mid)}
-.clock span{font:600 12px/1.6 var(--font-display);font-stretch:condensed;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.clock b{display:block;font:800 clamp(38px,5vw,58px)/1 var(--font-display);font-stretch:condensed;font-variant-numeric:tabular-nums;color:var(--accent-hi);text-shadow:0 0 10px var(--glow-core)}
+.clock span{font:600 12px/1.6 var(--font-display);font-stretch:condensed;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
 .gauge{display:block;width:100%}
 .gauge text{fill:var(--ink);font-family:var(--font-display);font-stretch:condensed}
-.gauge .g-num{fill:var(--accent-hi)}
-.gauge .g-arc{filter:drop-shadow(0 0 3px var(--glow-core))}
+.gauge .g-num{fill:var(--accent-hi);filter:drop-shadow(0 0 9px var(--glow-core))}
+.gauge .g-arc{filter:drop-shadow(0 0 4px var(--glow-core))}
 /* kpis */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);padding:var(--sp-5) clamp(16px,3vw,32px);max-width:1240px;margin:0 auto}
 .kpi{border-radius:var(--r-lg);padding:24px clamp(18px,2vw,28px) 22px}
@@ -118,7 +128,7 @@ section{padding:var(--sp-7) 0;border-top:1px solid var(--panel-line)}
 .stone.ok .gem{filter:drop-shadow(0 0 10px color-mix(in oklab,var(--c) 70%,transparent))}
 .stone.bad{--edge-c:var(--danger);--panel-edge-h:2px;--panel-edge-a:1;border-color:color-mix(in oklab,var(--ember-600) 75%,transparent);
   background:linear-gradient(180deg,color-mix(in oklab,var(--ember-600) 22%,transparent),transparent 70%),var(--panel-fill);box-shadow:var(--panel-hi),inset 0 0 0 1px color-mix(in oklab,var(--ember-600) 30%,transparent),var(--panel-shadow)}
-.stone.bad .gem{background:repeating-linear-gradient(-45deg,var(--iron-600) 0 4px,var(--iron-700) 4px 8px)}
+.stone.bad .gem{background:repeating-linear-gradient(-45deg,var(--line) 0 4px,var(--card-hi) 4px 8px)}
 .stone h3{font-size:22px;font-weight:700;text-transform:uppercase;color:var(--ink-hi)}
 .stone p{color:var(--mute);font-size:14px}
 .stat{display:inline-flex;gap:6px;align-items:center;margin-top:var(--sp-2);font-size:14px;font-weight:600;color:var(--ink)}
@@ -133,16 +143,16 @@ section{padding:var(--sp-7) 0;border-top:1px solid var(--panel-line)}
 .hero-card span{color:var(--mute);font-size:13px}
 .rows{display:grid;gap:10px}
 .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
-.row .track{height:14px;background:var(--iron-850);border-radius:0 var(--r-sm) var(--r-sm) 0;box-shadow:inset 0 0 0 1px var(--panel-line)}
+.row .track{height:14px;background:var(--bg);border-radius:0 var(--r-sm) var(--r-sm) 0;box-shadow:inset 0 0 0 1px var(--panel-line)}
 .row .bar{height:14px;background:linear-gradient(180deg,rgb(255 255 255/.12),transparent 60%),var(--c,var(--accent));border-radius:0 var(--r-sm) var(--r-sm) 0}
 /* portraits: original SVG art from hero_art.json, or an initials disc, framed as engraved medallions */
 .av{position:relative;display:inline-grid;place-items:center;flex:none;border-radius:50%;overflow:hidden;background:var(--line);font:800 12px/1 var(--font-display);font-style:normal;color:var(--ink-hi)}
 .av svg{display:block;width:100%;height:100%;filter:var(--av-filter)}
-/* inner bevel: a hard amber hairline on top, shade toward the bottom edge, so the flat art reads as a struck medal */
+/* inner bevel: a hard emerald hairline on top, shade toward the bottom edge, so the flat art reads as a struck medal */
 .av::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 0 1px 0 var(--av-rim),inset 0 0 0 1px rgb(0 0 0/.5),inset 0 -8px 10px -6px rgb(0 0 0/.55)}
 .av.mono{background:hsl(var(--h) 28% 30%)}
-.av.lg{width:64px;height:64px;font-size:26px;box-shadow:0 0 0 2px var(--bg-deep),0 0 0 3px var(--accent-lo),0 0 0 5px var(--bg-deep),0 0 0 6px var(--steel-500)}
-.av.sm{width:28px;height:28px;font-size:12px;box-shadow:0 0 0 1px var(--bg-deep),0 0 0 2px var(--steel-500)}
+.av.lg{width:64px;height:64px;font-size:26px;box-shadow:0 0 0 2px var(--bg-deep),0 0 0 3px var(--accent-lo),0 0 0 5px var(--bg-deep),0 0 0 6px var(--edge)}
+.av.sm{width:28px;height:28px;font-size:12px;box-shadow:0 0 0 1px var(--bg-deep),0 0 0 2px var(--edge)}
 .hero-card .av.lg{color:var(--ink-hi);font-size:26px;margin:2px}
 .row.lead{grid-template-columns:11em minmax(0,1fr) 3em}
 .who{display:flex;align-items:center;gap:var(--sp-2)}
@@ -181,7 +191,7 @@ section{padding:var(--sp-7) 0;border-top:1px solid var(--panel-line)}
 .step b{display:block;font:800 28px/1 var(--font-display);font-stretch:condensed;text-transform:uppercase;color:var(--accent)}
 .step h3{margin:6px 0 4px;color:var(--ink-hi)}
 .step p{font-size:14px;color:var(--mute)}
-footer{position:relative;color:var(--mute);padding:28px 0;font-size:14px;border-top:1px solid var(--panel-line);background:linear-gradient(180deg,var(--iron-850),var(--bg-deep))}
+footer{position:relative;color:var(--mute);padding:28px 0;font-size:14px;border-top:1px solid var(--panel-line);background:linear-gradient(180deg,var(--bg),var(--bg-deep))}
 footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.7}
 footer a{color:var(--accent)}
 details{margin-top:22px}
@@ -193,8 +203,8 @@ th{color:var(--mute);font:600 13px var(--font-display);font-stretch:condensed;le
 tbody tr:hover{background:var(--card)}
 td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
 @media(max-width:900px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.stones{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dial-art{-webkit-mask:linear-gradient(180deg,transparent 29%,#000 37%);mask:linear-gradient(180deg,transparent 29%,#000 37%)}}
-@media(max-width:520px){.stones{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.clock div{min-width:70px;padding:10px 10px 8px}.row.lead{grid-template-columns:9.5em minmax(0,1fr) 2.6em}.hero-card{padding:var(--sp-3)}.kpis{gap:var(--sp-2)}}
+  .dial{margin-top:var(--sp-4)}.dial-art{-webkit-mask:linear-gradient(180deg,transparent 25%,#000 32%);mask:linear-gradient(180deg,transparent 25%,#000 32%)}}
+@media(max-width:520px){.kicker{letter-spacing:.24em}.kicker::after{display:none}.stones{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.clock div{min-width:70px;padding:10px 10px 8px}.row.lead{grid-template-columns:9.5em minmax(0,1fr) 2.6em}.hero-card{padding:var(--sp-3)}.kpis{gap:var(--sp-2)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* fun: toast (shared by the easter eggs below; auto-dismisses, closable) */
 .fun-toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);z-index:20;display:flex;gap:12px;align-items:center;max-width:min(92vw,460px);background:var(--panel-fill);color:var(--ink);border:1px solid var(--panel-line-hi);border-left:2px solid var(--accent);padding:10px 10px 10px 16px;border-radius:var(--r-md);font-size:14px;line-height:1.4;box-shadow:0 12px 36px rgb(0 0 0/.7),0 0 24px var(--glow-mid);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
@@ -228,30 +238,32 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
 @keyframes fun-fly{0%{transform:translate(0,40px) rotate(-4deg)}50%{transform:translate(55vw,-10px) rotate(3deg)}100%{transform:translate(calc(100vw + 240px),-60px) rotate(-6deg)}}
 @media(prefers-reduced-motion:reduce){.clock.fun-glitch b,.gauge.fun-shake,.stone.fun-pulse .gem,.stone.fun-nope,.fun-assemble .hero-card{animation:none}.fun-jet{display:none}.fun-dusted{transform:none;filter:grayscale(1)}}
 /* DOOMBOT: Latverian Broadcast. Opt-in only (type "doom", or open the page with #latveria). Session-only, never persisted. Delete every DOOMBOT block to undo.
-   Harsh state-propaganda look: flat toxic green on black, hard stencil headings, CRT scanlines, hazard stripes. No amber anywhere. */
+   The default page is cathedral green, so the Broadcast is the red variant: blood-red stained glass and crimson light, printed
+   like crude state propaganda (flat red on black, cream hazard stripes, italic stencil headings, CRT scanlines, square hatched panels). */
 :root.doom-broadcast{
-  --tox-950:#010401;--tox-900:#030a03;--tox-800:#081608;--tox-750:#0b1d0b;--tox-700:#112a10;--tox-600:#1d4a1a;--tox-500:#3c7a32;--tox-400:#a6ff3c;--tox-300:#c9ff7f;--tox-200:#e4ffc4;--tox-mute:#93c487;--hazard:#e6ff2e;--decree:#ff5a3c;
-  --bg:var(--tox-900);--bg-deep:var(--tox-950);--card:var(--tox-800);--card-hi:var(--tox-750);--line:var(--tox-700);--edge:var(--tox-500);
-  --ink:var(--tox-200);--ink-hi:var(--tox-200);--mute:var(--tox-mute);--accent:var(--tox-400);--accent-hi:var(--tox-300);--accent-lo:var(--tox-600);--on-accent:var(--tox-950);
-  --good:var(--tox-400);--focus:var(--hazard);--metal-top:var(--tox-400);--metal-mid:var(--tox-400);--metal-low:var(--tox-400);
-  --avg:var(--tox-400);--other:#5c8a55;--doom:var(--decree);--land:var(--tox-700);--sea:var(--tox-950);--gauge-track:var(--tox-700);
-  --q1:#2c5e22;--q2:#4f9a33;--q3:#86dc3a;--q4:#d8ff8a;
-  --glow-core:rgb(150 255 60/.30);--glow-mid:rgb(60 170 30/.14);--glow-cast:rgb(40 120 20/.35);--glint:var(--decree);
-  /* incursion, Latverian edition: Doom's targeting display. Toxic sky, a gridded green world, a hazard-yellow seam, decree-red cracks */
-  --sky-mid:rgb(20 60 12/.3);--sky-low:rgb(70 150 20/.26);
-  --orb-top:var(--tox-950);--orb-mid:var(--tox-900);--orb-low:var(--tox-750);--orb-limb:var(--tox-500);--orb-limb-hot:var(--hazard);
-  --wire:var(--tox-400);--wire-a:.26;--star:var(--tox-mute);--ground:var(--tox-950);--contour:var(--tox-500);--horizon:var(--tox-400);
-  --seam:var(--hazard);--seam-hi:var(--tox-200);--seam-glow:rgb(230 255 46/.6);--crack:var(--decree);--crack-hi:var(--hazard);
-  --av-ground:var(--tox-950);--av-tint:0%;--av-filter:grayscale(1) sepia(1) hue-rotate(48deg) saturate(2.2) brightness(.82);--av-rim:rgb(166 255 60/.4);
-  --hilite:rgb(166 255 60/.05);--steel-200:var(--tox-mute);--steel-400:var(--tox-500);--steel-500:var(--tox-600);
+  --blood-950:#080101;--blood-900:#0e0302;--blood-800:#1a0706;--blood-750:#230a08;--blood-700:#33100c;--blood-600:#561812;--blood-500:#8f2a1e;
+  --blood-400:#ff4d3a;--blood-300:#ff8f7a;--blood-200:#ffe1d8;--blood-mute:#d9a198;--hazard:#f4e2bf;--decree:#ffcf3a;
+  --bg:var(--blood-900);--bg-deep:var(--blood-950);--card:var(--blood-800);--card-hi:var(--blood-750);--line:var(--blood-700);--edge:var(--blood-500);
+  --ink:var(--blood-200);--ink-hi:var(--blood-200);--mute:var(--blood-mute);--moss-200:var(--blood-mute);--accent:var(--blood-400);--accent-hi:var(--blood-300);--accent-lo:var(--blood-600);--on-accent:var(--blood-950);
+  --good:var(--hazard);--focus:var(--hazard);--metal-top:var(--blood-400);--metal-mid:var(--blood-400);--metal-low:var(--blood-400);
+  --avg:var(--blood-400);--other:#7a5a55;--doom:var(--decree);--land:var(--blood-700);--sea:var(--blood-950);--gauge-track:var(--blood-700);
+  --q1:#6a1a12;--q2:#b0291b;--q3:#ff5a40;--q4:#ffc2b0;
+  --glow-core:rgb(255 77 58/.34);--glow-mid:rgb(200 40 20/.16);--glow-cast:rgb(120 20 10/.38);--glint:var(--decree);--hilite:rgb(255 77 58/.05);
+  /* the window, Latverian edition: blood-red glass, crimson backlight, red smoke and lightning */
+  --glass-1:#3a0705;--glass-2:#6a0f0a;--glass-3:#a3180f;--glass-4:#e2361f;--glass-5:#ffb08a;--glass-6:#5a0a1c;--glass-7:#8a3a0c;
+  --lead:#000;--stone:#0c0302;--stone-2:#160504;--pane-a:.82;
+  --backlight-hi:#ffd2b8;--backlight:var(--blood-400);--backlight-lo:var(--glass-1);
+  --tracery:rgb(255 143 122/.45);--rune:var(--hazard);--rune-band:var(--blood-950);--hub:var(--blood-950);
+  --ray:var(--blood-400);--haze:#c0281b;--haze-a:.16;--bolt:var(--hazard);--bolt-glow:rgb(255 77 58/.35);
+  --av-ground:var(--blood-950);--av-tint:0%;--av-filter:grayscale(1) sepia(1) hue-rotate(-32deg) saturate(2.6) brightness(.8);--av-rim:rgb(255 77 58/.45);
   /* panels go brutal: square, hatched, hard offset shadow, hazard-striped top edge */
   --r-sm:0;--r-md:0;--r-lg:0;
-  --panel-fill:repeating-linear-gradient(-45deg,rgb(166 255 60/.04) 0 2px,transparent 2px 14px),var(--tox-800);
-  --panel-line:var(--tox-600);--panel-line-hi:var(--tox-500);--panel-hi:inset 0 1px 0 rgb(166 255 60/.08);--panel-shadow:4px 4px 0 var(--tox-950);
+  --panel-fill:repeating-linear-gradient(-45deg,rgb(255 77 58/.05) 0 2px,transparent 2px 14px),var(--blood-800);
+  --panel-line:var(--blood-600);--panel-line-hi:var(--blood-500);--panel-hi:inset 0 1px 0 rgb(255 77 58/.1);--panel-shadow:4px 4px 0 var(--blood-950);
   --panel-edge-h:4px;--panel-edge-a:1}
 :root.doom-broadcast .kpi::before,:root.doom-broadcast .stone::before,:root.doom-broadcast .hero-card::before,:root.doom-broadcast .step::before{left:0;right:0;background:repeating-linear-gradient(-45deg,var(--edge-c,var(--accent)) 0 5px,transparent 5px 10px)}
 :root.doom-broadcast h1,:root.doom-broadcast h2{-webkit-text-fill-color:var(--accent);background:none;filter:none;text-shadow:0 0 18px var(--glow-core),3px 3px 0 var(--bg-deep);font-style:italic;letter-spacing:.04em}
-:root.doom-broadcast h2::after{height:6px;width:120px;background:repeating-linear-gradient(-45deg,var(--accent) 0 6px,transparent 6px 12px)}
+:root.doom-broadcast h2::after{-webkit-mask:none;mask:none;height:6px;width:120px;background:repeating-linear-gradient(-45deg,var(--accent) 0 6px,transparent 6px 12px)}
 :root.doom-broadcast .clock b,:root.doom-broadcast .kpi b{font-family:var(--font-mono);font-stretch:normal;letter-spacing:-.04em}
 :root.doom-broadcast .gem{filter:saturate(.35) brightness(.9)}
 :root.doom-broadcast body::after{content:"";position:fixed;inset:0;z-index:17;pointer-events:none;background:repeating-linear-gradient(0deg,rgb(0 0 0/.28) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 50%,transparent 60%,rgb(0 0 0/.45));animation:doom-roll 8s linear infinite}
@@ -273,13 +285,18 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
 .gauge .doom-g{animation:doom-flicker .5s steps(3) 1}
 @keyframes doom-flicker{0%{opacity:0}33%{opacity:1}55%{opacity:.35}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.doom-banner,.gauge .doom-g{animation:none}:root.doom-broadcast body::after{animation:none}}
+.model-fig{margin:0}
+.model-scroll{overflow-x:auto;border:1px solid var(--line, rgba(255,255,255,.08));border-radius:var(--r-lg, 12px);--panel:transparent}
+.model-scroll svg{min-width:900px}
+.model-fig figcaption{color:var(--mute);font-size:13px;margin-top:var(--sp-2, 8px)}
+/*__DOOMBOT_CSS__*/
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
     <div>
-      <p class="kicker"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1.5L23 7.25V18.75L13 24.5L3 18.75V7.25Z" fill="var(--card-hi)" stroke="var(--edge)" stroke-width="1.5"/><path d="M13 6L19 13L13 20L7 13Z" fill="none" stroke="var(--accent)" stroke-width="1.5"/><circle cx="13" cy="13" r="2" fill="var(--accent-hi)"/><circle cx="13" cy="4.2" r=".9" fill="var(--mute)"/><circle cx="13" cy="21.8" r=".9" fill="var(--mute)"/></svg>S.H.I.E.L.D. Doomsday Readiness Command Center</p>
+      <p class="kicker"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M3 27V12Q3 5 12 1Q21 5 21 12V27Z" fill="var(--card-hi)" stroke="var(--accent)" stroke-width="1.4"/><circle cx="12" cy="11.5" r="4.6" fill="var(--accent-lo)" stroke="var(--accent-hi)" stroke-width="1.2"/><path d="M12 7v9M7.4 11.5h9.2" stroke="var(--bg-deep)" stroke-width="1"/><path d="M8.5 27v-8.5M12 27v-8.5M15.5 27v-8.5" stroke="var(--accent)" stroke-width="1" opacity=".7"/></svg>S.H.I.E.L.D. Doomsday Readiness Command Center</p>
       <h1 id="headline">Earth's best team cuts Doom's threat in half. It is still Doom.</h1>
       <p class="sub" id="sub">A fan-built data platform: raw MCU data goes through a DuckDB + dbt medallion pipeline, gets checked by six Infinity Stones of data quality, and comes out here.</p>
       <div class="clock" id="clock" aria-live="off">
@@ -363,7 +380,7 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
     </div>
     <div>
       <h2>Most experienced heroes</h2>
-      <p class="lede">MCU film appearances (cameos count). An amber bar means the character is confirmed for Doomsday.</p>
+      <p class="lede">MCU film appearances (cameos count). A bright bar means the character is confirmed for Doomsday; grey bars are not.</p>
       <div class="rows" id="leaders"></div>
     </div>
   </div>
@@ -378,6 +395,15 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
       <summary>Show the film data behind the charts</summary>
       <div class="scroll"><table id="films"></table></div>
     </details>
+  </div>
+</section>
+
+<section id="model">
+  <div class="wrap">
+    <h2 id="model-title">One gold layer, one semantic model</h2>
+    <p class="lede">The Power BI version reads the same dbt gold layer as this page, as a classic star schema. Each fact has one grain: Appearances is one row per character per film, Box Office one per film, Battles one per battle, DQ Results one per test per run. Dimensions filter facts through one-to-many, single-direction relationships, with no bidirectional or many-to-many shortcuts. Marts like the threat index and roster optimizer are computed in dbt, so this page and Power BI show the same numbers. All measures are explicit DAX in one <code>_Measures</code> table: one definition per business concept.</p>
+    <figure class="model-fig"><div class="model-scroll" tabindex="0" aria-label="Semantic model diagram, scrolls sideways on small screens"><!--__SEMANTIC_MODEL__--></div>
+      <figcaption>Drawn from the TMDL files by <code>export/model_diagram.py</code>, so it changes when the model does.</figcaption></figure>
   </div>
 </section>
 </main>
@@ -426,87 +452,127 @@ const timer = setInterval(tick, 1000); tick();
 
 const T = D.threat, F = D.forecast;
 
-// hero dial art: an incursion, drawn behind the gauge in gauge units with the pivot at 0,0 (the gauge pivot is 220,220 of its viewBox).
-// A second Earth looms over ours; where its limb meets our horizon the seam burns and hard-edged fractures run out from it.
-// Everything is vector with crisp edges (no blur beyond a 2.5px seam glow). Decoration only.
+// hero dial art: an original gothic lancet window with a rose, drawn behind the gauge in gauge units with the pivot at 0,0
+// (the gauge pivot is 220,220 of its viewBox). Back to front: a halo of light rays and thin smoke bands (both fade out toward
+// the headline), a faint crack of lightning, then the window itself: backlight, leaded glass in varied greens, stone tracery,
+// and a band of runes engraved right around the gauge. The rune glyphs are invented for this page. Every edge is crisp
+// vector (no blur filters); the fixed seed draws the same window on every load. Decoration only.
 {
   const f = n => n.toFixed(1), rad = d => d * Math.PI / 180;
-  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647; // fixed seed: same cracks on every load
-  const H = 12, RE = 1500, EY = H + RE;                 // our world: a huge circle whose top is the horizon at y = H
-  const ax = 92, ay = -128, ra = 338;                   // the other Earth, high and slightly right, cropped by the hero
-  const yE = x => EY - Math.sqrt(RE * RE - x * x);
-  // contact points of the two limbs (circle-circle intersection)
-  const dx = -ax, dy = EY - ay, d = Math.hypot(dx, dy), a = (ra * ra - RE * RE + d * d) / (2 * d), h = Math.sqrt(ra * ra - a * a);
-  const mx = ax + a * dx / d, my = ay + a * dy / d;
-  const [L, R] = [[mx - h * dy / d, my + h * dx / d], [mx + h * dy / d, my - h * dx / d]].sort((p, q) => p[0] - q[0]);
+  let seed = 23; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const pol = (r, a) => [r * Math.sin(rad(a)), -r * Math.cos(rad(a))];  // a: degrees clockwise from straight up
   const P = p => `${f(p[0])} ${f(p[1])}`;
-  const horizon = `M-660 ${f(yE(-660))}A${RE} ${RE} 0 0 1 660 ${f(yE(660))}`;
-  const seam = `M${P(L)}A${RE} ${RE} 0 0 1 ${P(R)}`;
-  const contours = [30, 66, 118, 190].map((k, i) => { const r = RE - k, y = EY - Math.sqrt(r * r - 660 * 660);
-    return `<path class="hair" d="M-660 ${f(y)}A${r} ${r} 0 0 1 660 ${f(y)}" stroke="url(#da-hz)" stroke-opacity="${f(0.5 - i * 0.1)}"/>`; }).join('');
-  // latitude/longitude wireframe on the other Earth (orthographic, north pole tipped toward us)
-  const tilt = rad(22), proj = (lat, lon) => { const c = Math.cos(rad(lat)), x = c * Math.sin(rad(lon)), y = Math.sin(rad(lat)), z = c * Math.cos(rad(lon));
-    return [ax + ra * x, ay - ra * (y * Math.cos(tilt) - z * Math.sin(tilt)), y * Math.sin(tilt) + z * Math.cos(tilt)]; };
-  const curve = pts => { let s = '', pen = false; for (const [x, y, z] of pts) { if (z > 0) { s += (pen ? 'L' : 'M') + f(x) + ' ' + f(y); pen = true; } else pen = false; } return s; };
-  let wire = '';
-  for (let lon = 0; lon < 360; lon += 20) wire += curve(Array.from({length: 61}, (_, i) => proj(-90 + i * 3, lon)));
-  for (let lat = -60; lat <= 60; lat += 20) wire += curve(Array.from({length: 121}, (_, i) => proj(lat, i * 3)));
-  // fractures: tapered, jagged wedges with one branch each; angles in screen degrees (0 = right, -90 = up)
-  const crack = (x, y, deg, len, w, depth = 0) => {
-    const n = 4, pts = [[x, y]]; let t = rad(deg);
-    for (let i = 1; i <= n; i++) { t += (rnd() - .5) * .8; const s = len / n * (.7 + rnd() * .6); x += Math.cos(t) * s; y += Math.sin(t) * s; pts.push([x, y]); }
-    const side = (sg) => pts.map((p, i) => { const q = pts[Math.min(i + 1, n)], o = pts[Math.max(i - 1, 0)], tx = q[0] - o[0], ty = q[1] - o[1], tl = Math.hypot(tx, ty) || 1, k = sg * w * (1 - i / n) / 2;
-      return [p[0] - ty / tl * k, p[1] + tx / tl * k]; });
-    let out = `<path d="M${[...side(1), ...side(-1).reverse()].map(P).join('L')}Z" fill="var(--crack)" opacity="${depth ? .55 : .9}"/>`
-      + (depth ? '' : `<path class="hair" d="M${pts.slice(0, 3).map(P).join('L')}" stroke="var(--crack-hi)" stroke-opacity=".75"/>`);
-    if (!depth) { const j = 1 + Math.floor(rnd() * 2); out += crack(pts[j][0], pts[j][1], deg + (rnd() < .5 ? -1 : 1) * (28 + rnd() * 24), len * .5, w * .6, 1); }
-    return out;
-  };
-  const at = x => [x, yE(x)];
-  const cracks = [
-    [L, -158, 140, 5], [L, -124, 120, 4.4], [L, 172, 92, 3.6], [L, 128, 64, 3],
-    [R, -28, 150, 5], [R, -70, 130, 4.4], [R, 14, 90, 3.6], [R, 64, 60, 3],
-    [at(-150), 94, 40, 2.4], [at(200), 86, 50, 2.6], [at(236), -66, 104, 3.6], [at(292), -96, 80, 3],
-  ].map(([p, deg, len, w]) => crack(p[0], p[1], deg, len, w)).join('');
-  // a few cold, crisp stars, kept off the other Earth and off the gauge
-  let stars = '';
-  for (let i = 0; i < 60 && stars.length < 1400; i++) {
-    const x = -340 + rnd() * 980, y = -400 + rnd() * 380;
-    if (Math.hypot(x - ax, y - ay) < ra + 14 || Math.hypot(x, y) < 232 || y > yE(x) - 10) continue;
-    stars += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(.6 + rnd() * .7)}" fill="var(--star)" opacity="${f(.25 + rnd() * .45)}"/>`;
+  const HUB = 188, RUNE_IN = 192, RUNE_OUT = 220, PET_IN = 226, PET_MID = 240, PET_OUT = 281, ROSE = 285, ROSE_FR = 9;
+  const W = 304, AR = 456, FR = 22, BOT = 700;                       // lancet opening half-width, arch radius (a drop arch), frame depth
+  const archH = (w, r) => Math.sqrt(r * r - (r - w) ** 2);
+  const arch = (w, r) => `M${-w} ${BOT}V0A${r} ${r} 0 0 1 0 ${f(-archH(w, r))}A${r} ${r} 0 0 1 ${w} 0V${BOT}Z`;
+  const circ = (r, cx = 0, cy = 0) => `M${f(cx - r)} ${f(cy)}a${r} ${r} 0 1 0 ${f(2 * r)} 0a${r} ${r} 0 1 0 ${f(-2 * r)} 0Z`;
+  const GLASS = ['var(--glass-1)', 'var(--glass-2)', 'var(--glass-3)', 'var(--glass-4)', 'var(--glass-6)', 'var(--glass-7)', 'var(--glass-5)'];
+  const pick = w => { let t = rnd() * w.reduce((a, b) => a + b), i = 0; while ((t -= w[i]) > 0) i++; return GLASS[i]; };
+  // a pane between two radius functions over an angular span
+  const pane = (a1, a2, rA, rB) => { const n = 10, out = [], back = [];
+    for (let i = 0; i <= n; i++) { const a = a1 + (a2 - a1) * i / n; out.push(pol(rB(a), a)); back.push(pol(rA(a), a)); }
+    return 'M' + [...out, ...back.reverse()].map(P).join('L') + 'Z'; };
+
+  // the rose: 16 petals, each a lancet with a lobed foot and an equilateral pointed head, leaded into four panes,
+  // with a small round light in every cusp between the heads
+  const N = 20, step = 360 / N, hs = step / 2 - 1.5, HEAD = 44;
+  const pointed = u => (Math.sqrt(3) - Math.sqrt(Math.max(0, 4 - (1 + u) ** 2))) / Math.sqrt(3);  // 0 at the tip, 1 at the sides
+  let panes = '', petals = '', cusps = '';
+  for (let k = 0; k < N; k++) {
+    const a0 = k * step, t = a => (a - a0) / hs;
+    const rIn = a => PET_IN + 7 * t(a) ** 2, rMid = () => PET_MID, rOut = a => PET_OUT - HEAD * pointed(Math.abs(t(a)));
+    for (const [a1, a2] of [[a0 - hs, a0], [a0, a0 + hs]]) {
+      panes += `<path class="pane" d="${pane(a1, a2, rIn, rMid)}" fill="${pick([1, 3, 4, 3, 2, 1, 1])}"/>`;
+      panes += `<path class="pane" d="${pane(a1, a2, rMid, rOut)}" fill="${pick([4, 4, 3, 1, 3, 1, 0])}"/>`;
+    }
+    petals += pane(a0 - hs, a0 + hs, rIn, rOut);
+    const c = pol(PET_OUT - 7, a0 + step / 2);
+    cusps += `<path class="pane lit" d="${circ(5.5, ...c)}"/>`;
   }
-  const gx = -176, gy = -292; // one cold glint
+  // invented rune glyphs (14 units tall, outward = up), engraved around the gauge with a small lozenge between each
+  const RUNES = [
+    'M0-7V7M0-7L4-3M-3 3H3', 'M-4-7V7M4-7V7M-4 1L4-5', 'M0-7V7M2.5-2A2.5 2.5 0 1 1-2.5-2A2.5 2.5 0 1 1 2.5-2',
+    'M-4-7L1 0L-4 7M4-7V7', 'M0-7V7M-4-5L0-1L4-5', 'M-4 7V-3L0-7L4-3V7M-4 2H4', 'M0-7V3M-4 7L0 3L4 7M-3-4H3',
+    'M-4-7H4M0-7V7M-4 7L4 3', 'M0-7L4 0L0 7L-4 0ZM0-3V3', 'M-4-7V7H4M0-7V2', 'M0-7V7M-4-7L4-1M-4 1L4 7', 'M-4 7V-3A4 4 0 0 1 4-3V7M0 1V7',
+  ];
+  const RR = (RUNE_IN + RUNE_OUT) / 2, NR = 32;
+  let runes = '', dots = '';
+  for (let i = 0; i < NR; i++) {
+    const a = i * 360 / NR + 360 / NR / 2, [x, y] = pol(RR, a), [dx, dy] = pol(RR, a + 360 / NR / 2);
+    runes += `<path d="${RUNES[(i * 5 + 3) % RUNES.length]}" transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})"/>`;
+    dots += `<path d="M${f(dx)} ${f(dy - 1.8)}l1.8 1.8-1.8 1.8-1.8-1.8Z"/>`;
+  }
+  // a halo of light rays behind the window (crisp wedges with a radial fade)
+  let rays = '';
+  for (let i = 0; i < 15; i++) {
+    const a = -140 + i * 280 / 14 + (rnd() - .5) * 8, w = 1.5 + rnd() * 3.5, [x1, y1] = pol(900, a - w), [x2, y2] = pol(900, a + w);
+    rays += `<path d="M0 0L${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}Z" opacity="${f(.4 + rnd() * .6)}"/>`;
+  }
+  // thin bands of smoke with defined edges: a smooth top and bottom, tapering at both ends
+  const smooth = pts => pts.slice(1).map((p, i) => { const q = pts[i]; return `Q${P(q)} ${f((q[0] + p[0]) / 2)} ${f((q[1] + p[1]) / 2)}`; }).join('') + `L${P(pts[pts.length - 1])}`;
+  const wisp = (y, x0, x1, th) => { const n = 8, top = [], bot = [];
+    for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, s = Math.sin(Math.PI * i / n), w = (rnd() - .5) * 26;
+      top.push([x, y + w - th * s * .5]); bot.push([x, y + w * .6 + th * s * .5]); }
+    bot.reverse();
+    return `<path d="M${P(top[0])}${smooth(top)}L${P(bot[0])}${smooth(bot)}Z" opacity="${f(.55 + rnd() * .45)}"/>`; };
+  const smoke = [[-520, -660, 420, 46], [-430, -200, 660, 60], [-330, -660, 120, 38], [-250, 150, 660, 70], [-150, -560, 260, 52],
+    [-40, -660, 0, 40], [30, 200, 660, 56], [90, -620, 480, 64], [-600, -300, 500, 40]].map(([y, a, b, th]) => wisp(y, a, b, th)).join('');
+  // one faint crack of lightning above and left of the arch, with a single branch
+  const bolt = (x, y, x2, y2, n, jag) => { const pts = [[x, y]];
+    for (let i = 1; i < n; i++) { const t = i / n; pts.push([x + (x2 - x) * t + (rnd() - .5) * jag, y + (y2 - y) * t + (rnd() - .5) * jag * .4]); }
+    pts.push([x2, y2]); return pts; };
+  const main = bolt(-20, -680, -380, -170, 11, 44), branch = bolt(...main[4], -520, -300, 5, 30);
+  const boltD = [main, branch].map(p => 'M' + p.map(P).join('L')).join('');
+  const ox = 0, oy = -(ROSE + ROSE_FR + archH(W, AR)) / 2, orad = 46;  // apex oculus: a trefoil light between the rose and the arch tip
+
   $('dial-art').innerHTML = `
     <defs>
-      <linearGradient id="da-sky" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-420" y2="${H}">
-        <stop offset="0" stop-color="var(--sky-mid)" stop-opacity="0"/><stop offset=".55" stop-color="var(--sky-mid)"/><stop offset="1" stop-color="var(--sky-low)"/></linearGradient>
-      <linearGradient id="da-orb" gradientUnits="userSpaceOnUse" x1="${ax - 120}" y1="${ay - ra}" x2="${ax + 40}" y2="${ay + ra}">
-        <stop offset="0" stop-color="var(--orb-top)"/><stop offset=".6" stop-color="var(--orb-mid)"/><stop offset="1" stop-color="var(--orb-low)"/></linearGradient>
-      <linearGradient id="da-limb" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${ay - ra}" y2="${ay + ra}">
-        <stop offset="0" stop-color="var(--orb-limb)" stop-opacity=".35"/><stop offset=".62" stop-color="var(--orb-limb)" stop-opacity=".8"/><stop offset=".9" stop-color="var(--orb-limb-hot)"/></linearGradient>
-      <linearGradient id="da-hz" gradientUnits="userSpaceOnUse" x1="-560" x2="560">
-        <stop offset="0" stop-color="var(--contour)" stop-opacity="0"/><stop offset=".5" stop-color="var(--contour)"/><stop offset="1" stop-color="var(--contour)" stop-opacity="0"/></linearGradient>
-      <linearGradient id="da-hzn" gradientUnits="userSpaceOnUse" x1="-600" x2="600">
-        <stop offset="0" stop-color="var(--horizon)" stop-opacity="0"/><stop offset=".35" stop-color="var(--horizon)" stop-opacity=".55"/><stop offset=".65" stop-color="var(--horizon)" stop-opacity=".55"/><stop offset="1" stop-color="var(--horizon)" stop-opacity="0"/></linearGradient>
-      <clipPath id="da-disc"><circle cx="${ax}" cy="${ay}" r="${ra}"/></clipPath>
+      <radialGradient id="wd-back" gradientUnits="userSpaceOnUse" cx="0" cy="-110" r="520">
+        <stop offset="0" stop-color="var(--backlight-hi)"/><stop offset=".46" stop-color="var(--backlight)"/><stop offset=".86" stop-color="var(--backlight-lo)"/><stop offset="1" stop-color="var(--backlight-lo)" stop-opacity=".6"/></radialGradient>
+      <radialGradient id="wd-halo" gradientUnits="userSpaceOnUse" cx="0" cy="-120" r="640">
+        <stop offset=".4" stop-color="var(--ray)" stop-opacity=".16"/><stop offset="1" stop-color="var(--ray)" stop-opacity="0"/></radialGradient>
+      <radialGradient id="wd-ray" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="900">
+        <stop offset=".34" stop-color="var(--ray)" stop-opacity=".1"/><stop offset=".7" stop-color="var(--ray)" stop-opacity="0"/></radialGradient>
+      <linearGradient id="wd-fade-g" gradientUnits="userSpaceOnUse" x1="-660" x2="660"><stop offset=".12" stop-color="#fff" stop-opacity="0"/><stop offset=".34" stop-color="#fff"/></linearGradient>
+      <mask id="wd-fade" maskUnits="userSpaceOnUse" x="-660" y="-660" width="1320" height="1320"><rect x="-660" y="-660" width="1320" height="1320" fill="url(#wd-fade-g)"/></mask>
+      <pattern id="wd-quarry" patternUnits="userSpaceOnUse" width="26" height="40" x="-13" y="0">
+        <rect width="26" height="40" fill="var(--glass-1)" fill-opacity="var(--pane-a)"/><path class="pane" d="M13 0L26 20L13 40L0 20Z" fill="var(--glass-2)" stroke="var(--lead)" stroke-width="2.4"/></pattern>
+      <clipPath id="wd-open"><path d="${arch(W, AR)}"/></clipPath>
     </defs>
-    <rect x="-660" y="-660" width="1320" height="${660 + 200}" fill="url(#da-sky)"/>
-    ${stars}
-    <path d="M${gx} ${gy - 9}L${gx + 1.6} ${gy - 1.6}L${gx + 9} ${gy}L${gx + 1.6} ${gy + 1.6}L${gx} ${gy + 9}L${gx - 1.6} ${gy + 1.6}L${gx - 9} ${gy}L${gx - 1.6} ${gy - 1.6}Z" fill="var(--glint)"/>
-    <g class="orb">
-      <circle class="hair" cx="${ax}" cy="${ay}" r="${ra + 14}" stroke="var(--orb-limb)" stroke-opacity=".14"/>
-      <circle class="hair" cx="${ax}" cy="${ay}" r="${ra + 6}" stroke="var(--orb-limb)" stroke-opacity=".24"/>
-      <circle cx="${ax}" cy="${ay}" r="${ra}" fill="url(#da-orb)"/>
-      <path class="hair" d="${wire}" clip-path="url(#da-disc)" stroke="var(--wire)" stroke-opacity="var(--wire-a)"/>
-      <circle cx="${ax}" cy="${ay}" r="${ra - .75}" fill="none" stroke="url(#da-limb)" stroke-width="1.5"/>
+    <g mask="url(#wd-fade)">
+      <circle r="640" cy="-120" fill="url(#wd-halo)"/>
+      <g fill="url(#wd-ray)">${rays}</g>
+      <g class="smoke" fill="var(--haze)" fill-opacity="var(--haze-a)">${smoke}</g>
+      <g class="bolt" fill="none" stroke-linejoin="miter" stroke-linecap="round"><path d="${boltD}" stroke="var(--bolt-glow)" stroke-width="5"/><path d="${boltD}" stroke="var(--bolt)" stroke-width="1.3"/></g>
     </g>
-    <path d="${horizon}L660 700L-660 700Z" fill="var(--ground)"/>
-    ${contours}
-    <path class="hair" d="${horizon}" stroke="url(#da-hzn)"/>
-    ${cracks}
-    <g class="seam-glow"><path class="seam" d="${seam}" fill="none" stroke="var(--seam)" stroke-width="3" stroke-linecap="round"/></g>
-    <path d="${seam}" fill="none" stroke="var(--seam-hi)" stroke-width="1" stroke-linecap="round"/>
-    ${[L, R].map(p => `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="3" fill="var(--seam-hi)"/>`).join('')}`;
+    <g clip-path="url(#wd-open)">
+      <rect class="backlight" x="${-W}" y="-460" width="${2 * W}" height="1160" fill="url(#wd-back)"/>
+      <rect x="${-W}" y="-460" width="${2 * W}" height="1160" fill="url(#wd-quarry)"/>
+      <path d="M${-W} 0H${W}M${-W} 120H${W}M-${W / 2} 0V700M${W / 2} 0V700" stroke="var(--stone)" stroke-width="8"/>
+      ${[[54, .22], [30, .26], [12, .3]].map(([w, o]) => `<path d="${arch(W, AR)}" fill="none" stroke="var(--lead)" stroke-width="${w}" stroke-opacity="${o}"/>`).join('')}
+    </g>
+    <path d="${arch(W + FR, AR + FR)}${arch(W, AR)}" fill-rule="evenodd" fill="var(--stone)"/>
+    <path class="hair" d="${arch(W + 7, AR + 7)}" stroke="var(--tracery)" stroke-opacity=".55"/>
+    <path class="hair" d="${arch(W, AR)}" stroke="var(--tracery)"/>
+    <path class="hair" d="${arch(W + FR + 16, AR + FR + 16)}" stroke="var(--tracery)" stroke-opacity=".3"/>
+    <path d="${circ(orad + 7, ox, oy)}" fill="var(--stone)"/>
+    <g class="backlight"><path d="${circ(orad, ox, oy)}" fill="url(#wd-back)"/></g>
+    ${[0, 90, 180, 270].map(a => { const [x, y] = pol(20, a); return `<path class="pane" d="${circ(17, ox + x, oy + y)}" fill="${a % 180 ? 'var(--glass-3)' : 'var(--glass-4)'}"/>`; }).join('')}
+    <path d="M${ox} ${oy - 9}L${ox + 9} ${oy}L${ox} ${oy + 9}L${ox - 9} ${oy}Z" fill="var(--stone)" stroke="var(--lead)" stroke-width="2"/>
+    <path class="hair" d="${circ(orad + 7, ox, oy)}" stroke="var(--tracery)"/>
+    <path d="${circ(ROSE + ROSE_FR)}" fill="var(--stone)"/>
+    <g class="backlight"><path d="${petals}" fill="url(#wd-back)"/></g>
+    ${panes}
+    <path class="hair" d="${petals}" stroke="var(--tracery)"/>
+    ${cusps}
+    <path class="hair" d="${circ(ROSE + ROSE_FR)}${circ(ROSE)}" stroke="var(--tracery)"/>
+    <path d="${circ(RUNE_OUT + 3)}" fill="var(--rune-band)"/>
+    <path class="hair" d="${circ(RUNE_OUT)}${circ(RUNE_IN)}" stroke="var(--tracery)"/>
+    <g fill="none" stroke="var(--rune)" stroke-opacity=".78" stroke-width="1.4" stroke-linecap="square">${runes}</g>
+    <g fill="var(--rune)" fill-opacity=".5">${dots}</g>
+    <path d="${circ(HUB)}" fill="var(--hub)"/>
+    <path class="hair" d="${circ(150)}" stroke="var(--tracery)" stroke-opacity=".3"/>`;
 }
 
 // gauge: 180 degree arc, 0-100
@@ -515,10 +581,8 @@ const T = D.threat, F = D.forecast;
   const pt = v => { const a = Math.PI * (1 - v / 100); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
   const arc = (a, b) => { const [x1, y1] = pt(a), [x2, y2] = pt(b); return `M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}`; };
   const ticks = [25, 50, 75].map(v => { const [x, y] = pt(v); const [x2, y2] = [cx + (x - cx) * 0.86, cy + (y - cy) * 0.86]; return `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-opacity=".45" stroke-width="2"/>`; }).join('');
-  const rim = `<path d="M${cx - 196} ${cy} A196 196 0 0 1 ${cx + 196} ${cy}" fill="none" stroke="var(--edge)" stroke-width="6" stroke-dasharray="1.5 7"/><path d="M${cx - 186} ${cy} A186 186 0 0 1 ${cx + 186} ${cy}" fill="none" stroke="var(--edge)" stroke-opacity=".6" stroke-width="1"/>`;
   $('gauge').innerHTML = `
     <defs><linearGradient id="g-heat" x1="0" x2="1"><stop offset="0" stop-color="var(--accent-lo)"/><stop offset=".6" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-hi)"/></linearGradient></defs>
-    ${rim}
     <path d="${arc(0, 100)}" fill="none" stroke="var(--gauge-track)" stroke-width="30" stroke-linecap="round"/>
     <path class="g-arc" d="${arc(0, val)}" fill="none" stroke="url(#g-heat)" stroke-width="30" stroke-linecap="round"/>
     ${ticks}
@@ -940,6 +1004,8 @@ const assemble = () => {
   });
   if (location.hash === '#latveria') setTimeout(startBroadcast, 800);
 }
+
+/*__DOOMBOT_JS__*/
 }
 </script>
 </body>

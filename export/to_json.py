@@ -125,6 +125,14 @@ def main() -> int:
         return 1
     # "</" would end the inline <script> early.
     html = template.replace(PLACEHOLDER, payload.replace("</", "<\\/"))
+    # Inline extras kept as separate source files: the semantic-model diagram
+    # (export/model_diagram.py) and DOOMBOT-7's havoc. Missing files inline as nothing.
+    def read(rel):
+        f = DASH / rel
+        return f.read_text(encoding="utf-8") if f.exists() else ""
+    html = (html.replace("<!--__SEMANTIC_MODEL__-->", read("semantic_model.svg"))
+                .replace("/*__DOOMBOT_CSS__*/", read("doombot/havoc.css").replace("</style", "<\\/style"))
+                .replace("/*__DOOMBOT_JS__*/", read("doombot/havoc.js").replace("</script", "<\\/script")))
     (DASH / "index.html").write_text(html, encoding="utf-8")
     print(f"Dashboard built: {DASH / 'index.html'} ({len(html) // 1024} KB)")
     return 0

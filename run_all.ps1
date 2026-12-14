@@ -17,7 +17,7 @@ Write-Host "`n== 2/5 dbt build (silver, gold, Infinity Stone tests) ==" -Foregro
 & $dbt build --project-dir shield_dbt --profiles-dir shield_dbt
 $dbtExit = $LASTEXITCODE
 Invoke-Step "3/5 Forecast"       { & $py analysis\forecast.py }
-Invoke-Step "4/5 Dashboard"      { & $py export\to_json.py }
+Invoke-Step "4/5 Dashboard"      { & $py export\model_diagram.py; if ($LASTEXITCODE -eq 0) { & $py export\to_json.py } }
 Invoke-Step "5/5 Power BI data" { & $py export\to_parquet.py }
 if ($dbtExit -ne 0) { Write-Warning "dbt reported failures: the TVA has logged Nexus Events."; exit $dbtExit }
 Write-Host "`nAll stones stable. Earth is as ready as it will ever be." -ForegroundColor Green
