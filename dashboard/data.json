@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T09:21:04",
+  "generated_at": "2026-12-14T09:59:01",
   "threat": {
     "villain": "Victor Von Doom / Doctor Doom",
     "threat_level": 10.0,
@@ -888,6 +888,12 @@
   ],
   "stones": [
     {
+      "stone": "soul",
+      "tests": 6,
+      "passed": 6,
+      "nexus_events": null
+    },
+    {
       "stone": "reality",
       "tests": 4,
       "passed": 4,
@@ -900,21 +906,15 @@
       "nexus_events": null
     },
     {
-      "stone": "soul",
-      "tests": 6,
-      "passed": 6,
+      "stone": "power",
+      "tests": 17,
+      "passed": 17,
       "nexus_events": null
     },
     {
       "stone": "mind",
       "tests": 7,
       "passed": 7,
-      "nexus_events": null
-    },
-    {
-      "stone": "power",
-      "tests": 17,
-      "passed": 17,
       "nexus_events": null
     },
     {
