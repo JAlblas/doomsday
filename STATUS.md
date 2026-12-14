@@ -24,7 +24,7 @@ A fan-made MCU data project for a 4-day LinkedIn series: Python → DuckDB → d
 ## Open items / next steps
 
 1. **Reopen `powerbi/Doomsday.pbip` once to confirm it still loads cleanly**, then click Refresh. The auto date/time tables Desktop added were removed by hand while Desktop was closed, so the model hasn't been reopened since that edit.
-2. **GitHub Pages is not switched on yet.** Settings → Pages → Deploy from a branch → `main` / `(root)`. The site returned 404 when last checked.
+2. ~~GitHub Pages~~ Live since 2026-12-14 at https://jalblas.github.io/doomsday/ (deploys from `main` / root).
 3. **Power BI polish:** load the data (Refresh), allow map visuals (Options → Security), check layout, take screenshots for the "same warehouse, two front ends" post.
 4. **Release day (Dec 18):** the Time Stone test `assert_timeline_is_intact` fails on purpose. Set Doomsday's `status` to `released` in `data/raw/films.csv`, add its actual opening weekend, worldwide gross etc., re-run, and write the "forecast vs reality" post. The `Doomsday Actual ($M)` / `Forecast Error %` measures light up then.
 5. Spider-Man: Brand New Day (2026-07-31) is in `films.csv` as `awaiting_data`: add its actuals and set it to `released`.
